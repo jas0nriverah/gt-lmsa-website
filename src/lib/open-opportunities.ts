@@ -17,7 +17,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "November 6, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 3, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -224,7 +224,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "Prepare educational and career goals, a résumé or CV, a short mission-alignment statement, and relevant research, advocacy, service, or community experience.",
       "Health Equity applicants also propose a topic and format for a knowledge-sharing contribution. Recommendation letters are not required for the initial application unless a track says otherwise.",
     ],
-    deadline: "November 30, 2026 at 11:59 p.m. ET",
+    deadline: "Closed · November 30, 2026 at 11:59 p.m. ET",
     deadlineAt: "2026-11-30T23:59:59-05:00",
     sourceUrl: "https://sharpindex.org/scholarship-extended-requirement",
     featuredOnHome: true,
@@ -287,10 +287,10 @@ export const openOpportunities: OpenOpportunity[] = [
     ],
     applicationChecklist: [
       "Complete the online application and provide copies of high-school and college transcripts.",
-      "Request three recommendation letters; the program recommends that at least two come from people who know your research interests or experience.",
+      "Request three recommendation letters; at least two should address your research interests or experience. The Summer 2027 page specifies January 15, while the admissions page gives a typical January 10 deadline. Confirm with the program and submit early; no closing time is published.",
     ],
-    deadline: "January 15, 2027",
-    deadlineAt: "2027-01-16T00:00:00-05:00",
+    deadline: "January 15, 2027 · cycle-specific page; admissions page says typically January 10",
+    deadlineAt: "2027-01-10T23:59:59-05:00",
     sourceUrl: "https://icahn.mssm.edu/education/non-degree/surp4us",
     secondarySourceUrl: "https://icahn.mssm.edu/education/admissions/graduate-education/summer-undergraduate",
   },
@@ -301,7 +301,7 @@ export const openOpportunities: OpenOpportunity[] = [
     category: "Paid biomedical research",
     audience: "Undergraduates interested in research careers, especially PhD-oriented students",
     summary:
-      "Nine weeks of mentored biomedical research and career development in Houston. The program offers about $5,400 in compensation, which may be split between salary and housing or travel support depending on funding.",
+      "Nine weeks of mentored biomedical research and career development in Houston. The program offers about $6,000 in compensation, which may be split between salary and housing or travel support depending on funding.",
     eligibility: [
       "At least a 3.0 GPA, currently enrolled at a U.S. college or university, and returning to complete your undergraduate degree after the summer; no graduation before or during the program.",
       "Previous research is valuable but not required, except for first-year students, who need prior research experience or a national or international science-fair award. International students need U.S. work authorization.",
@@ -407,7 +407,7 @@ export const openOpportunities: OpenOpportunity[] = [
     category: "Health equity scholarship",
     audience: "Students age 17+ in a U.S. health-related college or training program",
     summary:
-      "A $1,000 scholarship for a student whose health career will improve outcomes for Black communities. There is no demographic requirement, GPA minimum, application fee, transcript, or recommendation letter.",
+      "This cycle closed early on November 12, 2026, replacing the originally published December 1 deadline. Check the official source for a future cycle.",
     eligibility: [
       "At least 17 years old and a legal U.S. resident; enrolled in or admitted to an accredited U.S. college, university, or training program in a health-related field.",
       "The program must start or continue in 2027, and applicants must show a genuine commitment to improving Black health outcomes.",
@@ -418,8 +418,8 @@ export const openOpportunities: OpenOpportunity[] = [
       "Write a 100–300 word response describing your next concrete career or education step and when you plan to take it.",
       "Submit your own writing; AI-written essays are prohibited. Immediate family of Black Health staff are ineligible.",
     ],
-    deadline: "December 1, 2026 at 11:59 p.m. ET",
-    deadlineAt: "2026-12-01T23:59:59-05:00",
+    deadline: "Closed early November 12, 2026 · originally December 1",
+    deadlineAt: "2026-11-12T00:00:00-05:00",
     sourceUrl: "https://www.blackhealth.org/careers/scholarships/black-health-equity-scholarship/",
     secondarySourceUrl: "https://www.blackhealth.org/careers/scholarships/black-health-equity-scholarship/apply/",
     featuredOnHome: true,
@@ -721,6 +721,50 @@ export const openOpportunities: OpenOpportunity[] = [
     deadlineAt: "2027-02-01T23:58:00-08:00",
     sourceUrl: "https://graduate.ucsf.edu/academics/srtp",
     secondarySourceUrl: "https://graduate.ucsf.edu/academics/srtp/srtp-faq",
+    featuredOnHome: true,
+  },
+  {
+    id: "jax-summer-student-program-2027",
+    title: "Jackson Laboratory Summer Student Program, 2027",
+    organization: "The Jackson Laboratory",
+    category: "Paid genetics and genomics research",
+    audience: "Full-time undergraduates with at least one semester remaining after the summer",
+    summary:
+      "Ten weeks of mentored research with a $7,500 stipend. Bar Harbor, Maine runs June 5–August 13; Farmington, Connecticut runs May 31–August 8. Review each campus's housing arrangements; Farmington is nonresidential.",
+    eligibility: [
+      "At least 18 when participating, enrolled full time as an undergraduate, with at least one semester remaining before graduation; U.S. citizen or lawful permanent resident. High-school seniors are no longer eligible.",
+      "Commit 40 hours weekly in person for the full program, including seminars and journal clubs; no concurrent job, internship, or summer classes.",
+    ],
+    applicationChecklist: [
+      "Submit both the NSF ETAP application and the JAX application reached through ETAP; saving a draft is insufficient.",
+      "Provide two recommendations, an unofficial transcript (first-year students also need a high-school transcript), CV or résumé, recent STEM coursework, ranked research interests, and four short answers of at most 3,000 characters each.",
+    ],
+    deadline: "January 25, 2027 at 5:00 p.m. ET",
+    deadlineAt: "2027-01-25T17:00:00-05:00",
+    sourceUrl: "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore/admission",
+    secondarySourceUrl: "https://etap.nsf.gov/award/8517/opportunity/12073",
+    featuredOnHome: true,
+  },
+  {
+    id: "mayo-rochester-college-volunteer-spring-2027",
+    title: "Mayo Clinic Rochester College Volunteers, Spring 2027",
+    organization: "Mayo Clinic · Rochester, Minnesota",
+    category: "Hospital volunteering · patient and visitor support",
+    audience: "Currently enrolled college students able to serve weekly in Rochester",
+    summary:
+      "Applications for the February–May session are accepted November 30–December 7. Capacity is limited; applicants need to attend virtual orientation in mid-December and service-area training after onboarding.",
+    eligibility: [
+      "Currently enrolled in college or university and available in Rochester, Minnesota for a regularly scheduled weekly shift of at least two hours throughout the session.",
+      "Complete identity verification, photograph and fingerprint requirements for the Minnesota background check, plus Mayo's separate Certiphi background check.",
+    ],
+    applicationChecklist: [
+      "Complete the official online application during the session's application window; incomplete or late applications are not accepted.",
+      "Attend required orientation, complete onboarding requirements, and attend service-area training before placement. Confirm further requirements through the official application.",
+    ],
+    deadline: "December 7, 2026 · closing time not published",
+    deadlineAt: "2026-12-07T23:59:59-06:00",
+    sourceUrl: "https://www.mayoclinic.org/about-mayo-clinic/volunteers/minnesota/how-to-apply/college-volunteers",
+    secondarySourceUrl: "https://volunteer.mayoclinic.org/custom/527/volunteer_home",
     featuredOnHome: true,
   },
   {
