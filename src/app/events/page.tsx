@@ -3,16 +3,18 @@ import { EventCard } from "@/components/Cards";
 import { ExternalEventCard } from "@/components/ExternalEventCard";
 import { EventCalendar } from "@/components/EventCalendar";
 import { ChapterEventBrowser } from "@/components/ChapterEventBrowser";
+import { FinalsStudySessionCard } from "@/components/FinalsStudySessionCard";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SitePage } from "@/components/SitePage";
 import { campusCalendarDates } from "@/lib/site-data";
 import { events } from "@/lib/stale-status-sep-14";
-import { chapterToday, eventsAsOf } from "@/lib/event-dates";
+import { chapterToday, eventsAsOf, hasEnded } from "@/lib/event-dates";
 import { getVerifiedExternalEvents } from "@/lib/external-events";
 import { getPublicChapterEvents } from "@/server/public-events";
 import type { ChapterEvent } from "@/lib/site-types";
 import { formatEventTime } from "@/lib/platform-dates";
+import { finalsStudySessionEvent } from "@/lib/finals-study-session";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -22,6 +24,7 @@ export const dynamic = "force-dynamic";
 
 export default async function EventsPage() {
   const today = chapterToday();
+  const showFinalsStudySession = !hasEnded(finalsStudySessionEvent, today);
   const chapter = await getPublicChapterEvents();
   // Static overlays ONLY own national/campus events, never database-backed chapter events.
   const network = eventsAsOf(
@@ -56,6 +59,15 @@ export default async function EventsPage() {
         title="Upcoming events"
         description="Find the next chapter gathering, location, and RSVP information. Event times are shown in Atlanta time."
       />
+      {showFinalsStudySession ? (
+        <Section
+          eyebrow="Finals week"
+          title="Study, recharge, and connect."
+          className="bg-gt-cream"
+        >
+          <FinalsStudySessionCard />
+        </Section>
+      ) : null}
       <Section
         id="chapter-events"
         eyebrow="LMSA+ at Georgia Tech"
@@ -77,7 +89,11 @@ export default async function EventsPage() {
           </p>
         ) : null}
         <EventCalendar
-          events={[...chapterCalendar, ...confirmedNetwork]}
+          events={[
+            ...chapterCalendar,
+            ...(showFinalsStudySession ? [finalsStudySessionEvent] : []),
+            ...confirmedNetwork,
+          ]}
           campusDates={campusCalendarDates}
           today={today}
         />

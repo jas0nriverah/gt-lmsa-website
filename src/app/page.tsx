@@ -3,8 +3,10 @@ import { BoardGrid } from "@/components/BoardGrid";
 import { MedicalHero } from "@/components/MedicalHero";
 import { BiomedicalBackground } from "@/components/BiomedicalBackground";
 import { OpenOpportunityCard } from "@/components/OpenOpportunityCard";
+import { FinalsStudySessionCard } from "@/components/FinalsStudySessionCard";
 import { SitePage } from "@/components/SitePage";
-import { chapterToday } from "@/lib/event-dates";
+import { chapterToday, hasEnded } from "@/lib/event-dates";
+import { finalsStudySessionEvent } from "@/lib/finals-study-session";
 import { NETWORKING_NIGHT } from "@/lib/upcoming-chapter-event";
 import { eventHasEnded, formatEventTime } from "@/lib/platform-dates";
 import {
@@ -28,6 +30,7 @@ export default async function HomePage() {
     publishedEvents[0];
   const showNetworkingFallback =
     !featuredEvent && availability !== "ready" && chapterToday() <= NETWORKING_NIGHT.endDate;
+  const showFinalsStudySession = !hasEnded(finalsStudySessionEvent, chapterToday());
   const homeOpenOpportunities = getHomeOpenOpportunities();
   const openOpportunityCount = getOpenNowOpportunities().length;
 
@@ -71,6 +74,8 @@ export default async function HomePage() {
             </Link>
           </div>
 
+          {showFinalsStudySession ? <FinalsStudySessionCard compact /> : null}
+
           {featuredEvent ? (
             <Link
               href={`/events/${featuredEvent.id}`}
@@ -101,7 +106,7 @@ export default async function HomePage() {
                 Event details <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
               </span>
             </Link>
-          ) : (
+          ) : showFinalsStudySession ? null : (
             <p className="rounded-xl border border-slate-200 p-6 text-slate-600">
               No upcoming chapter events are listed right now. Check back for the next gathering.
             </p>

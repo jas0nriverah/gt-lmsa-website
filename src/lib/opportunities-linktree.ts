@@ -1,6 +1,7 @@
 import type { ActionLink } from "./site-types";
 import { linktreeLinks as refreshedLinktreeLinks } from "./sep-2026-refresh";
 import { FIRST_CHAPTER_EVENT } from "./first-chapter-event";
+import { finalsStudySessionLink } from "./finals-study-session";
 
 /** Opportunities page link for the /links hub (P0.2). */
 
@@ -23,7 +24,11 @@ export const firstMeetingEngageLink: ActionLink = {
 };
 
 export const linktreeLinks: ActionLink[] = (() => {
-  const links = [firstMeetingEngageLink, ...refreshedLinktreeLinks];
+  const links = [
+    finalsStudySessionLink,
+    firstMeetingEngageLink,
+    ...refreshedLinktreeLinks,
+  ];
   const resourcesIdx = links.findIndex((l) => l.label === "Chapter Resources");
   if (resourcesIdx >= 0) {
     links[resourcesIdx] = {
