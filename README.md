@@ -14,9 +14,9 @@ The site uses Next.js, React, and TypeScript with Tailwind CSS. PostgreSQL store
 
 ## How officers use the AI agent
 
-Chapter officers can ask the AI agent to update the website in plain language. For example, an officer organizing a study session can give the agent the date, time, location, and RSVP link and ask it to publish the event and email an invitation to the recipients they select. The agent handles the site edits and sends the announcement, so officers can share an event without editing code.
+We built the AI agent for non-technical users so chapter officers can manage the website in plain language. It automatically refreshes scholarships, other pre-health opportunities, and chapter event listings. It also sends email announcements to recipients the officers select.
 
-The chapter also uses the agent for routine upkeep, including reviewing opportunity listings and updating application deadlines.
+For example, an officer can give the agent a study session’s date, time, location, and RSVP link in one request. The agent publishes the event and emails the invitation. This cuts down the time officers spend checking deadlines, editing pages, and copying event details into emails.
 
 ## Maintaining the site
 
