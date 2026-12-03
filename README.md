@@ -12,24 +12,11 @@ The Latino Medical Student Association Plus chapter at Georgia Tech connects pre
 
 The site uses Next.js, React, and TypeScript with Tailwind CSS. PostgreSQL stores member and event records, and Better Auth handles Google sign-in.
 
-## Local development
+## How officers use the AI agent
 
-Use Node.js 22 and a local PostgreSQL server. From the repository root, install dependencies and create your local configuration.
+Chapter officers can ask the AI agent to update the website in plain language. For example, an officer organizing a study session can give the agent the date, time, location, and RSVP link and ask it to publish the event and email an invitation to the recipients they select. The agent handles the site edits and sends the announcement, so officers can share an event without editing code.
 
-```sh
-npm ci
-cp .env.example .env.local
-```
-
-The example uses a local database named `lmsa_dev` on port 5432. If you use a different connection URL, update both `.env.local` and the migration command below. For Google sign-in, generate a secret with `openssl rand -hex 32`, set `BETTER_AUTH_SECRET`, and enter your Google web client credentials. Register `http://localhost:3000/api/auth/callback/google` as a redirect URI for that client.
-
-```sh
-createdb -h localhost -p 5432 lmsa_dev
-DATABASE_URL=postgresql://localhost:5432/lmsa_dev npm run db:migrate
-npm run dev
-```
-
-Open [localhost:3000](http://localhost:3000). To check a change, run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
+The chapter also uses the agent for routine upkeep, including reviewing opportunity listings and updating application deadlines.
 
 ## Maintaining the site
 
