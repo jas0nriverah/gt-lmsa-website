@@ -8,9 +8,9 @@ import { chapterToday, currentWeek, hasEnded } from "./event-dates";
 
 /**
  * P0.3 — verified external / recommended pre-health events.
- * Rechecked November 29, 2026 (Sunday deep audit) against official GT Campus Calendar,
+ * Rechecked December 6, 2026 (Sunday deep audit) against official GT Campus Calendar,
  * Pre-Health Advising, Explore LLC, LMSA National, and LMSA Southeast sources.
- * Rolling window: November 29 – December 13, 2026.
+ * Rolling window: December 6 – December 20, 2026.
  * MAPS Would You Rather? Pre-Health Edition (Oct 20) ended — retired automatically via hasEnded from Oct 21 (object kept for history).
  * MAPS Pre-Health Fair was held Oct 27 — now past; hidden automatically by date logic (object kept for history).
  * Ethics and Healthcare (Nov 6, GT Ethics Week) added from the GT Campus Calendar listing — now past; hidden automatically by date logic (object kept for history).
@@ -18,13 +18,13 @@ import { chapterToday, currentWeek, hasEnded } from "./event-dates";
  * the LMSA Plus Interest Meeting at the same time.
  * The LMSA Plus Interest Meeting (Oct 15) is past — retired from upcoming surfaces via date checks.
  * NC2026 (Sep 17–20 Houston) concluded — archived via overlays / eventsAsOf.
- * LMSA SE 17th Regional Conference (Feb 27–Mar 1 2026) is past — no 2027 dates announced as of Nov 29.
+ * LMSA SE 17th Regional Conference (Feb 27–Mar 1 2026) is past. LMSA SE 18th Annual Regional Conference announced: March 12–14, 2027, Morehouse School of Medicine, Atlanta (verified Dec 6; early bird ends Dec 26, 2026).
  * No other ≥80 official-calendar dedicated pre-health events verified for the window.
  * SCENE College of Sciences event Oct 7 is past; it was deliberately not listed (generic career expo, not dedicated pre-health).
  * Listings are recommendations only — not LMSA Plus partnerships or chapter programming.
  */
 
-export const EXTERNAL_EVENTS_CHECKED_AT = "November 29, 2026";
+export const EXTERNAL_EVENTS_CHECKED_AT = "December 6, 2026";
 
 export const externalEvents: ExternalEvent[] = [
   {
@@ -77,6 +77,24 @@ export const externalEvents: ExternalEvent[] = [
     verificationLevel: "official-calendar",
     lastCheckedAt: EXTERNAL_EVENTS_CHECKED_AT,
     relevanceScore: 82,
+    sourceType: "external",
+  },
+  {
+    id: "ext-lmsa-se-regional-conference-2027-03-12",
+    title: "LMSA Southeast 18th Annual Regional Conference",
+    organization: "LMSA Southeast Region (hosted by Morehouse School of Medicine)",
+    displayDate: "Friday, March 12 – Sunday, March 14, 2027",
+    startDate: "2027-03-12",
+    endDate: "2027-03-14",
+    time: "Fri 4:00 PM ET – Sun 10:00 AM ET",
+    location: "Morehouse School of Medicine, 720 Westview Dr SW, Atlanta, GA 30310",
+    description:
+      "Theme: “Nuestra Herencia, Nossa Batalha, Our Medicine” (Our Heritage · Our Fight · Our Medicine). Open to pre-medical students, medical students, residents, faculty physicians, community leaders, and healthcare partners. Pre-medical student tickets are $30; early-bird pricing ends December 26, 2026. Tickets are sold via Ticket Tailor, linked from the official LMSA Southeast page. Keynotes, agenda, hotel, and research symposium details are coming soon. Recommendation only — not LMSA Plus chapter programming or a partnership.",
+    sourceUrl: "https://southeast.lmsa.net/events/regional-conference-2027/",
+    category: "National conference",
+    verificationLevel: "official-page",
+    lastCheckedAt: EXTERNAL_EVENTS_CHECKED_AT,
+    relevanceScore: 95,
     sourceType: "external",
   },
 ];

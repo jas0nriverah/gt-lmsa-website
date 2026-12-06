@@ -198,6 +198,19 @@ test("Nov 29 Sunday audit: MAPS Pre-Health Fair and Ethics and Healthcare stay h
   assert.equal(ids.includes("ext-ethics-and-healthcare-2026-11-06"), false);
 });
 
+test("Dec 6 Sunday audit: past externals stay hidden and LMSA SE 2027 is listed", () => {
+  const ids = getVerifiedExternalEvents(externalEvents, "2026-12-06").map((event) => event.id);
+  assert.equal(ids.includes("ext-maps-pre-health-fair-2026-10-27"), false);
+  assert.equal(ids.includes("ext-ethics-and-healthcare-2026-11-06"), false);
+  assert.ok(ids.includes("ext-lmsa-se-regional-conference-2027-03-12"));
+  assert.equal(
+    getVerifiedExternalEvents(externalEvents, "2027-03-16").some(
+      (event) => event.id === "ext-lmsa-se-regional-conference-2027-03-12",
+    ),
+    false,
+  );
+});
+
 test("expired promotions disappear, while undated plans and contact links remain", () => {
   const current = linktreeLinks.filter((item) => !hasEnded(item, "2026-09-14"));
   assert.equal(current.some((item) => item.label === "2026 Pre-Health Fall Kickoff"), false);
