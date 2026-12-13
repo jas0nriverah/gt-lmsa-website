@@ -8,9 +8,9 @@ import { chapterToday, currentWeek, hasEnded } from "./event-dates";
 
 /**
  * P0.3 — verified external / recommended pre-health events.
- * Rechecked December 6, 2026 (Sunday deep audit) against official GT Campus Calendar,
+ * Rechecked December 13, 2026 (Sunday deep audit) against official GT Campus Calendar,
  * Pre-Health Advising, Explore LLC, LMSA National, and LMSA Southeast sources.
- * Rolling window: December 6 – December 20, 2026.
+ * Rolling window: December 13 – December 27, 2026.
  * MAPS Would You Rather? Pre-Health Edition (Oct 20) ended — retired automatically via hasEnded from Oct 21 (object kept for history).
  * MAPS Pre-Health Fair was held Oct 27 — now past; hidden automatically by date logic (object kept for history).
  * Ethics and Healthcare (Nov 6, GT Ethics Week) added from the GT Campus Calendar listing — now past; hidden automatically by date logic (object kept for history).
@@ -24,7 +24,7 @@ import { chapterToday, currentWeek, hasEnded } from "./event-dates";
  * Listings are recommendations only — not LMSA Plus partnerships or chapter programming.
  */
 
-export const EXTERNAL_EVENTS_CHECKED_AT = "December 6, 2026";
+export const EXTERNAL_EVENTS_CHECKED_AT = "December 13, 2026";
 
 export const externalEvents: ExternalEvent[] = [
   {
