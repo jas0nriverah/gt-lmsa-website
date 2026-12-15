@@ -13,11 +13,13 @@ export interface OpenOpportunity {
   sourceUrl: string;
   secondarySourceUrl?: string;
   featuredOnHome?: boolean;
+  /** Official source confirms the application cannot currently be submitted. */
+  applicationUnavailableReason?: string;
   /** National cycle is open, but GT's required nomination window is unverified. */
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 4, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 14, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -231,6 +233,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "noaa-hollings-scholarship-2027",
+    applicationUnavailableReason: "NOAA reports a temporary application outage. The cycle remains open through January 31; use the sample application on the official page to prepare offline and check for restored access.",
     title: "NOAA Ernest F. Hollings Scholarship, 2027",
     organization: "National Oceanic and Atmospheric Administration",
     category: "Scholarship and paid internship",
@@ -287,10 +290,10 @@ export const openOpportunities: OpenOpportunity[] = [
     ],
     applicationChecklist: [
       "Complete the online application and provide copies of high-school and college transcripts.",
-      "Request three recommendation letters; at least two should address your research interests or experience. The Summer 2027 page specifies January 15, while the admissions page gives a typical January 10 deadline. Confirm with the program and submit early; no closing time is published.",
+      "Request three recommendation letters; at least two should address your research interests or experience. Both the Summer 2027 program page and admissions instructions list January 15; no closing time is published.",
     ],
-    deadline: "January 15, 2027 · cycle-specific page; admissions page says typically January 10",
-    deadlineAt: "2027-01-10T23:59:59-05:00",
+    deadline: "January 15, 2027 · closing time not published",
+    deadlineAt: "2027-01-15T23:59:59-05:00",
     sourceUrl: "https://icahn.mssm.edu/education/non-degree/surp4us",
     secondarySourceUrl: "https://icahn.mssm.edu/education/admissions/graduate-education/summer-undergraduate",
   },
@@ -442,7 +445,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "Submit the preliminary form, résumé, and academic transcripts by December 13, 2026 at 11:59 p.m. ET. Prepare everything first: the form has no save-and-return option.",
       "After submitting the preliminary form, follow the program's instructions for short-answer responses and one recommendation letter; both are due January 17, 2027 at 11:59 p.m. ET.",
     ],
-    deadline: "December 13, 2026 at 11:59 p.m. ET · preliminary application",
+    deadline: "Closed · December 13, 2026 at 11:59 p.m. ET · preliminary application",
     deadlineAt: "2026-12-13T23:59:59-05:00",
     sourceUrl: "https://www.cbwchc.org/chi/project-ahead-internships",
     secondarySourceUrl: "https://cbwchc.applicantstack.com/x/detail/a23gs1h9nllu?preview=1",
@@ -450,6 +453,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "uchicago-advanced-research-internship-2027",
+    applicationUnavailableReason: "UChicago reports emergency maintenance on its application platform and asks applicants to check back for reopening. The published January 18 deadline remains listed.",
     title: "UChicago Advanced Research Internship, Summer 2027",
     organization: "University of Chicago Medicine Comprehensive Cancer Center",
     category: "Paid cancer research internship",
@@ -553,8 +557,8 @@ export const openOpportunities: OpenOpportunity[] = [
       "Submit the application through the InfoReady portal linked from the official program page, including transcripts and responses to three essay questions.",
       "Provide contact information for two references, including one science teacher or professor, and rank five preferred mentors. References may be contacted for more information.",
     ],
-    deadline: "January 15, 2027 · closing time not published",
-    deadlineAt: "2027-01-15T23:59:59-05:00",
+    deadline: "January 15, 2027 at 5:00 p.m. ET",
+    deadlineAt: "2027-01-15T17:00:00-05:00",
     sourceUrl: "https://case.edu/cancer/training-education/cansur",
     secondarySourceUrl: "https://case.edu/cancer/training-education/cansur/application-instructions",
     featuredOnHome: true,
@@ -761,7 +765,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "Complete the official online application during the session's application window; incomplete or late applications are not accepted.",
       "Attend required orientation, complete onboarding requirements, and attend service-area training before placement. Confirm further requirements through the official application.",
     ],
-    deadline: "December 7, 2026 · closing time not published",
+    deadline: "Closed · December 7, 2026 · closing time not published",
     deadlineAt: "2026-12-07T23:59:59-06:00",
     sourceUrl: "https://www.mayoclinic.org/about-mayo-clinic/volunteers/minnesota/how-to-apply/college-volunteers",
     secondarySourceUrl: "https://volunteer.mayoclinic.org/custom/527/volunteer_home",
@@ -799,7 +803,7 @@ function nowHasPassed(deadlineAt: string) {
 export function getOpenNowOpportunities() {
   return openOpportunities
     .filter(
-      (opportunity) => !opportunity.requiresCampusConfirmation &&
+      (opportunity) => !opportunity.requiresCampusConfirmation && !opportunity.applicationUnavailableReason &&
         (!opportunity.deadlineAt || !nowHasPassed(opportunity.deadlineAt)),
     )
     .sort((a, b) => {
@@ -815,5 +819,10 @@ export function getHomeOpenOpportunities() {
 
 export function getNominationOpportunities() {
   return openOpportunities.filter((opportunity) => opportunity.requiresCampusConfirmation &&
+    (!opportunity.deadlineAt || !nowHasPassed(opportunity.deadlineAt)));
+}
+
+export function getUnavailableOpportunities() {
+  return openOpportunities.filter((opportunity) => opportunity.applicationUnavailableReason &&
     (!opportunity.deadlineAt || !nowHasPassed(opportunity.deadlineAt)));
 }

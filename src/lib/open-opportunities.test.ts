@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   getHomeOpenOpportunities,
+  getUnavailableOpportunities,
   getNominationOpportunities,
   getOpenNowOpportunities,
   openOpportunities,
@@ -45,4 +46,27 @@ test("homepage features are a subset of confirmed open listings sorted by deadli
     assert.ok(open.includes(item));
     assert.ok(!item.requiresCampusConfirmation);
   }
+});
+
+test("official application outages are held outside open and homepage listings", (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2026-12-14T18:00:00Z"));
+  const held = getUnavailableOpportunities();
+  assert.deepEqual(held.map((item) => item.id).sort(), [
+    "noaa-hollings-scholarship-2027", "uchicago-advanced-research-internship-2027",
+  ]);
+  for (const item of held) {
+    assert.ok(!getOpenNowOpportunities().some((candidate) => candidate.id === item.id));
+    assert.ok(!getHomeOpenOpportunities().some((candidate) => candidate.id === item.id));
+  }
+  for (const id of ["project-ahead-2027", "mayo-rochester-college-volunteer-spring-2027"]) {
+    assert.ok(!getOpenNowOpportunities().some((item) => item.id === id));
+    assert.ok(!getHomeOpenOpportunities().some((item) => item.id === id));
+  }
+});
+
+test("CanSUR retires at the newly published 5 p.m. Eastern cutoff", (t) => {
+  const clock = t.mock.method(Date, "now", () => Date.parse("2027-01-15T22:00:00Z"));
+  assert.ok(getOpenNowOpportunities().some((item) => item.id === "case-cansur-2027"));
+  clock.mock.mockImplementation(() => Date.parse("2027-01-15T22:00:00.001Z"));
+  assert.ok(!getOpenNowOpportunities().some((item) => item.id === "case-cansur-2027"));
 });

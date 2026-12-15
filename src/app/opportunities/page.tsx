@@ -14,6 +14,7 @@ import { OpenOpportunityCard } from "@/components/OpenOpportunityCard";
 import {
   getOpenNowOpportunities,
   getNominationOpportunities,
+  getUnavailableOpportunities,
   OPEN_OPPORTUNITIES_REVIEWED,
 } from "@/lib/open-opportunities";
 
@@ -41,6 +42,7 @@ function sortOpportunities(items: ScholarshipOpportunity[]) {
 
 export default function OpportunitiesPage() {
   const openNow = getOpenNowOpportunities();
+  const unavailable = getUnavailableOpportunities();
   const nominationChecks = getNominationOpportunities();
   const preHealthOpportunities = sortOpportunities(
     scholarships.filter((item) => item.preMedRelevant),
@@ -80,6 +82,24 @@ export default function OpportunitiesPage() {
         </a>
       </Section>
 
+      {unavailable.length > 0 ? <Section
+        eyebrow={`Checked ${OPEN_OPPORTUNITIES_REVIEWED}`}
+        title="Applications temporarily unavailable"
+        description="These programs report application outages. They are excluded from OPEN listings until access is confirmed restored."
+        className="bg-white"
+      >
+        <div className="grid gap-5 lg:grid-cols-2">
+          {unavailable.map((opportunity) => (
+            <article key={opportunity.id} className="rounded-xl border border-gt-gold/45 p-6">
+              <h3 className="text-xl font-bold text-gt-navy">{opportunity.title}</h3>
+              <p className="mt-3 leading-7 text-slate-600">{opportunity.applicationUnavailableReason}</p>
+              <p className="mt-3 font-semibold">Published deadline: {opportunity.deadline}</p>
+              <a className="text-link mt-3 inline-flex font-bold" href={opportunity.sourceUrl} target="_blank" rel="noopener noreferrer">Check official program status ↗<span className="sr-only"> (opens in a new tab)</span></a>
+            </article>
+          ))}
+        </div>
+      </Section> : null}
+
       {nominationChecks.length > 0 ? <Section
         eyebrow={`Checked ${OPEN_OPPORTUNITIES_REVIEWED}`}
         title="Confirm Georgia Tech nomination availability"
@@ -100,7 +120,7 @@ export default function OpportunitiesPage() {
       <Section
         eyebrow="Funding and enrichment"
         title="Find opportunities that fit you"
-        description={`Most scholarship listings were last reviewed ${LAST_CONTENT_REVIEW}; AAMC Fee Assistance and PURA Travel were rechecked December 4, and PURA Salary October 19. Confirm current eligibility and deadlines on each official program page before applying.`}
+        description={`Most scholarship listings were last reviewed ${LAST_CONTENT_REVIEW}; AAMC Fee Assistance and PURA Travel were rechecked December 14, and PURA Salary October 19. Confirm current eligibility and deadlines on each official program page before applying.`}
         className="bg-gt-cream"
       >
         <h3 className="text-2xl font-bold text-gt-navy">
