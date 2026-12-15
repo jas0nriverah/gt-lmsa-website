@@ -19,7 +19,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 14, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 15, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -27,6 +27,51 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 14, 2026";
  * confirmation appear separately; dated listings expire automatically.
  */
 export const openOpportunities: OpenOpportunity[] = [
+  {
+    id: "emory-inspire-2027",
+    title: "Emory INSPIRE infectious-disease research, Summer 2027",
+    organization: "Emory University TREE",
+    category: "Summer research",
+    audience: "Current sophomores and juniors, including Georgia Tech students",
+    summary:
+      "Ten weeks of infectious-disease research and career preparation at Emory, May 24–July 30, 2027. Stipend and campus housing support are contingent on NIH funding; travel support may be available.",
+    eligibility: [
+      "Emory and non-Emory undergraduates who will be juniors or seniors during 2027–28.",
+      "Participate in the in-person summer research experience. The public page does not specify a GPA or citizenship restriction; confirm any additional portal requirements before applying.",
+    ],
+    applicationChecklist: [
+      "GT students: create an ECAS Service Portal account through the official program page and select INSPIRE.",
+      "Prepare a CV, transcript, reference letter, personal statement, and career-goals statement.",
+    ],
+    deadline: "January 15, 2027 · closing time not published",
+    deadlineAt: "2027-01-15T23:59:59-05:00",
+    sourceUrl: "https://tree4health.emory.edu/programs/inspire.html",
+    secondarySourceUrl: "https://collegeconnect.emory.edu/register/ecas_service_portal_login",
+    featuredOnHome: true,
+  },
+  {
+    id: "gt-student-ambassadors-2027",
+    title: "Georgia Tech Student Ambassadors, 2026–27 recruitment",
+    organization: "Georgia Tech Alumni Association",
+    category: "Leadership and service",
+    audience: "Eligible on-campus Georgia Tech undergraduate and graduate students",
+    summary:
+      "Represent Tech through campus tours and Alumni Association events. Applications are open for the spring recruitment cycle.",
+    eligibility: [
+      "Two completed full-time GT semesters excluding summer; transfer and graduate applicants need one. Online graduate students are ineligible.",
+      "Good academic and judicial standing; no graduation before December 2027, and December graduates must be on campus that fall.",
+      "No spring 2027 out-of-town co-op or study abroad. Fulfill event/tour duties, Thursday 7–8 p.m. meetings, and mandatory February 20 retreat, 9 a.m.–5 p.m.",
+    ],
+    applicationChecklist: [
+      "Create a Reviewr account and complete the application; review the attached bylaws and professional expectations. Public instructions do not enumerate all application questions.",
+      "If invited, book an interview by January 22 at noon EST; attend business interviews January 25–27 and social interviews February 1–2.",
+    ],
+    deadline: "January 17, 2027 at 11:59 p.m. EST",
+    deadlineAt: "2027-01-17T23:59:00-05:00",
+    sourceUrl: "https://www.gtalumni.org/student-programs/student-ambassadors/apply-to-be-a-student-ambassador.html",
+    secondarySourceUrl: "https://my.reviewr.com/s2/site/GT_Student_Ambassadors_Recruitment_2026-2027_Application?redir=micrositedesign",
+    featuredOnHome: true,
+  },
   {
     id: "goldwater-summer-research-internship-2027",
     title: "Goldwater Summer Research Internship, 2027",
