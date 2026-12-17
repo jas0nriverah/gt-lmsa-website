@@ -19,7 +19,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 15, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 17, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -27,6 +27,29 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 15, 2026";
  * confirmation appear separately; dated listings expire automatically.
  */
 export const openOpportunities: OpenOpportunity[] = [
+  {
+    id: "vanderbilt-vuse-summer-research-2027",
+    title: "Vanderbilt Engineering Summer Research, 2027",
+    organization: "Vanderbilt University School of Engineering",
+    category: "Paid summer research",
+    audience: "Current undergraduates at four-year colleges, including GT students",
+    summary:
+      "Full-time research in Nashville, May 24–July 30, with $8,000 support. Participants arrange housing. Projects include biomedical engineering and medical imaging.",
+    eligibility: [
+      "Current four-year-college undergraduates; students graduating before the program ends are ineligible. International students may apply, subject to visa requirements.",
+      "No program-wide minimum GPA, engineering major, or prior research required. Review project-specific qualifications and citizenship restrictions.",
+      "Participate in person; concurrent summer courses are not allowed. Calendar adjustments require lab approval.",
+    ],
+    applicationChecklist: [
+      "Choose Summer Research Program, then VUSE Summer Research Program in the official portal. Submit student information, GPA, experience, a current transcript, a statement of purpose of one page or less, and up to three project choices.",
+      "Provide one recommender's contact information. Letters accepted through January 31; submit the application by January 24 without waiting for the letter.",
+    ],
+    deadline: "January 24, 2027 · source lists 11:59 CST without a.m./p.m.; confirm cutoff · letters January 31",
+    deadlineAt: "2027-01-24T11:59:00-06:00",
+    sourceUrl: "https://engineering.vanderbilt.edu/research/undergraduate-summer-research/",
+    secondarySourceUrl: "https://apply.vanderbilt.edu/apply/",
+    featuredOnHome: true,
+  },
   {
     id: "emory-inspire-2027",
     title: "Emory INSPIRE infectious-disease research, Summer 2027",
@@ -377,7 +400,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "Strong interest in an advanced research degree such as a PhD or PharmD/PhD; the program is not aimed at MD-only applicants. Students from groups underrepresented in health-related sciences are encouraged to apply.",
     ],
     applicationChecklist: [
-      "Submit the application form, personal statement, and transcripts by January 25, 2027.",
+      "Submit the application form, personal statement, and transcripts by January 25, 2027. Applications sent December 23–January 3 receive receipt confirmation January 4.",
       "Request two letters from current or former professors, instructors, or advisers. Letters must be signed, on institutional letterhead, and emailed directly to the program by the deadline.",
     ],
     deadline: "January 25, 2027",
@@ -667,7 +690,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "International students enrolled full time at a U.S. institution may apply, but must obtain required employment authorization through their institution. Mayo Clinic does not sponsor visas for SURF.",
     ],
     applicationChecklist: [
-      "Use Mayo's admissions portal; select the Graduate School of Biomedical Sciences and Summer Undergraduate Research Fellowship. Only one application per season is allowed.",
+      "Use Mayo's admissions portal; select the Graduate School of Biomedical Sciences and Summer Undergraduate Research Fellowship. Only one application per season is allowed. The admissions portal is scheduled to be unavailable December 17, 7 p.m. CT–December 18, 7 a.m. CT.",
       "After submitting the application, upload a one- to two-page career-goals statement and unofficial transcripts from every college attended in Supplemental Items and Documents.",
       "Request two recommendation letters from research mentors or science instructors through the portal. Review all supplemental requirements before the deadline.",
     ],
@@ -691,7 +714,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "U.S. citizens, permanent residents, refugees, asylees, and foreign nationals who do not require visa sponsorship now or in the future may apply. F-1 students should confirm their institution's work-authorization requirements; acceptance does not guarantee authorization.",
     ],
     applicationChecklist: [
-      "Use Mayo's admissions portal; select Office of Non-Clinical Education Programs and Clinical Research Internship Study Program, then create a Mayo Clinic College of Medicine and Science Experience Application.",
+      "Use Mayo's admissions portal; select Office of Non-Clinical Education Programs and Clinical Research Internship Study Program, then create a Mayo Clinic College of Medicine and Science Experience Application. The admissions portal is scheduled to be unavailable December 17, 7 p.m. CT–December 18, 7 a.m. CT.",
       "After submitting, provide a healthcare/research-career essay of no more than 500 words, unofficial college transcripts with GPA, a recent CV or résumé, and one recommendation letter.",
       "Submit a video response using the program's prompt and guidelines (no more than two minutes), an accessible video link, and a 16-digit ORCID identifier in Supplemental Items and Documents.",
     ],
