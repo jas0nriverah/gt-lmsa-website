@@ -98,7 +98,7 @@ export const nearTermOpportunityCategories: ResourceCategory[] = [
       {
         title: "Emory University Hospital College Volunteer Program",
         description:
-          "The official page describes nonclinical service for enrolled college students age 18+, September–April, four hours weekly and at least 80 hours. Rechecked December 15: its application links lead to an ICU program at capacity and a closed Decatur/Hillandale program whose college applications are scheduled to reopen in May/June 2027. Confirm the correct college application with Emory Volunteer Services before applying; no open college application was verified.",
+          "The official page describes nonclinical service for enrolled college students age 18+, September–April, four hours weekly and at least 80 hours. Rechecked December 17: its application links lead to an ICU program at capacity and a closed Decatur/Hillandale program whose college applications are scheduled to reopen in May/June 2027. Confirm the correct college application with Emory Volunteer Services before applying; no open college application was verified.",
         organization: "Emory Healthcare",
         href: "https://www.emoryhealthcare.org/locations/hospitals/emory-university-hospital/volunteer",
         category: "Clinic and hospital volunteering",
