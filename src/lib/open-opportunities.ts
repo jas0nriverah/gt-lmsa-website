@@ -690,7 +690,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "International students enrolled full time at a U.S. institution may apply, but must obtain required employment authorization through their institution. Mayo Clinic does not sponsor visas for SURF.",
     ],
     applicationChecklist: [
-      "Use Mayo's admissions portal; select the Graduate School of Biomedical Sciences and Summer Undergraduate Research Fellowship. Only one application per season is allowed. The admissions portal is scheduled to be unavailable December 17, 7 p.m. CT–December 18, 7 a.m. CT.",
+      "Use Mayo's admissions portal; select the Graduate School of Biomedical Sciences and Summer Undergraduate Research Fellowship. Only one application per season is allowed.",
       "After submitting the application, upload a one- to two-page career-goals statement and unofficial transcripts from every college attended in Supplemental Items and Documents.",
       "Request two recommendation letters from research mentors or science instructors through the portal. Review all supplemental requirements before the deadline.",
     ],
@@ -714,7 +714,7 @@ export const openOpportunities: OpenOpportunity[] = [
       "U.S. citizens, permanent residents, refugees, asylees, and foreign nationals who do not require visa sponsorship now or in the future may apply. F-1 students should confirm their institution's work-authorization requirements; acceptance does not guarantee authorization.",
     ],
     applicationChecklist: [
-      "Use Mayo's admissions portal; select Office of Non-Clinical Education Programs and Clinical Research Internship Study Program, then create a Mayo Clinic College of Medicine and Science Experience Application. The admissions portal is scheduled to be unavailable December 17, 7 p.m. CT–December 18, 7 a.m. CT.",
+      "Use Mayo's admissions portal; select Office of Non-Clinical Education Programs and Clinical Research Internship Study Program, then create a Mayo Clinic College of Medicine and Science Experience Application.",
       "After submitting, provide a healthcare/research-career essay of no more than 500 words, unofficial college transcripts with GPA, a recent CV or résumé, and one recommendation letter.",
       "Submit a video response using the program's prompt and guidelines (no more than two minutes), an accessible video link, and a 16-digit ORCID identifier in Supplemental Items and Documents.",
     ],
