@@ -19,7 +19,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 21, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 22, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -27,6 +27,29 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 21, 2026";
  * confirmation appear separately; dated listings expire automatically.
  */
 export const openOpportunities: OpenOpportunity[] = [
+  {
+    id: "gt-human-neuroscience-reu-2027",
+    title: "Georgia Tech Human Neuroscience REU, 2027",
+    organization: "Georgia Institute of Technology",
+    category: "Paid summer research",
+    audience: "Undergraduates interested in human neuroscience research",
+    summary:
+      "Ten weeks of mentored human neuroscience research, May 23–July 30, with EEG and fMRI training, workshops, and a final symposium. The program provides a $7,000 stipend and housing.",
+    eligibility: [
+      "All undergraduate students who are U.S. citizens or permanent residents may apply.",
+      "Ideal candidates are entering junior or senior year, interested in graduate study, and/or have limited access to neuroscience research equipment. The program encourages underrepresented students and women; these are preferences, not additional eligibility restrictions.",
+    ],
+    applicationChecklist: [
+      "Complete the official NSF ETAP application with biographical information and academic transcripts.",
+      "Provide a two-page, double-spaced personal statement covering your interest and background in human neuroscience and how the program supports your goals.",
+      "Arrange one recommendation; the application sends an upload link to your recommender.",
+    ],
+    deadline: "February 15, 2027 at 11:59 p.m. ET",
+    deadlineAt: "2027-02-15T23:59:00-05:00",
+    sourceUrl: "https://reu.neuroscience.gatech.edu/",
+    secondarySourceUrl: "https://etap.nsf.gov/award/8643/opportunity/12325",
+    featuredOnHome: true,
+  },
   {
     id: "emory-orthopaedics-summer-scholars-2027",
     title: "Emory Orthopaedics Summer Scholars, 2027",
@@ -56,7 +79,7 @@ export const openOpportunities: OpenOpportunity[] = [
     category: "Paid summer research",
     audience: "Rising college sophomores, juniors, and seniors interested in biomedical research",
     summary:
-      "Renal biology and disease research in Nashville, May 31–July 31. The published stipend is $650 weekly toward room and board; students pay housing and travel and need funds until the first July 1 payment. Needs-based travel aid may be available.",
+      "Renal biology and disease research in Nashville, May 31–July 31. The current benefits section lists $6,000 total for R25/Caver-funded participants; its FAQ still says $650 weekly. Confirm your award amount. Students pay housing, food, and travel and need funds until the first July 1 payment; needs-based travel aid may be available.",
     eligibility: [
       "GPA at least 3.0, good institutional standing, undergraduate study remaining, and valid health insurance throughout the internship.",
       "U.S. citizen, non-citizen national, or permanent resident; the program excludes F-1 students, asylum seekers, and refugees.",
@@ -722,7 +745,6 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "mayo-surf-2027",
-    applicationUnavailableReason: "Mayo announces admissions-system maintenance December 21, 7 p.m. CT–December 22, 7 a.m. CT. The portal returned a maintenance page during this review; login intermittently loads. Check for restored application access after maintenance; published deadlines are unchanged.",
     title: "Mayo Clinic Summer Undergraduate Research Fellowship (SURF), 2027",
     organization: "Mayo Clinic College of Medicine and Science",
     category: "Biomedical research · PhD and MD-PhD pathway",
@@ -747,7 +769,6 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "mayo-crisp-2027",
-    applicationUnavailableReason: "Mayo announces admissions-system maintenance December 21, 7 p.m. CT–December 22, 7 a.m. CT. The portal returned a maintenance page during this review; login intermittently loads. Check for restored application access after maintenance; published deadlines are unchanged.",
     title: "Mayo Clinic Clinical Research Internship Study Program (CRISP), 2027",
     organization: "Mayo Clinic College of Medicine and Science",
     category: "Paid clinical research internship",
