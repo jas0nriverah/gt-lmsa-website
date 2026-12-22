@@ -49,9 +49,10 @@ test("homepage features are a subset of confirmed open listings sorted by deadli
 });
 
 test("official application outages are held outside open and homepage listings", (t) => {
-  t.mock.method(Date, "now", () => Date.parse("2026-12-14T18:00:00Z"));
+  t.mock.method(Date, "now", () => Date.parse("2026-12-21T18:00:00Z"));
   const held = getUnavailableOpportunities();
   assert.deepEqual(held.map((item) => item.id).sort(), [
+    "mayo-crisp-2027", "mayo-surf-2027",
     "noaa-hollings-scholarship-2027", "uchicago-advanced-research-internship-2027",
   ]);
   for (const item of held) {

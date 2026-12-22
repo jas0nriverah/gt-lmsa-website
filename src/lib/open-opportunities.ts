@@ -19,7 +19,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 17, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 21, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -27,6 +27,50 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 17, 2026";
  * confirmation appear separately; dated listings expire automatically.
  */
 export const openOpportunities: OpenOpportunity[] = [
+  {
+    id: "emory-orthopaedics-summer-scholars-2027",
+    title: "Emory Orthopaedics Summer Scholars, 2027",
+    organization: "Emory University School of Medicine",
+    category: "Clinical observation and mentorship",
+    audience: "College juniors, seniors, gap-year students, and first- or second-year medical students",
+    summary:
+      "Six weeks of in-person orthopaedic observation, mentorship, and skills sessions in Atlanta, June 1–July 9. Housing is available and a stipend offsets travel and food; reliable transportation is required.",
+    eligibility: [
+      "Good academic standing at an accredited U.S. college or university; available for the entire session. The form explicitly permits U.S. non-citizen nationals and permanent residents; other immigration statuses should confirm eligibility.",
+      "The form asks academic level as of August 1, 2026 despite the 2027 session; confirm how to answer if your class standing has changed.",
+    ],
+    applicationChecklist: [
+      "Complete the live form, career-objective and interest responses, a 300–500-word essay, two responses of up to 300 words each, and a CV/résumé upload (PDF or Word).",
+      "One recommendation is suggested, not required; follow the form's recommender instructions. Interview if invited.",
+    ],
+    deadline: "February 19, 2027 at 11:59 p.m. EST",
+    deadlineAt: "2027-02-19T23:59:00-05:00",
+    sourceUrl: "https://med.emory.edu/departments/orthopaedics/education/orthopaedic-summer-scholars-program/index.html",
+    secondarySourceUrl: "https://form.jotform.com/Orthoform/emoryorthossp",
+    featuredOnHome: true,
+  },
+  {
+    id: "aspirnaut-undergraduate-2027",
+    title: "Aspirnaut Undergraduate Research Internship, 2027",
+    organization: "Aspirnaut · Vanderbilt University Medical Center",
+    category: "Paid summer research",
+    audience: "Rising college sophomores, juniors, and seniors interested in biomedical research",
+    summary:
+      "Renal biology and disease research in Nashville, May 31–July 31. The published stipend is $650 weekly toward room and board; students pay housing and travel and need funds until the first July 1 payment. Needs-based travel aid may be available.",
+    eligibility: [
+      "GPA at least 3.0, good institutional standing, undergraduate study remaining, and valid health insurance throughout the internship.",
+      "U.S. citizen, non-citizen national, or permanent resident; the program excludes F-1 students, asylum seekers, and refugees.",
+    ],
+    applicationChecklist: [
+      "Complete the student REDCap application and arrange an official transcript sent directly by your school or transcript service, with latest grades.",
+      "Arrange two recommendations, including one STEM instructor. All materials share the deadline. Berea College's separate December 18 deadline has passed.",
+    ],
+    deadline: "January 13, 2027 at 11:59 p.m. CST · general undergraduate route",
+    deadlineAt: "2027-01-13T23:59:00-06:00",
+    sourceUrl: "https://aspirnaut.org/undergraduate-internships/",
+    secondarySourceUrl: "https://redcap.link/2027UndergraduateDiscoveryScienceApplication",
+    featuredOnHome: true,
+  },
   {
     id: "vanderbilt-vuse-summer-research-2027",
     title: "Vanderbilt Engineering Summer Research, 2027",
@@ -178,13 +222,13 @@ export const openOpportunities: OpenOpportunity[] = [
       "Georgia residents seeking only HOPE or Zell Miller may submit GSFAPPS instead of FAFSA, but still need the GT App.",
     ],
     applicationChecklist: [
-      "Submit all forms and requested documents by January 31, 2027 for on-time consideration for need-based institutional aid and renewal of prior scholarships.",
+      "OSFA announces a February 15, 2027 extension for 2027–28 financial aid. The returning-student instructions still list January 31; confirm applicability with OSFA and submit early when possible.",
       "Check the OSFA instructions for your student type and any requested documents.",
     ],
-    deadline: "January 31, 2027",
-    deadlineAt: "2027-01-31T23:59:59-05:00",
+    deadline: "February 15, 2027 · OSFA extension; returning-student page still lists January 31",
+    deadlineAt: "2027-02-15T23:59:59-05:00",
     sourceUrl: "https://finaid.gatech.edu/apply/returning-undergraduate/",
-    secondarySourceUrl: "https://studentaid.gov/announcements-events/fafsa-support",
+    secondarySourceUrl: "https://finaid.gatech.edu/",
     featuredOnHome: true,
   },
   {
@@ -678,6 +722,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "mayo-surf-2027",
+    applicationUnavailableReason: "Mayo announces admissions-system maintenance December 21, 7 p.m. CT–December 22, 7 a.m. CT. The portal returned a maintenance page during this review; login intermittently loads. Check for restored application access after maintenance; published deadlines are unchanged.",
     title: "Mayo Clinic Summer Undergraduate Research Fellowship (SURF), 2027",
     organization: "Mayo Clinic College of Medicine and Science",
     category: "Biomedical research · PhD and MD-PhD pathway",
@@ -702,6 +747,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "mayo-crisp-2027",
+    applicationUnavailableReason: "Mayo announces admissions-system maintenance December 21, 7 p.m. CT–December 22, 7 a.m. CT. The portal returned a maintenance page during this review; login intermittently loads. Check for restored application access after maintenance; published deadlines are unchanged.",
     title: "Mayo Clinic Clinical Research Internship Study Program (CRISP), 2027",
     organization: "Mayo Clinic College of Medicine and Science",
     category: "Paid clinical research internship",
