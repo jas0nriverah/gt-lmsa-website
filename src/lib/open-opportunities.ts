@@ -722,7 +722,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "mayo-surf-2027",
-    applicationUnavailableReason: "Mayo’s admissions portal currently redirects to an official maintenance page. No reopening time is published. Check for restored access; the program’s published application deadline is unchanged.",
+    applicationUnavailableReason: "Mayo announces admissions-system maintenance December 21, 7 p.m. CT–December 22, 7 a.m. CT. The portal returned a maintenance page during this review; login intermittently loads. Check for restored application access after maintenance; published deadlines are unchanged.",
     title: "Mayo Clinic Summer Undergraduate Research Fellowship (SURF), 2027",
     organization: "Mayo Clinic College of Medicine and Science",
     category: "Biomedical research · PhD and MD-PhD pathway",
@@ -747,7 +747,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "mayo-crisp-2027",
-    applicationUnavailableReason: "Mayo’s admissions portal currently redirects to an official maintenance page. No reopening time is published. Check for restored access; the program’s published application deadline is unchanged.",
+    applicationUnavailableReason: "Mayo announces admissions-system maintenance December 21, 7 p.m. CT–December 22, 7 a.m. CT. The portal returned a maintenance page during this review; login intermittently loads. Check for restored application access after maintenance; published deadlines are unchanged.",
     title: "Mayo Clinic Clinical Research Internship Study Program (CRISP), 2027",
     organization: "Mayo Clinic College of Medicine and Science",
     category: "Paid clinical research internship",
