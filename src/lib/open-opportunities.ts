@@ -19,7 +19,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 22, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 27, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -27,6 +27,29 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 22, 2026";
  * confirmation appear separately; dated listings expire automatically.
  */
 export const openOpportunities: OpenOpportunity[] = [
+  {
+    id: "emory-healthprep-2027",
+    title: "Emory HealthPREP, Summer 2027",
+    organization: "Emory University School of Medicine and Rollins School of Public Health",
+    category: "Health professions preparation and clinical exposure",
+    audience: "First-generation and/or low-income pre-health undergraduates and recent graduates",
+    summary:
+      "June 1–July 23: six virtual weeks and two residential weeks in Atlanta. MCAT/GRE preparation and possible shadowing. $1,000 stipend; residential housing provided. Travel and meals are extra.",
+    eligibility: [
+      "U.S. citizen or permanent resident; Pell-eligible and/or first-generation college student; science and cumulative GPA each at least 2.7.",
+      "At least two undergraduate years completed. MCAT track requires two years of science/pre-health coursework including two organic-chemistry semesters; GRE track requires two years of coursework.",
+      "Commit full time, including weekdays 8 a.m.–5 p.m. and some evenings; no summer classes. Gap-year/post-baccalaureate graduates may apply.",
+    ],
+    applicationChecklist: [
+      "Use the linked unified HCOP/SDS application for HealthPREP. Prepare a personal statement of at most 500 words, CV/résumé, and financial-aid evidence if qualifying through low income.",
+      "Arrange three recommendations (two college professors) and official electronic transcripts from all colleges attended. Send directly to the program per its instructions.",
+    ],
+    deadline: "January 21, 2027 at 5:00 p.m. EST",
+    deadlineAt: "2027-01-21T17:00:00-05:00",
+    sourceUrl: "https://med.emory.edu/education/outreach-recruitment/healthprep/index.html",
+    secondarySourceUrl: "https://www.surveymonkey.com/r/VZDZRGM",
+    featuredOnHome: true,
+  },
   {
     id: "gt-human-neuroscience-reu-2027",
     title: "Georgia Tech Human Neuroscience REU, 2027",
