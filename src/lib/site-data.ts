@@ -9,6 +9,7 @@
 // Set unfinished actions to status: "coming-soon" and omit href entirely.
 // =============================================================================
 
+import { ENGAGE_URL } from "./engage";
 import type {
   ActionLink,
   Announcement,
@@ -44,8 +45,6 @@ export const contactLinks = {
   instagram: "https://www.instagram.com/lmsaplusgatech/",
   instagramHandle: "@lmsaplusgatech",
   whatsappGroup: "https://chat.whatsapp.com/IAZMENKqJ9lHofTVgz11vd?mode=gi_t",
-  // The /interest page prepares an email for the student to review and send.
-  interestForm: { status: "active" as const, href: "/interest" },
   // Fall founding board roles are filled. Keep for future openings.
   boardApplicationForm: {
     status: "coming-soon" as "coming-soon" | "active",
@@ -1150,98 +1149,11 @@ export const faqs: FAQ[] = [
   },
 ];
 
-export const involvementActions: ActionLink[] = [
-  {
-    label: "Join LMSA+",
-    description: "Create a chapter profile, request membership approval, and manage your event RSVPs when member access opens.",
-    href: "/join",
-    status: "active",
-    category: "Membership",
-    featured: true,
-  },
-  {
-    label: "Medical Student Networking Night",
-    endDate: "2026-11-04",
-    description: "Nov 4 · Emory University · Event details and RSVP",
-    href: "/events",
-    status: "active",
-    category: "Events",
-    featured: true,
-  },
-  {
-    label: "Executive Board",
-    description: "Meet LMSA+ at Georgia Tech's student leaders.",
-    href: "/board",
-    status: "active",
-    category: "Leadership",
-  },
-  {
-    label: "Express interest",
-    description:
-      "Prepare and send an email to share your interest and receive launch updates.",
-    href: contactLinks.interestForm.href,
-    status: "active",
-    category: "Membership",
-    featured: true,
-  },
-  {
-    label: "Join our WhatsApp group",
-    description: "Get chapter updates and reminders in the group chat.",
-    href: contactLinks.whatsappGroup,
-    status: "active",
-    category: "Updates",
-    featured: true,
-  },
-  {
-    label: "All quick links",
-    description: "Open the chapter link hub—perfect for saving or sharing from Instagram.",
-    href: "/links",
-    status: "active",
-    category: "Chapter",
-  },
-  {
-    label: "Follow chapter updates",
-    description: `Follow ${contactLinks.instagramHandle} for public announcements.`,
-    href: contactLinks.instagram,
-    status: "active",
-    category: "Updates",
-  },
-  {
-    label: "Email the chapter",
-    description: "Ask a question or introduce a collaboration idea.",
-    href: `mailto:${contactLinks.email}`,
-    status: "active",
-    category: "Contact",
-  },
-  {
-    label: "Help & feedback",
-    description: "Ask a question or report a website issue.",
-    href: "/help",
-    status: "active",
-    category: "Feedback",
-  },
-  {
-    label: "Partner with the chapter",
-    description: "Email the chapter with a collaboration idea.",
-    href: `mailto:${contactLinks.email}?subject=Collaboration%20with%20LMSA%20Plus%20at%20Georgia%20Tech`,
-    status: "active",
-    category: "Partnerships",
-  },
-];
-
 export const linktreeLinks: ActionLink[] = [
   {
-    label: "Join LMSA+",
-    description: "Start a chapter profile or find the latest member access updates.",
-    href: "/join",
-    status: "active",
-    category: "Membership",
-    featured: true,
-  },
-  {
-    label: "Express interest",
-    description: "Prepare and send an email to receive launch updates and chapter announcements.",
-    href: contactLinks.interestForm.href,
+    label: "Join on Engage",
+    description: "Georgia Tech chapter membership",
+    href: ENGAGE_URL,
     status: "active",
     category: "Membership",
     featured: true,
@@ -1322,13 +1234,6 @@ export const linktreeLinks: ActionLink[] = [
     category: "Contact",
   },
   {
-    label: "Help & feedback",
-    description: "Ask a question or report a website issue.",
-    href: "/help",
-    status: "active",
-    category: "Feedback",
-  },
-  {
     label: "LMSA National",
     description: "Programs, membership, and national resources.",
     href: "https://national.lmsa.net/",
@@ -1343,7 +1248,7 @@ export const linktreeLinks: ActionLink[] = [
     category: "LMSA",
   },
   {
-    label: "Become an LMSA member",
+    label: "LMSA National membership",
     description: "National membership categories and benefits.",
     href: "https://national.lmsa.net/join/",
     status: "active",

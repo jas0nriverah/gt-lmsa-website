@@ -1,16 +1,16 @@
 # LMSA+ at Georgia Tech
 
-The Latino Medical Student Association Plus chapter at Georgia Tech connects pre-health students with mentorship, service, and professional opportunities. This repository powers the chapter website and its member portal.
+The Latino Medical Student Association Plus chapter at Georgia Tech connects pre-health students with mentorship, service, and professional opportunities. This repository powers the chapter website and its private officer dashboard.
 
 [Visit the chapter website](https://www.gt-lmsa.com)
 
 ## What’s on the site
 
 - **Students** can explore chapter events, pre-health resources, scholarships, and research opportunities.
-- **Members** can sign in with Google, complete a profile, register for events, and access their check-in tickets.
-- **Officers** can review membership requests, manage events and registrations, and record attendance.
+- **Membership** is managed through [Georgia Tech Engage](https://gatech.campuslabs.com/engage/organization/lmsa). Public event pages link to external registration where available.
+- **Officers** sign in at `/officer` to manage events and review historical records.
 
-The site uses Next.js, React, and TypeScript with Tailwind CSS. PostgreSQL stores member and event records, and Better Auth handles Google sign-in.
+The site uses Next.js, React, and TypeScript with Tailwind CSS. PostgreSQL stores member and event records, and Better Auth handles officer sign-in with Google.
 
 ## How officers use the AI agent
 

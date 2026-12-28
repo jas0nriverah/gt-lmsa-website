@@ -29,10 +29,16 @@ psql "$DATABASE_ADMIN_URL" -X -v ON_ERROR_STOP=1 -f scripts/runtime-role.sql
 
 ## Officer access
 
-After the chapter approves an officer, have them sign in with Google. Use their verified Better Auth user ID and an administrator connection to grant access.
+Sign-in at `/officer` is limited to existing, verified Google identities with an officer role. Public registration and implicit account linking are disabled. The website no longer creates profiles, reservations or check-in tickets.
+
+For a chapter-approved officer with an existing linked Google identity, verify their Better Auth user ID and grant access using an administrator connection. The grant command cannot create an identity. A new identity requires separate administrator provisioning before sign-in. Never enable open registration to grant an officer role.
 
 ```sh
 DATABASE_URL="$DATABASE_ADMIN_URL" npm run db:grant-officer -- VERIFIED_USER_ID --confirm
 ```
 
-Public content belongs in source control. Keep member profiles, attendance records, and database backups private. The public interest form prepares an email for the student to send, while the member portal saves profile and registration information in PostgreSQL.
+Public content belongs in source control. Keep member profiles, attendance records, and database backups private. Joining goes directly to Georgia Tech Engage. Keep the chapter URL in `src/lib/engage.ts`. For external registration, add the approved event ID and URL to `src/lib/external-event-rsvp.ts` and check the public event page. Historical member and attendance records remain private.
+
+## Public content
+
+The homepage shows up to two scheduled chapter events and three open featured opportunities. Use `featuredOnHome` in `src/lib/open-opportunities.ts` to nominate listings. Expired, unavailable and unconfirmed applications are excluded. Keep IDs stable for links from the homepage. Set `inAtlanta` for local placements and `hasStipend` for confirmed stipends. A category containing “paid” also qualifies. For eligibility by class year, include the specific year and whether it is current or rising in the searchable audience field. Resources are maintained separately in the resource categories, with deadlines and application details in Opportunities.

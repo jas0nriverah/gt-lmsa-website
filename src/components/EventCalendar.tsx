@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { CampusCalendarDate, ChapterEvent } from "@/lib/site-types";
+import type { CampusCalendarDate, ChapterEvent, ExternalEvent } from "@/lib/site-types";
 import { hasEnded } from "@/lib/event-dates";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -25,18 +25,20 @@ const MAX_YEAR = 2100;
 type CalendarItem = {
   id: string;
   title: string;
-  kind: "chapter" | "national" | "campus";
+  kind: "chapter" | "national" | "campus" | "external";
   href?: string;
 };
 
 const SCOPE_LABELS = {
   chapter: "Chapter event",
+  external: "External event",
   national: "National event",
   campus: "Georgia Tech",
 };
 
 const ITEM_COLORS = {
   chapter: "bg-gt-cream text-gt-navy hover:bg-gt-gold/30",
+  external: "bg-purple-50 text-purple-900 hover:bg-purple-100",
   national: "bg-purple-50 text-purple-900 hover:bg-purple-100",
   campus: "bg-gt-navy/10 text-gt-navy hover:bg-gt-navy/15",
 };
@@ -65,7 +67,7 @@ function initialView(
   today: string,
 ) {
   const dated = chapterEvents
-    .filter((event) => event.startDate && !hasEnded(event, today))
+    .filter((event) => event.startDate && event.status !== "past" && !hasEnded(event, today))
     .map((event) => parseLocalDate(event.startDate! < today ? today : event.startDate!))
     .sort((a, b) => a.getTime() - b.getTime());
 
@@ -80,10 +82,12 @@ function initialView(
 export function EventCalendar({
   events,
   campusDates = [],
+  externalEvents = [],
   today,
 }: {
   events: ChapterEvent[];
   campusDates?: CampusCalendarDate[];
+  externalEvents?: Pick<ExternalEvent, "id" | "title" | "startDate" | "endDate">[];
   today: string;
 }) {
   const startingPoint = useMemo(
@@ -108,20 +112,27 @@ export function EventCalendar({
 
     for (const event of events) {
       if (!event.startDate) continue;
+      const kind = event.scope ?? "chapter";
       for (const day of eachDayInRange(event.startDate, event.endDate)) {
         addItem(day, {
           id: event.id,
           title: event.title,
-          kind: event.scope ?? "chapter",
-          href: `#${event.id}`,
+          kind,
+          href: kind === "chapter" && event.detailsUrl ? event.detailsUrl : `#${event.id}`,
         });
+      }
+    }
+
+    for (const event of externalEvents) {
+      for (const day of eachDayInRange(event.startDate, event.endDate)) {
+        addItem(day, { id: event.id, title: event.title, kind: "external", href: `#${event.id}` });
       }
     }
 
     for (const campusDate of campusDates) {
       for (const day of eachDayInRange(campusDate.startDate, campusDate.endDate)) {
         addItem(day, {
-          id: `${campusDate.id}-${day.toISOString().slice(0, 10)}`,
+          id: campusDate.id,
           title: campusDate.title,
           kind: "campus",
           href: campusDate.sourceUrl,
@@ -130,7 +141,7 @@ export function EventCalendar({
     }
 
     return map;
-  }, [events, campusDates, year, monthIndex]);
+  }, [events, externalEvents, campusDates, year, monthIndex]);
 
   const firstDay = new Date(year, monthIndex, 1).getDay();
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
@@ -170,7 +181,8 @@ export function EventCalendar({
   }
 
   const nextChapterEvents = events.filter((event) =>
-    (!event.scope || event.scope === "chapter") && event.startDate && !hasEnded(event, today));
+    (!event.scope || event.scope === "chapter") && event.startDate &&
+    event.status !== "past" && !hasEnded(event, today));
 
   function goToNextChapterEvent() {
     if (!nextChapterEvents.length) return;
@@ -192,14 +204,15 @@ export function EventCalendar({
               {MONTH_NAMES[monthIndex]} {year}
             </h3>
             <p className="mt-1 text-sm text-white/70">
-              Gold = chapter · Purple = national · Navy = Georgia Tech
+              Gold = chapter · Purple = national or external · Navy = Georgia Tech
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => shiftMonth(-1)}
-              className="rounded-full border border-white/25 px-3 py-2 text-sm font-bold transition hover:bg-white/10"
+              disabled={year === MIN_YEAR && monthIndex === 0}
+              className="rounded-full border border-white/25 px-3 py-2 text-sm font-bold transition hover:bg-white/10 disabled:opacity-50"
               aria-label="Previous month"
             >
               ← Prev
@@ -225,8 +238,8 @@ export function EventCalendar({
             <input
               id="calendar-year"
               type="number"
-              min={1900}
-              max={2100}
+              min={MIN_YEAR}
+              max={MAX_YEAR}
               value={draftYear}
               onChange={(event) => {
                 setDraftYear(event.target.value);
@@ -242,7 +255,8 @@ export function EventCalendar({
             <button
               type="button"
               onClick={() => shiftMonth(1)}
-              className="rounded-full border border-white/25 px-3 py-2 text-sm font-bold transition hover:bg-white/10"
+              disabled={year === MAX_YEAR && monthIndex === 11}
+              className="rounded-full border border-white/25 px-3 py-2 text-sm font-bold transition hover:bg-white/10 disabled:opacity-50"
               aria-label="Next month"
             >
               Next →
@@ -263,7 +277,7 @@ export function EventCalendar({
             disabled={!nextChapterEvents.length}
             className="rounded-full border border-gt-gold/50 px-3 py-1.5 text-xs font-bold text-gt-gold transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {nextChapterEvents.length ? "Jump to next chapter event" : "No upcoming chapter event"}
+            Next chapter event
           </button>
         </div>
       </div>
@@ -278,7 +292,7 @@ export function EventCalendar({
               return (
                 <li key={day}>
                   <p className="mb-2 text-sm font-bold text-gt-navy">
-                    <time dateTime={isoDate}>
+                    <time dateTime={isoDate} aria-current={isoDate === today ? "date" : undefined}>
                       {WEEKDAYS[date.getDay()]}, {MONTH_NAMES[monthIndex]} {day}
                     </time>
                     {isoDate === today ? <span className="ml-2 text-gt-dark-gold">Today</span> : null}
@@ -311,7 +325,7 @@ export function EventCalendar({
           </ol>
         ) : (
           <p className="py-4 text-sm leading-relaxed text-slate-600">
-            No dated events or Georgia Tech calendar dates are listed for this month. Choose another month to explore the calendar.
+            No events or academic dates this month.
           </p>
         )}
       </div>
@@ -327,13 +341,15 @@ export function EventCalendar({
         ))}
         {cells.map((day, index) => {
           const dayItems = day ? itemsByDay.get(day) : undefined;
+          const isoDate = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const isToday = isoDate === today;
           const hasChapter = Boolean(
             dayItems?.some((item) => item.kind === "chapter"),
           );
           const hasCampus = Boolean(
             dayItems?.some((item) => item.kind === "campus"),
           );
-          const hasNational = Boolean(dayItems?.some((item) => item.kind === "national"));
+          const hasNetwork = Boolean(dayItems?.some((item) => item.kind === "national" || item.kind === "external"));
 
           return (
             <div
@@ -341,20 +357,23 @@ export function EventCalendar({
               className={`min-h-20 min-w-0 bg-white p-1 sm:p-2 ${
                 hasChapter
                   ? "ring-2 ring-inset ring-gt-gold"
-                  : hasNational ? "ring-2 ring-inset ring-purple-300" : hasCampus
+                  : hasNetwork ? "ring-2 ring-inset ring-purple-300" : hasCampus
                     ? "ring-1 ring-inset ring-gt-navy/30"
                     : ""
               }`}
             >
               {day ? (
                 <>
-                  <p
-                    className={`text-sm font-bold ${
-                      hasChapter || hasCampus || hasNational ? "text-gt-navy" : "text-slate-400"
+                  <time
+                    dateTime={isoDate}
+                    aria-current={isToday ? "date" : undefined}
+                    className={`inline-flex min-w-5 items-center justify-center rounded-full text-sm font-bold ${
+                      isToday ? "bg-gt-navy text-white" :
+                      hasChapter || hasCampus || hasNetwork ? "text-gt-navy" : "text-slate-400"
                     }`}
                   >
                     {day}
-                  </p>
+                  </time>
                   {dayItems?.length ? (
                     <ul className="mt-1 space-y-1">
                       {dayItems.map((item) => (
@@ -371,11 +390,7 @@ export function EventCalendar({
                                   ? "noopener noreferrer"
                                   : undefined
                               }
-                              className={`block break-words rounded-md px-0.5 py-1 text-[0.65rem] font-bold leading-snug sm:px-1.5 ${
-                                item.kind === "chapter"
-                                  ? "bg-gt-cream text-gt-navy hover:bg-gt-gold/30"
-                                  : item.kind === "national" ? "bg-purple-50 text-purple-900 hover:bg-purple-100" : "bg-gt-navy/10 text-gt-navy hover:bg-gt-navy/15"
-                              }`}
+                              className={`block break-words rounded-md px-0.5 py-1 text-[0.65rem] font-bold leading-snug sm:px-1.5 ${ITEM_COLORS[item.kind]}`}
                             >
                               <span className="mb-0.5 block text-[0.6rem] font-medium">{SCOPE_LABELS[item.kind]}</span>
                               {item.title}
@@ -396,6 +411,11 @@ export function EventCalendar({
           );
         })}
       </div>
+      {itemsByDay.size === 0 ? (
+        <p className="hidden px-5 py-4 text-sm text-slate-600 md:block">
+          No events or academic dates this month.
+        </p>
+      ) : null}
       <p className="border-t border-slate-200/80 bg-gt-cream px-5 py-3 text-xs leading-5 text-slate-600">
         Georgia Tech dates come from the Registrar&apos;s tentative five-term
         calendar and may change.{" "}

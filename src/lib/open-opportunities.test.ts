@@ -35,17 +35,20 @@ test("nomination notices expire after their national deadlines", (t) => {
   assert.deepEqual(getNominationOpportunities(), []);
 });
 
-test("homepage features are a subset of confirmed open listings sorted by deadline", (t) => {
-  t.mock.method(Date, "now", () => Date.parse("2026-10-20T12:00:00Z"));
+test("homepage features are capped at the first three confirmed open features by deadline", (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2026-12-27T12:00:00Z"));
   const open = getOpenNowOpportunities();
-  const featured = getHomeOpenOpportunities();
   const deadlines = open.map((item) => item.deadlineAt ? Date.parse(item.deadlineAt) : Infinity);
   assert.ok(deadlines.every((deadline, index) => index === 0 || deadline >= deadlines[index - 1]));
-  for (const item of featured) {
-    assert.ok(item.featuredOnHome);
-    assert.ok(open.includes(item));
-    assert.ok(!item.requiresCampusConfirmation);
-  }
+  const eligibleFeatures = open.filter((item) => item.featuredOnHome);
+  assert.ok(eligibleFeatures.length > 3);
+  assert.deepEqual(getHomeOpenOpportunities(), eligibleFeatures.slice(0, 3));
+});
+
+test("opportunity IDs are unique and usable as directory fragments", () => {
+  const ids = openOpportunities.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 });
 
 test("official application outages are held outside open and homepage listings", (t) => {
@@ -56,7 +59,6 @@ test("official application outages are held outside open and homepage listings",
   ]);
   for (const id of ["mayo-crisp-2027", "mayo-surf-2027"]) {
     assert.ok(getOpenNowOpportunities().some((item) => item.id === id));
-    assert.ok(getHomeOpenOpportunities().some((item) => item.id === id));
   }
   for (const item of held) {
     assert.ok(!getOpenNowOpportunities().some((candidate) => candidate.id === item.id));

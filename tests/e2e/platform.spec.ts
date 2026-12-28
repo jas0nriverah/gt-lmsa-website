@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { Pool } from "pg";
 
@@ -6,6 +6,7 @@ const appOrigin = "http://127.0.0.1:3100";
 const fixtureOrigin = "http://127.0.0.1:3111";
 const testDatabaseUrl = process.env.TEST_DATABASE_URL!;
 let createdEventId: string | undefined;
+let createdUserId: string | undefined;
 
 function atlantaDateTimeInput(instant: Date): string {
   const values = new Map<string, string>(
@@ -23,56 +24,61 @@ function atlantaDateTimeInput(instant: Date): string {
 }
 
 test.afterEach(async () => {
-  if (!createdEventId) return;
+  if (!createdEventId && !createdUserId) return;
   const pool = new Pool({ connectionString: testDatabaseUrl, max: 1 });
   try {
-    await pool.query("DELETE FROM events WHERE id = $1", [createdEventId]);
+    if (createdEventId) await pool.query("DELETE FROM events WHERE id = $1", [createdEventId]);
+    if (createdUserId) await pool.query('DELETE FROM "user" WHERE id = $1', [createdUserId]);
   } finally {
     createdEventId = undefined;
+    createdUserId = undefined;
     await pool.end();
   }
 });
 
-test("resource search and category filters work on a narrow viewport", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/resources");
-
-  await page.getByRole("searchbox", { name: "Search the directory" }).fill("MCAT");
-  await expect(page.locator(".resource-entry")).toHaveCount(2);
-
-  await page.getByRole("button", { name: "Medical-school applications", exact: true }).click();
-  await expect(page.locator(".resource-entry")).toHaveCount(1);
-  await expect(page.getByText(/1 resource in Medical-school applications matching/i)).toBeVisible();
-  await expect.poll(() => page.evaluate(
-    () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-  )).toBe(true);
-});
-
-test("synthetic member and officer can complete the reviewed chapter journey", async ({ page }) => {
+test("officers manage historical members and attendance while legacy sessions are denied", async ({ page }) => {
   const runId = randomUUID().slice(0, 8);
   const memberName = `Playwright Member ${runId}`;
   const eventTitle = `Synthetic browser event ${runId}`;
+  const userId = randomUUID();
+  const memberId = randomUUID();
+  const registrationId = randomUUID();
+  const ticketCode = randomBytes(32).toString("base64url");
 
-  await page.goto(`${fixtureOrigin}/member`);
-  await expect(page.getByRole("heading", { name: "Create your profile" })).toBeVisible();
-  await page.getByLabel("Name", { exact: true }).fill(memberName);
-  await page.getByRole("button", { name: "Create member profile" }).click();
-  await expect(page.getByRole("heading", { name: `Welcome, ${memberName}` })).toBeVisible();
-  await expect(page.getByText("pending", { exact: true })).toBeVisible();
-
-  const officerApiStatus = await page.evaluate(async () =>
-    (await fetch("/api/platform/officer/analytics")).status,
-  );
-  expect(officerApiStatus).toBe(403);
   await page.goto("/officer");
-  await expect(page.getByRole("status").filter({
-    hasText: "This signed-in account does not have officer dashboard access.",
-  })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeVisible();
+  await page.goto(`${fixtureOrigin}/member`);
+  await page.goto("/officer");
+  const legacySession = await page.request.get("/api/platform/officer/analytics");
+  expect(legacySession.status()).toBe(403);
+  const profileEdit = await page.request.patch("/api/platform/me", {
+    headers: { origin: appOrigin },
+    data: { name: memberName, academicYear: "", major: "", interests: [] },
+  });
+  expect(profileEdit.status()).toBe(404);
+  await expect(page.getByRole("status").filter({ hasText: "Officer access is required for this dashboard." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Officer workspace" })).toHaveCount(0);
+
+  createdUserId = userId;
+  const pool = new Pool({ connectionString: testDatabaseUrl, max: 1 });
+  try {
+    await pool.query('INSERT INTO "user" (id, name, email, "emailVerified") VALUES ($1, $2, $3, true)', [
+      userId, memberName, `${userId}@example.test`,
+    ]);
+    await pool.query(
+      "INSERT INTO members (id, user_id, name, email) VALUES ($1, $2, $3, $4)",
+      [memberId, userId, memberName, `${userId}@example.test`],
+    );
+  } finally {
+    await pool.end();
+  }
 
   await page.goto(`${fixtureOrigin}/officer`);
   await expect(page.getByRole("heading", { name: "Officer workspace" })).toBeVisible();
   const officerViews = page.getByRole("navigation", { name: "Officer dashboard views" });
   await officerViews.getByRole("button", { name: "Members" }).click();
+  await page.getByLabel("Search members").fill(memberName);
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   const pendingMember = page.locator("article").filter({ hasText: memberName });
   await expect(pendingMember).toBeVisible();
   await pendingMember.getByRole("button", { name: "Approve membership" }).click();
@@ -92,7 +98,6 @@ test("synthetic member and officer can complete the reviewed chapter journey", a
   await page.getByLabel("Starts at").fill(atlantaDateTimeInput(start));
   await page.getByLabel("Ends at").fill(atlantaDateTimeInput(end));
   await page.getByLabel("Publication status").selectOption("published");
-  await page.getByLabel("Registration status").selectOption("open");
 
   const eventCreated = page.waitForResponse((response) =>
     new URL(response.url()).pathname === "/api/platform/officer/events" &&
@@ -109,31 +114,21 @@ test("synthetic member and officer can complete the reviewed chapter journey", a
   createdEventId = eventId;
   await expect(page.getByRole("status").filter({ hasText: "Event was created." })).toBeVisible();
 
-  await page.goto(`${fixtureOrigin}/member`);
-  await expect(page.getByRole("heading", { name: `Welcome, ${memberName}` })).toBeVisible();
-  const upcomingPanel = page.locator("section.card").filter({
-    has: page.getByRole("heading", { name: "Upcoming events" }),
-  });
-  const eventCard = upcomingPanel.locator("article").filter({ hasText: eventTitle });
-  await expect(eventCard).toBeVisible();
-  await eventCard.getByRole("button", { name: "RSVP", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "You’re registered for this event." })).toBeVisible();
-  await eventCard.getByRole("button", { name: "Cancel RSVP" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Your RSVP was cancelled." })).toBeVisible();
-  await eventCard.getByRole("button", { name: "RSVP", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "You’re registered for this event." })).toBeVisible();
+  const attendancePool = new Pool({ connectionString: testDatabaseUrl, max: 1 });
+  try {
+    await attendancePool.query(
+      `INSERT INTO registrations (id, member_id, event_id, ticket_token_hash, ticket_expires_at)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [registrationId, memberId, eventId, createHash("sha256").update(ticketCode).digest("hex"), end],
+    );
+  } finally {
+    await attendancePool.end();
+  }
 
-  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: appOrigin });
-  await page.getByRole("button", { name: "Get ticket code" }).click();
-  const ticketField = page.getByRole("textbox", { name: "Opaque ticket code" });
-  await expect(ticketField).toHaveValue(/^[A-Za-z0-9_-]{43}$/);
-  const ticketCode = await ticketField.inputValue();
-  await page.getByRole("button", { name: "Copy code" }).click();
-  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(ticketCode);
+  const publicResponse = await page.request.get(`/api/platform/events/${eventId}`);
+  expect(publicResponse.status()).toBe(200);
+  expect((await publicResponse.json()).data).toMatchObject({ title: eventTitle, registeredCount: 1 });
 
-  await page.goto(`${fixtureOrigin}/officer`);
-  await expect(page.getByRole("heading", { name: "Officer workspace" })).toBeVisible();
   await page.getByRole("navigation", { name: "Officer dashboard views" })
     .getByRole("button", { name: "Attendance" }).click();
   const eventSelect = page.locator("#checkin-event");
@@ -142,16 +137,24 @@ test("synthetic member and officer can complete the reviewed chapter journey", a
 
   const registrationRow = page.getByRole("row").filter({ hasText: memberName });
   await expect(registrationRow).toBeVisible();
-  const registrationId = (await registrationRow.locator("td").nth(0).innerText()).trim();
-  expect(registrationId).toMatch(/^[0-9a-f-]{36}$/i);
+  await expect(registrationRow.locator("td").nth(0)).toHaveText(registrationId);
 
   await page.getByRole("radio", { name: "Pasted ticket code" }).check();
   await page.getByLabel("Attendee ticket code").fill(ticketCode);
   const confirmation = page.getByRole("checkbox", {
     name: "I confirm that the attendee presented this registration ID or ticket code for the selected event.",
   });
+  const waitForCheckIn = () => page.waitForResponse(response =>
+    new URL(response.url()).pathname === `/api/platform/officer/events/${eventId}/check-in` &&
+    response.request().method() === "POST",
+  );
   await confirmation.check();
+  const firstCheckIn = waitForCheckIn();
   await page.getByRole("button", { name: "Confirm check-in" }).click();
+  const firstResponse = await firstCheckIn;
+  expect(firstResponse.status()).toBe(200);
+  const firstResult = (await firstResponse.json()).data;
+  expect(firstResult.checkedInAt).toEqual(expect.any(String));
   await expect(page.getByRole("status").filter({ hasText: `Check-in confirmed for ${memberName}` })).toBeVisible();
   const checkedInAt = registrationRow.locator("td").nth(3);
   await expect(checkedInAt).not.toHaveText("Not checked in");
@@ -160,8 +163,11 @@ test("synthetic member and officer can complete the reviewed chapter journey", a
   await page.getByRole("radio", { name: "Registration ID" }).check();
   await page.getByRole("textbox", { name: "Registration ID" }).fill(registrationId);
   await confirmation.check();
+  const repeatedCheckIn = waitForCheckIn();
   await page.getByRole("button", { name: "Confirm check-in" }).click();
-  await expect(page.getByRole("status").filter({ hasText: `Check-in confirmed for ${memberName}` })).toBeVisible();
+  const repeatedResponse = await repeatedCheckIn;
+  expect(repeatedResponse.status()).toBe(200);
+  expect((await repeatedResponse.json()).data.checkedInAt).toBe(firstResult.checkedInAt);
   await expect(checkedInAt).toHaveText(firstRecordedTime);
 });
 
@@ -185,7 +191,6 @@ test("officers preserve stale event edits, explicitly reload, and filter activit
     await page.getByLabel("Starts at").fill("");
     await page.getByLabel("Ends at").fill("");
     await page.getByLabel("Publication status").selectOption("draft");
-    await page.getByLabel("Registration status").selectOption("closed");
 
     const eventCreated = page.waitForResponse((response) =>
       new URL(response.url()).pathname === "/api/platform/officer/events" &&

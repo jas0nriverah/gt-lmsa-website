@@ -6,13 +6,9 @@ import type { NavLink } from "./site-types";
  */
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Executive Board", href: "/board" },
   { label: "Events", href: "/events" },
+  { label: "Executive Board", href: "/board" },
+  { label: "Opportunities", href: "/opportunities" },
   { label: "Resources", href: "/resources" },
   { label: "About", href: "/about" },
-];
-
-/** Private member tools stay available without competing with public navigation. */
-export const memberNavLinks: NavLink[] = [
-  { label: "Member sign-in", href: "/member" },
 ];

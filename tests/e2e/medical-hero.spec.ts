@@ -92,7 +92,7 @@ async function expectCanvasIdle(background: Locator) {
   await expect.poll(() => background.getAttribute("data-displacement").then(Number), { intervals: [16, 32, 50], timeout: 5500 }).toBe(0);
 }
 
-test("welcome hero fits mobile, previews the board, and keeps its canvas static", async ({ page }) => {
+test("welcome hero fits mobile, shows the full board, and keeps its canvas static", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
@@ -105,6 +105,8 @@ test("welcome hero fits mobile, previews the board, and keeps its canvas static"
   await expect(background).toHaveCSS("pointer-events", "none");
   await expectStaticCanvas(background);
 
+  await expect(page.locator('a[href="/member"], a[href="/help"], a[href="/join"]')).toHaveCount(0);
+  expect(await page.locator("main li a[href^='/opportunities#']").count()).toBeLessThanOrEqual(3);
   const board = page.locator("#executive-board .board-person");
   await expect(board).toHaveCount(8);
   for (const card of await board.all()) {
@@ -114,15 +116,14 @@ test("welcome hero fits mobile, previews the board, and keeps its canvas static"
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
-test("executive board and help pages are available from the public site", async ({ page }) => {
+test("board and quick links lead students to Engage", async ({ page }) => {
   await page.goto("/board");
   await expect(page.getByRole("heading", { name: "Executive board" })).toBeVisible();
   await expect(page.locator(".board-person")).toHaveCount(8);
 
-  await page.goto("/help");
-  await expect(page.getByRole("heading", { name: "How can we help?" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Open email to send" })).toBeVisible();
-  await expect(page.getByText(/does not submit or store your message/i)).toBeVisible();
+  await page.goto("/links");
+  await expect(page.getByRole("link", { name: /Join on Engage/ })).toHaveAttribute("href", "https://gatech.campuslabs.com/engage/organization/lmsa");
+  await expect(page.locator('a[href="/help"], a[href="/member"], a[href="/interest"], a[href="/join"]')).toHaveCount(0);
 });
 
 test("home is an explicit link in desktop navigation and the mobile menu", async ({ page }) => {
@@ -227,8 +228,9 @@ test("desktop lens reveals and magnifies tissue beneath the pointer, then settle
   expect(await canvasFrame(background)).toBe(idleFrame);
 
   const hero = page.getByRole("region", { name: "Welcome to GT-LMSA+", exact: true });
-  await hero.getByRole("link", { name: "Join LMSA+", exact: true }).click();
-  await expect(page).toHaveURL(/\/join(?:\?|$)/);
+  await expect(hero.getByRole("link", { name: "Join on Engage", exact: true })).toHaveAttribute("href", "https://gatech.campuslabs.com/engage/organization/lmsa");
+  await hero.getByRole("link", { name: "Events", exact: true }).click();
+  await expect(page).toHaveURL(/\/events$/);
 });
 
 test("enabling reduced motion during an active lens clears all motion", async ({ page }) => {

@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import type {
   AuditAction,
@@ -6,16 +6,14 @@ import type {
   Analytics,
   EventInput,
   Member,
-  MemberHome,
-  MemberInput,
   MembershipStatus,
   Page,
   PlatformEvent,
   Registration,
-  Ticket,
 } from "../lib/platform-contracts";
 import { AUDIT_ACTIONS } from "../lib/platform-contracts";
 import { PlatformError } from "./errors";
+import { requireOfficerRole } from "./officer-access";
 import type { Actor, ListQuery } from "./validation";
 import { normalizeEmail, requireVerified, uuid } from "./validation";
 
@@ -135,24 +133,24 @@ function mapMember(row: DbRow): Member {
   };
 }
 
-function mapEvent(row: DbRow, prefix = ""): PlatformEvent {
-  const attendanceCount = value(row, `${prefix}attendance_count`);
+function mapEvent(row: DbRow): PlatformEvent {
+  const attendanceCount = value(row, "attendance_count");
   return {
-    id: asString(value(row, `${prefix}id`)),
-    title: asString(value(row, `${prefix}title`)),
-    description: asString(value(row, `${prefix}description`)),
-    location: asString(value(row, `${prefix}location`)),
-    category: asString(value(row, `${prefix}category`)),
-    timingLabel: asString(value(row, `${prefix}timing_label`)),
-    startsAt: asIsoOrNull(value(row, `${prefix}starts_at`)),
-    endsAt: asIsoOrNull(value(row, `${prefix}ends_at`)),
-    publicationStatus: asString(value(row, `${prefix}publication_status`)) as PlatformEvent["publicationStatus"],
-    registrationStatus: asString(value(row, `${prefix}registration_status`)) as PlatformEvent["registrationStatus"],
-    registrationOpensAt: asIsoOrNull(value(row, `${prefix}registration_opens_at`)),
-    registrationClosesAt: asIsoOrNull(value(row, `${prefix}registration_closes_at`)),
-    capacity: value(row, `${prefix}capacity`) === null ? null : asNumber(value(row, `${prefix}capacity`)),
-    registeredCount: asNumber(value(row, `${prefix}registered_count`)),
-    version: asNumber(value(row, `${prefix}version`)),
+    id: asString(value(row, "id")),
+    title: asString(value(row, "title")),
+    description: asString(value(row, "description")),
+    location: asString(value(row, "location")),
+    category: asString(value(row, "category")),
+    timingLabel: asString(value(row, "timing_label")),
+    startsAt: asIsoOrNull(value(row, "starts_at")),
+    endsAt: asIsoOrNull(value(row, "ends_at")),
+    publicationStatus: asString(value(row, "publication_status")) as PlatformEvent["publicationStatus"],
+    registrationStatus: asString(value(row, "registration_status")) as PlatformEvent["registrationStatus"],
+    registrationOpensAt: asIsoOrNull(value(row, "registration_opens_at")),
+    registrationClosesAt: asIsoOrNull(value(row, "registration_closes_at")),
+    capacity: value(row, "capacity") === null ? null : asNumber(value(row, "capacity")),
+    registeredCount: asNumber(value(row, "registered_count")),
+    version: asNumber(value(row, "version")),
     ...(attendanceCount === null || attendanceCount === undefined
       ? {}
       : { attendanceCount: asNumber(attendanceCount) }),
@@ -168,9 +166,6 @@ function mapRegistration(row: DbRow): Registration {
     createdAt: asIso(value(row, "created_at")),
     checkedInAt: asIsoOrNull(value(row, "checked_in_at")),
   };
-  if (value(row, "ev_id") !== undefined && value(row, "ev_id") !== null) {
-    registration.event = mapEvent(row, "ev_");
-  }
   if (value(row, "member_name") !== undefined) {
     registration.member = {
       name: asString(value(row, "member_name")),
@@ -192,42 +187,6 @@ function assertPage(query: ListQuery): void {
 
 function offsetFor(query: ListQuery): number {
   return (query.page - 1) * query.pageSize;
-}
-
-async function officerFlag(db: Database, userId: string): Promise<boolean> {
-  const result = await db.query<DbRow>("SELECT EXISTS (SELECT 1 FROM officers WHERE user_id = $1) AS is_officer", [userId]);
-  return value(result.rows[0], "is_officer") === true;
-}
-
-async function requireOfficer(db: Database, actor: Actor): Promise<void> {
-  if (!await officerFlag(db, actor.userId)) fail("FORBIDDEN", "Officer access is required.", 403);
-}
-
-async function requireMember(db: Database, actor: Actor, activeOnly: boolean): Promise<DbRow> {
-  const result = await db.query<DbRow>(
-    `SELECT id, user_id, name, email, status, academic_year, major, interests, created_at
-       FROM members WHERE user_id = $1 FOR UPDATE`,
-    [actor.userId],
-  );
-  const member = result.rows[0];
-  if (!member) fail("MEMBERSHIP_REQUIRED", "Complete the membership form before continuing.", 403);
-  if (activeOnly && value(member, "status") !== "active") {
-    fail("MEMBERSHIP_INACTIVE", "An approved active membership is required.", 403);
-  }
-  return member;
-}
-
-async function preflightMemberEligibility(pool: Pool, actor: Actor, activeOnly: boolean): Promise<void> {
-  // Check eligibility without taking a member lock; the transaction rechecks under lock after locking the event.
-  const result = await pool.query<DbRow>(
-    "SELECT status FROM members WHERE user_id = $1",
-    [actor.userId],
-  );
-  const member = result.rows[0];
-  if (!member) fail("MEMBERSHIP_REQUIRED", "Complete the membership form before continuing.", 403);
-  if (activeOnly && value(member, "status") !== "active") {
-    fail("MEMBERSHIP_INACTIVE", "An approved active membership is required.", 403);
-  }
 }
 
 function eventSelect(attendance = false): string {
@@ -383,34 +342,6 @@ async function countRegistered(db: Database, eventId: string): Promise<number> {
   return asNumber(value(result.rows[0], "count"));
 }
 
-function eventCanAcceptRsvp(event: DbRow, now: Date): void {
-  if (value(event, "publication_status") !== "published") {
-    fail("EVENT_UNAVAILABLE", "This event is not accepting registrations.", 409);
-  }
-  if (value(event, "registration_status") !== "open") {
-    fail("REGISTRATION_CLOSED", "Registration for this event is closed.", 409);
-  }
-  const startsAt = value(event, "starts_at");
-  const endsAt = value(event, "ends_at");
-  if (startsAt === null || startsAt === undefined || endsAt === null || endsAt === undefined) {
-    fail("EVENT_TIME_UNCONFIRMED", "Registration is unavailable until the event time is confirmed.", 409);
-  }
-  if (now.getTime() >= asDate(startsAt).getTime()) {
-    fail("REGISTRATION_CLOSED", "Registration for this event has closed because the event has started.", 409);
-  }
-  const opensAt = value(event, "registration_opens_at");
-  const closesAt = value(event, "registration_closes_at");
-  if (opensAt !== null && now.getTime() < asDate(opensAt).getTime()) {
-    fail("REGISTRATION_NOT_OPEN", "Registration has not opened yet.", 409);
-  }
-  if (closesAt !== null && now.getTime() >= asDate(closesAt).getTime()) {
-    fail("REGISTRATION_CLOSED", "Registration for this event is closed.", 409);
-  }
-  if (now.getTime() > asDate(endsAt).getTime()) {
-    fail("REGISTRATION_CLOSED", "Registration for this event is closed.", 409);
-  }
-}
-
 async function pageCounts(db: Database, countSql: string, values: unknown[]): Promise<number> {
   const result = await db.query<DbRow>(countSql, values);
   return asNumber(value(result.rows[0], "total"));
@@ -436,17 +367,6 @@ function makeEventFilters(query: ListQuery, includeDrafts: boolean): { where: st
   return { where: filters.length ? `WHERE ${filters.join(" AND ")}` : "", values };
 }
 
-function registrationEventColumns(): string {
-  return `e.id AS ev_id, e.title AS ev_title, e.description AS ev_description,
-    e.location AS ev_location, e.category AS ev_category, e.timing_label AS ev_timing_label,
-    e.starts_at AS ev_starts_at, e.ends_at AS ev_ends_at,
-    e.publication_status AS ev_publication_status, e.registration_status AS ev_registration_status,
-    e.registration_opens_at AS ev_registration_opens_at, e.registration_closes_at AS ev_registration_closes_at,
-    e.capacity AS ev_capacity, e.version AS ev_version,
-    (SELECT count(*)::int FROM registrations er WHERE er.event_id = e.id AND er.status = 'registered') AS ev_registered_count,
-    NULL::int AS ev_attendance_count`;
-}
-
 function checkRegistrationQuery(query: ListQuery): void {
   assertPage(query);
   if (query.status && query.status !== "registered" && query.status !== "cancelled") {
@@ -468,82 +388,11 @@ function csvCell(valueToEncode: unknown): string {
 
 export function createPlatform(pool: Pool) {
   return {
-    async getMe(actor: Actor): Promise<MemberHome> {
-      verifyActor(actor);
-      return safely(async () => {
-        const isOfficer = await officerFlag(pool, actor.userId);
-        const result = await pool.query<DbRow>(
-          `SELECT id, user_id, name, email, status, academic_year, major, interests, created_at
-             FROM members WHERE user_id = $1`,
-          [actor.userId],
-        );
-        return {
-          member: result.rows[0] ? mapMember(result.rows[0]) : null,
-          isOfficer,
-          membershipApprovalEnabled: process.env.MEMBERSHIP_APPROVAL_ENABLED === "true",
-        };
-      });
-    },
-
-    async saveMember(actor: Actor, input: MemberInput): Promise<Member> {
-      verifyActor(actor);
-      if (!input || typeof input.name !== "string" || !input.name.trim() ||
-          typeof input.academicYear !== "string" || typeof input.major !== "string" ||
-          !Array.isArray(input.interests) || input.interests.some(item => typeof item !== "string")) {
-        fail("INVALID_INPUT", "Provide valid membership details.");
-      }
-      const email = normalizeEmail(actor.email);
-      return safely(() => transaction(pool, async client => {
-        const id = randomUUID();
-        const result = await client.query<DbRow>(
-          `INSERT INTO members (id, user_id, name, email, academic_year, major, interests)
-           VALUES ($1, $2, $3, $4, $5, $6, $7)
-           ON CONFLICT (user_id) DO UPDATE SET
-             name = EXCLUDED.name, email = EXCLUDED.email,
-             academic_year = EXCLUDED.academic_year, major = EXCLUDED.major,
-             interests = EXCLUDED.interests, updated_at = clock_timestamp()
-           RETURNING id, user_id, name, email, status, academic_year, major, interests, created_at`,
-          [id, actor.userId, input.name.trim(), email, input.academicYear, input.major, input.interests],
-        );
-        return mapMember(result.rows[0]);
-      }));
-    },
-
-    async ownRegistrations(actor: Actor, query: ListQuery): Promise<Page<Registration>> {
-      verifyActor(actor);
-      checkRegistrationQuery(query);
-      return safely(async () => {
-        const values: unknown[] = [actor.userId];
-        const filters = ["m.user_id = $1"];
-        if (query.status) addFilter(filters, values, p => `r.status = ${p}`, query.status);
-        if (query.q) addFilter(filters, values, p => `e.title ILIKE ${p}`, `%${query.q}%`);
-        if (query.category) addFilter(filters, values, p => `e.category ILIKE ${p}`, query.category);
-        if (query.view === "upcoming") filters.push("(e.ends_at IS NULL OR e.ends_at >= CURRENT_TIMESTAMP)");
-        if (query.view === "past") filters.push("e.ends_at IS NOT NULL AND e.ends_at < CURRENT_TIMESTAMP");
-        const where = `WHERE ${filters.join(" AND ")}`;
-        const total = await pageCounts(pool,
-          `SELECT count(*)::int AS total FROM registrations r JOIN members m ON m.id = r.member_id JOIN events e ON e.id = r.event_id ${where}`,
-          values,
-        );
-        const rows = await pool.query<DbRow>(
-          `SELECT r.id, r.event_id, r.member_id, r.status, r.created_at, a.checked_in_at,
-                  ${registrationEventColumns()}
-             FROM registrations r JOIN members m ON m.id = r.member_id
-             JOIN events e ON e.id = r.event_id LEFT JOIN attendance a ON a.registration_id = r.id
-             ${where}
-             ORDER BY e.starts_at ASC NULLS LAST, r.created_at DESC
-             LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
-          [...values, query.pageSize, offsetFor(query)],
-        );
-        return { items: rows.rows.map(mapRegistration), page: query.page, pageSize: query.pageSize, total };
-      });
-    },
-
     async listEvents(query: ListQuery, actor?: Actor): Promise<Page<PlatformEvent>> {
       assertPage(query);
       if (actor) verifyActor(actor);
       return safely(async () => {
-        if (actor) await requireOfficer(pool, actor);
+        if (actor) await requireOfficerRole(pool, actor.userId);
         const filters = makeEventFilters(query, Boolean(actor));
         const total = await pageCounts(pool, `SELECT count(*)::int AS total FROM events e ${filters.where}`, filters.values);
         const rows = await pool.query<DbRow>(
@@ -560,7 +409,7 @@ export function createPlatform(pool: Pool) {
       const eventId = uuid(id);
       if (actor) verifyActor(actor);
       return safely(async () => {
-        if (actor) await requireOfficer(pool, actor);
+        if (actor) await requireOfficerRole(pool, actor.userId);
         const result = await pool.query<DbRow>(
           `${eventSelect(Boolean(actor))} WHERE e.id = $1${actor ? "" : " AND e.publication_status IN ('published', 'cancelled')"}`,
           [eventId],
@@ -570,147 +419,12 @@ export function createPlatform(pool: Pool) {
       });
     },
 
-    async rsvp(actor: Actor, eventIdInput: string): Promise<Registration> {
-      verifyActor(actor);
-      const eventId = uuid(eventIdInput);
-      return safely(async () => {
-        await preflightMemberEligibility(pool, actor, true);
-        return transaction(pool, async client => {
-          const event = await lockEvent(client, eventId);
-          const member = await requireMember(client, actor, true);
-          const existingResult = await client.query<DbRow>(
-            "SELECT id, status FROM registrations WHERE member_id = $1 AND event_id = $2 FOR UPDATE",
-            [value(member, "id"), eventId],
-          );
-          const existing = existingResult.rows[0];
-          if (value(event, "publication_status") !== "published") {
-            fail("EVENT_UNAVAILABLE", "This event is not accepting registrations.", 409);
-          }
-          if (existing && value(existing, "status") === "registered") {
-            const row = await registrationRow(client, asString(value(existing, "id")), eventId);
-            if (!row) fail("NOT_FOUND", "Registration not found.", 404);
-            return mapRegistration(row);
-          }
-          if (existing) {
-            const attendance = await client.query<DbRow>("SELECT 1 FROM attendance WHERE registration_id = $1", [value(existing, "id")]);
-            if (attendance.rowCount) fail("ALREADY_CHECKED_IN", "A checked-in registration cannot be reactivated.", 409);
-          }
-          const now = await currentDatabaseTime(client);
-          eventCanAcceptRsvp(event, now);
-          const count = await countRegistered(client, eventId);
-          const capacity = value(event, "capacity");
-          if (capacity !== null && count >= asNumber(capacity)) {
-            fail("EVENT_FULL", "This event has reached capacity.", 409);
-          }
-          const registrationId = existing ? asString(value(existing, "id")) : randomUUID();
-          if (existing) {
-            await client.query(
-              `UPDATE registrations SET status = 'registered', created_at = clock_timestamp(),
-                 updated_at = clock_timestamp(), ticket_token_hash = NULL, ticket_expires_at = NULL
-               WHERE id = $1`,
-              [registrationId],
-            );
-          } else {
-            await client.query(
-              "INSERT INTO registrations (id, member_id, event_id, status) VALUES ($1, $2, $3, 'registered')",
-              [registrationId, value(member, "id"), eventId],
-            );
-          }
-          const row = await registrationRow(client, registrationId, eventId);
-          if (!row) fail("NOT_FOUND", "Registration not found.", 404);
-          return mapRegistration(row);
-        });
-      });
-    },
-
-    async cancelRsvp(actor: Actor, eventIdInput: string): Promise<Registration> {
-      verifyActor(actor);
-      const eventId = uuid(eventIdInput);
-      return safely(async () => {
-        await preflightMemberEligibility(pool, actor, false);
-        return transaction(pool, async client => {
-          await lockEvent(client, eventId);
-          const member = await requireMember(client, actor, false);
-          const result = await client.query<DbRow>(
-            "SELECT id, status FROM registrations WHERE member_id = $1 AND event_id = $2 FOR UPDATE",
-            [value(member, "id"), eventId],
-          );
-          const existing = result.rows[0];
-          let registrationId: string;
-          if (!existing) {
-            registrationId = randomUUID();
-            await client.query(
-              "INSERT INTO registrations (id, member_id, event_id, status) VALUES ($1, $2, $3, 'cancelled')",
-              [registrationId, value(member, "id"), eventId],
-            );
-          } else {
-            registrationId = asString(value(existing, "id"));
-            if (value(existing, "status") === "registered") {
-              const attendance = await client.query<DbRow>("SELECT 1 FROM attendance WHERE registration_id = $1", [registrationId]);
-              if (attendance.rowCount) fail("ALREADY_CHECKED_IN", "A checked-in registration cannot be cancelled.", 409);
-              await client.query(
-                `UPDATE registrations SET status = 'cancelled', updated_at = clock_timestamp(),
-                   ticket_token_hash = NULL, ticket_expires_at = NULL WHERE id = $1`,
-                [registrationId],
-              );
-            }
-          }
-          const row = await registrationRow(client, registrationId, eventId);
-          if (!row) fail("NOT_FOUND", "Registration not found.", 404);
-          return mapRegistration(row);
-        });
-      });
-    },
-
-    async issueTicket(actor: Actor, eventIdInput: string): Promise<Ticket> {
-      verifyActor(actor);
-      const eventId = uuid(eventIdInput);
-      return safely(async () => {
-        await preflightMemberEligibility(pool, actor, true);
-        return transaction(pool, async client => {
-          const event = await lockEvent(client, eventId);
-          if (value(event, "publication_status") !== "published") {
-            fail("EVENT_UNAVAILABLE", "Tickets are unavailable for this event.", 409);
-          }
-          if (!value(event, "starts_at") || !value(event, "ends_at")) {
-            fail("EVENT_TIME_UNCONFIRMED", "Tickets are unavailable until the event time is confirmed.", 409);
-          }
-          const member = await requireMember(client, actor, true);
-          const now = await currentDatabaseTime(client);
-          const expiresAt = new Date(String(value(event, "ends_at")));
-          expiresAt.setTime(expiresAt.getTime() + 2 * 60 * 60 * 1000);
-          if (expiresAt <= now) fail("TICKET_EXPIRED", "Ticket issuance has closed for this event.", 409);
-          const result = await client.query<DbRow>(
-            `SELECT id FROM registrations WHERE member_id = $1 AND event_id = $2 AND status = 'registered' FOR UPDATE`,
-            [value(member, "id"), eventId],
-          );
-          if (!result.rows[0]) fail("REGISTRATION_REQUIRED", "Register for this event before requesting a ticket.", 409);
-          const registrationId = asString(value(result.rows[0], "id"));
-          const token = randomBytes(32).toString("base64url");
-          const tokenHash = createHash("sha256").update(token).digest("hex");
-          const update = await client.query<DbRow>(
-            `UPDATE registrations r SET ticket_token_hash = $1,
-               ticket_expires_at = e.ends_at + interval '2 hours', updated_at = clock_timestamp()
-             FROM events e WHERE r.id = $2 AND e.id = r.event_id
-             RETURNING r.ticket_expires_at`,
-            [tokenHash, registrationId],
-          );
-          return {
-            token,
-            expiresAt: asIso(value(update.rows[0], "ticket_expires_at")),
-            registrationId,
-            eventId,
-          };
-        });
-      });
-    },
-
     async listMembers(actor: Actor, query: ListQuery): Promise<Page<Member>> {
       verifyActor(actor);
       assertPage(query);
       checkMemberStatus(query.status);
       return safely(async () => {
-        await requireOfficer(pool, actor);
+        await requireOfficerRole(pool, actor.userId);
         const filters: string[] = [];
         const values: unknown[] = [];
         if (query.status) addFilter(filters, values, p => `m.status = ${p}`, query.status);
@@ -734,7 +448,7 @@ export function createPlatform(pool: Pool) {
       verifyActor(actor);
       assertAuditQuery(query);
       return safely(async () => {
-        await requireOfficer(pool, actor);
+        await requireOfficerRole(pool, actor.userId);
         const values: unknown[] = [];
         let where = "";
         if (query.action !== undefined) {
@@ -762,7 +476,7 @@ export function createPlatform(pool: Pool) {
       const id = uuid(idInput);
       if (!MEMBERSHIP_STATUSES.includes(status)) fail("INVALID_INPUT", "Invalid membership status.");
       return safely(() => transaction(pool, async client => {
-        await requireOfficer(client, actor);
+        await requireOfficerRole(client, actor.userId);
         if (process.env.MEMBERSHIP_APPROVAL_ENABLED !== "true") {
           fail("MEMBERSHIP_APPROVAL_DISABLED", "Membership approvals are not enabled.", 403);
         }
@@ -792,7 +506,7 @@ export function createPlatform(pool: Pool) {
       verifyActor(actor);
       const clean = cleanEventInput(input);
       return safely(() => transaction(pool, async client => {
-        await requireOfficer(client, actor);
+        await requireOfficerRole(client, actor.userId);
         const id = randomUUID();
         await client.query(
           `INSERT INTO events (
@@ -821,10 +535,10 @@ export function createPlatform(pool: Pool) {
       }
       const clean = cleanEventInput(input);
       return safely(async () => {
-        await requireOfficer(pool, actor);
+        await requireOfficerRole(pool, actor.userId);
         return transaction(pool, async client => {
           const previous = await lockEvent(client, id);
-          await requireOfficer(client, actor);
+          await requireOfficerRole(client, actor.userId);
           const previousVersion = asNumber(value(previous, "version"));
           if (previousVersion !== expectedVersion) {
             fail("STALE_EVENT", "This event changed since it was loaded. Reload the current version before saving.", 409);
@@ -878,7 +592,7 @@ export function createPlatform(pool: Pool) {
       const eventId = uuid(eventIdInput);
       checkRegistrationQuery(query);
       return safely(async () => {
-        await requireOfficer(pool, actor);
+        await requireOfficerRole(pool, actor.userId);
         const eventExists = await pool.query<DbRow>("SELECT 1 FROM events WHERE id = $1", [eventId]);
         if (!eventExists.rowCount) fail("NOT_FOUND", "Event not found.", 404);
         const filters = ["r.event_id = $1"];
@@ -912,10 +626,10 @@ export function createPlatform(pool: Pool) {
       const registrationId = hasRegistrationId ? uuid(input.registrationId as string) : null;
       const tokenHash = hasToken ? createHash("sha256").update(input.token as string).digest("hex") : null;
       return safely(async () => {
-        await requireOfficer(pool, actor);
+        await requireOfficerRole(pool, actor.userId);
         return transaction(pool, async client => {
           const event = await lockEvent(client, eventId);
-          await requireOfficer(client, actor);
+          await requireOfficerRole(client, actor.userId);
           if (value(event, "publication_status") !== "published") {
             fail("EVENT_UNAVAILABLE", "Check-in is unavailable for this event.", 409);
           }
@@ -982,9 +696,9 @@ export function createPlatform(pool: Pool) {
       verifyActor(actor);
       const eventId = uuid(eventIdInput);
       return safely(async () => {
-        await requireOfficer(pool, actor);
+        await requireOfficerRole(pool, actor.userId);
         return transaction(pool, async client => {
-          await requireOfficer(client, actor);
+          await requireOfficerRole(client, actor.userId);
           const result = await client.query<DbRow>(
             `SELECT r.id AS registration_id, r.event_id, e.title AS event_title,
                     r.status AS registration_status, r.created_at AS registered_at,
@@ -1023,7 +737,7 @@ export function createPlatform(pool: Pool) {
     async analytics(actor: Actor): Promise<Analytics> {
       verifyActor(actor);
       return safely(async () => {
-        await requireOfficer(pool, actor);
+        await requireOfficerRole(pool, actor.userId);
         const [totals, growth, interests, events] = await Promise.all([
           pool.query<DbRow>(
             `SELECT count(*)::int AS total_members,

@@ -21,7 +21,7 @@ export default defineConfig({
   },
   webServer: {
     command: "npm exec -- tsx scripts/preview-test-platform.ts",
-    url: "http://127.0.0.1:3100/member",
+    url: "http://127.0.0.1:3100/officer",
     reuseExistingServer: false,
     timeout: 180_000,
     env: { TEST_DATABASE_URL: testDatabaseUrl },

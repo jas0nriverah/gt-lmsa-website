@@ -1,18 +1,39 @@
 import { SitePage } from "@/components/SitePage";
-import { PageHero } from "@/components/PageHero";
-import { Section } from "@/components/Section";
 import { contactLinks } from "@/lib/site-data";
-export const metadata = { title: "Member privacy" };
+import { ENGAGE_URL } from "@/lib/engage";
+
+export const metadata = { title: "Privacy" };
+
 export default function PrivacyPage() {
-  return <SitePage><PageHero eyebrow="Member privacy" title="Your information, with a purpose." description="The chapter uses membership and event information to support your participation—not to create a public member directory."/>
-    <Section title="What the member platform stores" className="bg-white"><div className="max-w-3xl space-y-6 leading-8 text-slate-700">
-      <p>Google sign-in verifies your identity. We store your account identifier, verified email, name, session information, chapter membership status, and the academic year, major, or interests you choose to share. We do not request your Google password. Please do not submit medical or patient information; the platform does not need it.</p>
-      <p>Event records include your RSVPs, cancellations, and attendance. Check-in records include the time and the officer who confirmed attendance. Check-in codes are temporary; the database stores only a hash of each code.</p>
-      <p>A private activity history records important officer actions, including membership-status changes, event changes, check-ins, and attendance exports. It stores account and record identifiers, timestamps, and limited change details—not names, emails, or check-in codes in the activity entries. Authorized officers use it to investigate mistakes and support accountability.</p>
-      <h3 className="text-xl font-bold text-gt-navy">Who can see it</h3><p>You can access your own member profile and registrations. Authorized chapter officers can review membership and event records and export attendance information for chapter administration. Public event pages do not publish member names, emails, or attendee lists.</p>
-      <h3 className="text-xl font-bold text-gt-navy">Account and membership are different</h3><p>Signing in creates an account, not approved chapter membership. A membership request stays pending until an authorized officer approves it. Joining this chapter does not register you with LMSA National or Georgia Tech Engage.</p>
-      <h3 className="text-xl font-bold text-gt-navy">Cookies and service providers</h3><p>Essential cookies keep you signed in and help protect sign-in requests. Vercel provides hosting, Neon provides the database, and Google provides identity sign-in; these services process information needed to run the platform. The chapter does not use this platform to publish your profile or sell your information.</p>
-      <h3 className="text-xl font-bold text-gt-navy">Corrections and deletion</h3><p>You can edit your permitted profile fields in My membership. To request account or record deletion, correct account information, or ask about access and retention, email <a className="text-link" href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a> from your registered address. Officers will verify your request before making changes or processing deletion. Records remain in the platform until a verified deletion request is processed; there is no automatic expiry or deletion schedule.</p>
-      <p>The separate email-based interest page only prepares a message locally. If you send it, the chapter receives it in its email account; it is not automatically converted into a membership record.</p>
-    </div></Section></SitePage>;
+  return (
+    <SitePage>
+      <article className="mx-auto max-w-3xl space-y-5 px-5 py-12 leading-7 text-slate-700 sm:px-8">
+        <h1 className="text-4xl font-bold text-gt-navy">Privacy</h1>
+        <p>
+          You can browse this site without an account. Chapter membership is managed through{" "}
+          <a href={ENGAGE_URL} className="text-link">Georgia Tech Engage</a>.
+          Engage and any external registration forms handle the information you submit to them.
+        </p>
+        <h2 className="pt-3 text-xl font-bold text-gt-navy">Past registrations and accounts</h2>
+        <p>
+          If you previously used our member portal, we may still have your name, verified email,
+          account ID, membership status, profile details, event registrations, cancellations and attendance.
+          Authorized officers can review records and export attendance for chapter administration.
+          We don’t publish attendee lists or sell your information.
+        </p>
+        <p>
+          Records remain on file until a verified deletion request is processed.
+          To request access, corrections or deletion, email{" "}
+          <a className="text-link" href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a>{" "}
+          from your registered address. Please leave out medical or patient information.
+        </p>
+        <h2 className="pt-3 text-xl font-bold text-gt-navy">Officer access</h2>
+        <p>
+          Vercel hosts the site and Neon stores chapter records. Officers use Google sign-in and
+          essential session cookies. We keep a private history of administrative actions, including
+          changes to events, attendance and exports, with timestamps and record identifiers.
+        </p>
+      </article>
+    </SitePage>
+  );
 }

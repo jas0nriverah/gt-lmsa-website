@@ -53,9 +53,6 @@ export function OfficerEventForm({
   const [form, setForm] = useState<EventInput>(() => event ? fromEvent(event) : emptyForm());
   const [startInput, setStartInput] = useState(() => toAtlantaDateTimeInput(event?.startsAt ?? null));
   const [endInput, setEndInput] = useState(() => toAtlantaDateTimeInput(event?.endsAt ?? null));
-  const [opensInput, setOpensInput] = useState(() => toAtlantaDateTimeInput(event?.registrationOpensAt ?? null));
-  const [closesInput, setClosesInput] = useState(() => toAtlantaDateTimeInput(event?.registrationClosesAt ?? null));
-  const [capacityInput, setCapacityInput] = useState(event?.capacity == null ? "" : String(event.capacity));
   const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -63,9 +60,6 @@ export function OfficerEventForm({
     setForm(next);
     setStartInput(toAtlantaDateTimeInput(event?.startsAt ?? null));
     setEndInput(toAtlantaDateTimeInput(event?.endsAt ?? null));
-    setOpensInput(toAtlantaDateTimeInput(event?.registrationOpensAt ?? null));
-    setClosesInput(toAtlantaDateTimeInput(event?.registrationClosesAt ?? null));
-    setCapacityInput(event?.capacity == null ? "" : String(event.capacity));
     setValidationError(null);
   }, [event]);
 
@@ -75,18 +69,8 @@ export function OfficerEventForm({
     try {
       const startsAt = fromAtlantaDateTimeInput(startInput, "Start time");
       const endsAt = fromAtlantaDateTimeInput(endInput, "End time");
-      const registrationOpensAt = fromAtlantaDateTimeInput(opensInput, "Registration opening time");
-      const registrationClosesAt = fromAtlantaDateTimeInput(closesInput, "Registration closing time");
       if (Boolean(startsAt) !== Boolean(endsAt)) throw new Error("Enter both event start and end times, or leave both empty for an undated event.");
       if (startsAt && endsAt && new Date(endsAt) <= new Date(startsAt)) throw new Error("End time must be after start time.");
-      if (registrationOpensAt && registrationClosesAt && new Date(registrationClosesAt) <= new Date(registrationOpensAt)) {
-        throw new Error("Registration closing time must be after its opening time.");
-      }
-      if (form.registrationStatus === "open" && (!startsAt || form.publicationStatus !== "published")) {
-        throw new Error("Confirm the event start time and publish the event before opening registration.");
-      }
-      const capacity = capacityInput.trim() === "" ? null : Number(capacityInput);
-      if (capacity !== null && (!Number.isInteger(capacity) || capacity < 1 || capacity > 10000)) throw new Error("Capacity must be 1–10,000, or left blank for no limit.");
       await onSubmit({
         ...form,
         title: form.title.trim(),
@@ -96,9 +80,7 @@ export function OfficerEventForm({
         timingLabel: form.timingLabel.trim(),
         startsAt,
         endsAt,
-        registrationOpensAt,
-        registrationClosesAt,
-        capacity,
+        registrationStatus: startsAt && form.publicationStatus === "published" ? form.registrationStatus : "closed",
       });
     } catch (error) {
       setValidationError(error instanceof Error ? error.message : "Check the event details and try again.");
@@ -144,29 +126,11 @@ export function OfficerEventForm({
         </FieldLabel>
         <p className="text-xs leading-5 text-slate-500 sm:col-span-2">Leave both blank for an undated event. A time that does not exist during the spring daylight-saving change is rejected. During the repeated fall hour, the first occurrence is used.</p>
       </fieldset>
-      <fieldset className="grid gap-4 rounded-2xl border border-slate-200 p-4 sm:grid-cols-2">
-        <legend className="px-2 text-sm font-bold text-gt-navy">Registration window · Atlanta time</legend>
-        <FieldLabel htmlFor="registration-opens">Opens at
-          <input id="registration-opens" type="datetime-local" className={inputClassName} value={opensInput} onChange={(e) => setOpensInput(e.target.value)} />
-        </FieldLabel>
-        <FieldLabel htmlFor="registration-closes">Closes at
-          <input id="registration-closes" type="datetime-local" className={inputClassName} value={closesInput} onChange={(e) => setClosesInput(e.target.value)} />
-        </FieldLabel>
-        <p className="text-xs leading-5 text-slate-500 sm:col-span-2">Either time may be set independently. If no closing time is set, registration closes automatically when the event starts. The registration status below is authoritative.</p>
-      </fieldset>
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2">
         <FieldLabel htmlFor="event-publication">Publication status
           <select id="event-publication" className={inputClassName} value={form.publicationStatus} onChange={(e) => setForm({ ...form, publicationStatus: e.target.value as EventInput["publicationStatus"] })}>
             <option value="draft">Draft</option><option value="published">Published</option><option value="cancelled">Cancelled</option>
           </select>
-        </FieldLabel>
-        <FieldLabel htmlFor="event-registration">Registration status
-          <select id="event-registration" className={inputClassName} value={form.registrationStatus} onChange={(e) => setForm({ ...form, registrationStatus: e.target.value as EventInput["registrationStatus"] })}>
-            <option value="open">Open</option><option value="closed">Closed</option>
-          </select>
-        </FieldLabel>
-        <FieldLabel htmlFor="event-capacity">Capacity
-          <input id="event-capacity" type="number" min="1" step="1" className={inputClassName} value={capacityInput} placeholder="No limit" onChange={(e) => setCapacityInput(e.target.value)} />
         </FieldLabel>
       </div>
       <div className="flex flex-wrap gap-3">

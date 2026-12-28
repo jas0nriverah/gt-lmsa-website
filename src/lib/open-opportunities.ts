@@ -13,6 +13,8 @@ export interface OpenOpportunity {
   sourceUrl: string;
   secondarySourceUrl?: string;
   featuredOnHome?: boolean;
+  inAtlanta?: true;
+  hasStipend?: true;
   /** Official source confirms the application cannot currently be submitted. */
   applicationUnavailableReason?: string;
   /** National cycle is open, but GT's required nomination window is unverified. */
@@ -29,6 +31,8 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 27, 2026";
 export const openOpportunities: OpenOpportunity[] = [
   {
     id: "emory-healthprep-2027",
+    inAtlanta: true,
+    hasStipend: true,
     title: "Emory HealthPREP, Summer 2027",
     organization: "Emory University School of Medicine and Rollins School of Public Health",
     category: "Health professions preparation and clinical exposure",
@@ -52,6 +56,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "gt-human-neuroscience-reu-2027",
+    inAtlanta: true,
     title: "Georgia Tech Human Neuroscience REU, 2027",
     organization: "Georgia Institute of Technology",
     category: "Paid summer research",
@@ -75,6 +80,8 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "emory-orthopaedics-summer-scholars-2027",
+    inAtlanta: true,
+    hasStipend: true,
     title: "Emory Orthopaedics Summer Scholars, 2027",
     organization: "Emory University School of Medicine",
     category: "Clinical observation and mentorship",
@@ -142,6 +149,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "emory-inspire-2027",
+    inAtlanta: true,
     title: "Emory INSPIRE infectious-disease research, Summer 2027",
     organization: "Emory University TREE",
     category: "Summer research",
@@ -164,6 +172,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "gt-student-ambassadors-2027",
+    inAtlanta: true,
     title: "Georgia Tech Student Ambassadors, 2026–27 recruitment",
     organization: "Georgia Tech Alumni Association",
     category: "Leadership and service",
@@ -279,6 +288,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "georgia-tech-sure-2027",
+    inAtlanta: true,
     title: "Georgia Tech SURE 2027",
     organization: "Georgia Tech College of Engineering",
     category: "Summer research",
@@ -348,6 +358,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "gt-lead-fellows-2026-27",
+    inAtlanta: true,
     title: "Georgia Tech LEAD Fellows (coaches)",
     organization: "Georgia Tech Leadership Education and Development",
     category: "Leadership",
@@ -436,6 +447,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "mount-sinai-surp4us-2027",
+    hasStipend: true,
     title: "Mount Sinai SURP4US, Summer 2027",
     organization: "Icahn School of Medicine at Mount Sinai",
     category: "Biomedical research · PhD and MD-PhD pathway",
@@ -635,6 +647,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "grady-volunteer-program-2026",
+    inAtlanta: true,
     title: "Grady Health volunteer opportunities",
     organization: "Grady Health System",
     category: "Atlanta hospital community service · nonclinical",
@@ -863,6 +876,7 @@ export const openOpportunities: OpenOpportunity[] = [
   },
   {
     id: "ucsf-srtp-2027",
+    hasStipend: true,
     title: "UCSF Summer Research Training Program (SRTP), 2027",
     organization: "University of California San Francisco",
     category: "Biomedical research · PhD pathway",
@@ -972,7 +986,9 @@ export function getOpenNowOpportunities() {
 }
 
 export function getHomeOpenOpportunities() {
-  return getOpenNowOpportunities().filter((opportunity) => opportunity.featuredOnHome);
+  return getOpenNowOpportunities()
+    .filter((opportunity) => opportunity.featuredOnHome)
+    .slice(0, 3);
 }
 
 export function getNominationOpportunities() {

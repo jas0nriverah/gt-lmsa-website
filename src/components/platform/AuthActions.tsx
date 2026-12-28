@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { InlineAlert } from "./ui";
 
@@ -13,7 +12,7 @@ export function GoogleSignInAction({ label = "Sign in with Google" }: { label?: 
     setPending(true);
     setError(null);
     try {
-      const result = await authClient.signIn.social({ provider: "google", callbackURL: "/member" });
+      const result = await authClient.signIn.social({ provider: "google", callbackURL: "/officer" });
       if (result?.error) throw new Error(result.error.message || "Google sign-in could not be started.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Google sign-in could not be started. Please try again.");
@@ -32,7 +31,6 @@ export function GoogleSignInAction({ label = "Sign in with Google" }: { label?: 
 }
 
 export function SignOutAction() {
-  const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,8 +40,7 @@ export function SignOutAction() {
     try {
       const result = await authClient.signOut();
       if (result?.error) throw new Error(result.error.message || "Sign-out could not be completed.");
-      router.replace("/join");
-      router.refresh();
+      window.location.replace("/officer");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Sign-out could not be completed. Please try again.");
       setPending(false);

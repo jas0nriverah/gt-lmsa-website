@@ -10,11 +10,7 @@ export const metadata: Metadata = {
 export default function BoardPage() {
   return (
     <SitePage>
-      <BoardGrid
-        eyebrow="LMSA+ at Georgia Tech"
-        title="Executive board"
-        className="bg-gt-cream"
-      />
+      <BoardGrid standalone />
     </SitePage>
   );
 }

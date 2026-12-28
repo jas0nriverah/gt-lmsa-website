@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { chapterInfo } from "@/lib/site-data";
-import { memberNavLinks, navLinks } from "@/lib/nav-links";
+import { ENGAGE_URL } from "@/lib/engage";
+import { navLinks } from "@/lib/nav-links";
 
 function isCurrentPage(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -35,7 +36,7 @@ export function Navbar() {
   return (
     <header className="site-header sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <nav
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6"
+        className="mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-4 py-2.5 sm:px-6"
         aria-label="Main navigation"
       >
         <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-md">
@@ -56,7 +57,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-0.5 xl:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
             const active = isCurrentPage(pathname, link.href);
             return (
@@ -64,7 +65,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-2 py-2 text-[0.78rem] font-semibold transition-colors 2xl:px-2.5 2xl:text-sm ${
+                className={`rounded-md px-2 py-2 text-sm font-semibold transition-colors xl:px-3 ${
                   active
                     ? "text-gt-navy underline decoration-gt-gold decoration-2 underline-offset-[0.65rem]"
                     : "text-slate-600 hover:text-gt-navy"
@@ -76,15 +77,9 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
-          <Link
-            href="/join"
-            aria-current={isCurrentPage(pathname, "/join") ? "page" : undefined}
-            className="button button-primary min-h-10 px-4 py-2 text-sm"
-          >
-            Join LMSA+
-          </Link>
-        </div>
+        <a href={ENGAGE_URL} className="button button-primary text-sm max-lg:!hidden">
+          Join on Engage <span aria-hidden="true">↗</span>
+        </a>
 
         <button
           ref={buttonRef}
@@ -93,12 +88,12 @@ export function Navbar() {
           aria-controls="mobile-menu"
           aria-label={`${isOpen ? "Close" : "Open"} navigation menu`}
           onClick={() => setIsOpen((value) => !value)}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-300 text-gt-navy hover:bg-gt-cream xl:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gt-cream text-gt-navy hover:bg-gt-cream-deep lg:hidden"
         >
           <span className="flex flex-col gap-1.5" aria-hidden="true">
-            <span className="block h-0.5 w-5 bg-current" />
-            <span className="block h-0.5 w-5 bg-current" />
-            <span className="block h-0.5 w-5 bg-current" />
+            <span className={`block h-0.5 w-5 bg-current ${isOpen ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-current ${isOpen ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-current ${isOpen ? "-translate-y-2 -rotate-45" : ""}`} />
           </span>
         </button>
       </nav>
@@ -106,7 +101,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!isOpen}
-        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 sm:px-6 xl:hidden"
+        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 sm:px-6 lg:hidden"
       >
         <div className="mx-auto grid max-w-7xl gap-1">
           {navLinks.map((link) => {
@@ -125,30 +120,9 @@ export function Navbar() {
               </Link>
             );
           })}
-          <div className="mt-3 grid gap-2 border-t border-slate-200 pt-4 sm:grid-cols-2">
-            <Link
-              href="/join"
-              aria-current={isCurrentPage(pathname, "/join") ? "page" : undefined}
-              onClick={() => setIsOpen(false)}
-              className="button button-primary justify-center"
-            >
-              Join LMSA+
-            </Link>
-            {memberNavLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isCurrentPage(pathname, link.href) ? "page" : undefined}
-                onClick={() => setIsOpen(false)}
-                className="button button-secondary justify-center"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link href="/help" onClick={() => setIsOpen(false)} className="text-link rounded-sm px-4 py-3 text-center font-bold sm:col-span-2">
-              Help &amp; feedback
-            </Link>
-          </div>
+          <a href={ENGAGE_URL} className="button button-primary mt-3">
+            Join on Engage <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </header>

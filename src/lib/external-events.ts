@@ -89,9 +89,9 @@ export const externalEvents: ExternalEvent[] = [
     time: "Fri 4:00 PM ET – Sun 10:00 AM ET",
     location: "Morehouse School of Medicine, 720 Westview Dr SW, Atlanta, GA 30310",
     description:
-      "Theme: “Nuestra Herencia, Nossa Batalha, Our Medicine” (Our Heritage · Our Fight · Our Medicine). Open to pre-medical students, medical students, residents, faculty physicians, community leaders, and healthcare partners. Pre-medical student tickets are $30; early-bird pricing ends December 26, 2026. Tickets are sold via Ticket Tailor, linked from the official LMSA Southeast page. Keynotes, agenda, hotel, and research symposium details are coming soon. Recommendation only — not LMSA Plus chapter programming or a partnership.",
+      "Join pre-medical students, medical students, and physicians in Atlanta for the Southeast regional conference. Check the organizer’s page for the schedule and current ticket prices.",
     sourceUrl: "https://southeast.lmsa.net/events/regional-conference-2027/",
-    category: "National conference",
+    category: "Regional conference",
     verificationLevel: "official-page",
     lastCheckedAt: EXTERNAL_EVENTS_CHECKED_AT,
     relevanceScore: 95,

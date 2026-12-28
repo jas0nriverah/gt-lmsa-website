@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import { ValueCard } from "@/components/Cards";
-import { AboutDnaAccent } from "@/components/AboutDnaAccent";
-import { FAQList } from "@/components/FAQList";
-import { PageHero } from "@/components/PageHero";
-import { Section } from "@/components/Section";
+import Link from "next/link";
 import { SitePage } from "@/components/SitePage";
-import {
-  coreValues,
-  lmsaHistory,
-  mission,
-  organizationLevels,
-} from "@/lib/site-data";
-import { faqs } from "@/lib/stale-status-sep-14";
+import { ENGAGE_URL } from "@/lib/engage";
+import { contactLinks } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "About",
@@ -22,89 +13,49 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <SitePage>
-      <div className="relative isolate">
-        <PageHero
-          eyebrow="About the chapter"
-          title="A Georgia Tech chapter of LMSA+"
-          description="We connect students exploring healthcare with community, mentorship, service, and the broader LMSA network."
-        />
-        <AboutDnaAccent />
-      </div>
+      <article className="mx-auto max-w-3xl bg-white px-5 py-10 leading-7 text-slate-700 sm:px-8 sm:py-14">
+        <h1 className="text-4xl font-black text-gt-navy sm:text-5xl">About LMSA+ at Georgia Tech</h1>
+        <p className="mt-4">
+          We are the student-led Latino Medical Student Association Plus chapter at Georgia Tech.
+          Our mission is to support students exploring medicine and other health professions
+          through mentorship, education, and service, with a focus on improving health in Latino
+          and Hispanic communities.
+        </p>
 
-      <Section eyebrow="Mission" title={mission.heading} className="bg-white">
-        <div className="grid gap-6 text-lg leading-8 text-slate-600 lg:grid-cols-2">
-          {mission.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <section className="mt-6 border-t border-gt-gold/50 pt-5">
+          <h2 className="text-xl font-bold text-gt-navy">On campus</h2>
+          <p className="mt-2">
+            At our first general body meeting, students met the board and helped launch the
+            chapter. We also co-hosted a finals study session with other Georgia Tech
+            organizations. Students of all majors and backgrounds are welcome, whether
+            you&apos;re exploring healthcare or preparing for professional school.
+          </p>
+          <Link href="/events" className="text-link mt-2 inline-block font-semibold">
+            See chapter events
+          </Link>
+        </section>
+
+        <section className="mt-6 border-t border-gt-gold/50 pt-5">
+          <h2 className="text-xl font-bold text-gt-navy">The LMSA network</h2>
+          <p className="mt-2">
+            <a href="https://national.lmsa.net/" className="text-link font-semibold">LMSA National</a>
+            {" "}connects members through conferences, scholarships, and advocacy. LMSA
+            Southeast connects chapters across the region. LMSA Plus supports pre-health
+            chapters like ours, and our Georgia Tech chapter organizes campus events and
+            connects students with local resources.
+          </p>
+        </section>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-gt-gold/50 pt-5">
+          <a href={ENGAGE_URL} className="button button-primary">Join on Engage</a>
+          <p>
+            Questions or collaboration ideas? Email{" "}
+            <a href={`mailto:${contactLinks.email}`} className="text-link break-all font-semibold">
+              {contactLinks.email}
+            </a>
+          </p>
         </div>
-        <a
-          href={mission.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-link mt-8 inline-block font-bold"
-        >
-          Read LMSA National&apos;s organizing principles ↗
-        </a>
-      </Section>
-
-      <Section
-        eyebrow="Shared values"
-        title="Five principles guide the chapter's direction"
-        description="Five values shape how we build community, support one another, and serve."
-        className="bg-gt-cream"
-      >
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-          {coreValues.map((value, index) => (
-            <ValueCard key={value.title} index={index + 1} {...value} />
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="The LMSA network"
-        title={lmsaHistory.heading}
-        description="Learn how our Georgia Tech chapter connects to the broader LMSA network."
-        className="bg-white"
-      >
-        <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="card p-7">
-            {lmsaHistory.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-4 first:mt-0 leading-8 text-slate-600">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {organizationLevels.map((level) => {
-              const external = level.href.startsWith("http");
-              return (
-                <article key={level.title} className="card p-6">
-                  <h3 className="text-xl font-bold text-gt-navy">{level.title}</h3>
-                  <p className="mt-3 leading-7 text-slate-600">{level.description}</p>
-                  <a
-                    href={level.href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="text-link mt-4 inline-block font-bold"
-                  >
-                    Learn more {external ? "↗" : "→"}
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        id="frequently-asked-questions"
-        eyebrow="Frequently asked questions"
-        title="Your questions, answered"
-        description="Details that have not been finalized are labeled honestly."
-        className="bg-white"
-      >
-        <FAQList items={faqs} />
-      </Section>
+      </article>
     </SitePage>
   );
 }

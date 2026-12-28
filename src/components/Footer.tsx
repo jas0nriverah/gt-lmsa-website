@@ -1,18 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  chapterInfo,
   contactLinks,
   creatorCredit,
 } from "@/lib/site-data";
-import { memberNavLinks, navLinks } from "@/lib/nav-links";
+import { ENGAGE_URL } from "@/lib/engage";
+import { navLinks } from "@/lib/nav-links";
 
 export function Footer() {
   return (
     <footer className="bg-gt-navy text-white">
       <div className="h-1.5 bg-gt-gold" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] lg:py-14">
-        <div>
+      <div className="mx-auto grid max-w-[76rem] gap-8 px-5 py-10 text-sm sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.25fr_1fr_1fr]">
+        <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3">
             <Image
               src="/lmsa-logo.png"
@@ -28,10 +28,8 @@ export function Footer() {
               <p className="text-xl font-black">LMSA PLUS</p>
             </div>
           </div>
-          <p className="mt-5 max-w-md leading-7 text-white/75">
-            {chapterInfo.description}
-          </p>
-          <p className="mt-4 max-w-md text-sm leading-6 text-white/60">
+
+          <p className="mt-4 max-w-sm text-sm leading-6 text-white/75">
             A registered student organization at Georgia Tech and an LMSA PLUS
             chapter. Registration does not constitute Georgia Tech endorsement
             of every statement or activity.
@@ -42,23 +40,13 @@ export function Footer() {
           <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-gt-gold">
             Explore
           </h2>
-          <div className="mt-4 grid gap-3">
-            <Link href="/" className="footer-link">Home</Link>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-1 lg:grid-cols-2">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className="footer-link">
                 {link.label}
               </Link>
             ))}
-            <Link href="/join" className="footer-link">Join LMSA+</Link>
-            <Link href="/help" className="footer-link">Help &amp; feedback</Link>
-            <Link href="/opportunities" className="footer-link">Opportunities</Link>
             <Link href="/links" className="footer-link">Quick links</Link>
-            {memberNavLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="footer-link">
-                {link.label}
-              </Link>
-            ))}
-            <Link href="/interest" className="footer-link">Express interest</Link>
           </div>
         </div>
 
@@ -67,6 +55,7 @@ export function Footer() {
             Connect
           </h2>
           <div className="mt-4 grid gap-3">
+            <a href={ENGAGE_URL} className="footer-link">Join on Engage ↗</a>
             <a href={`mailto:${contactLinks.email}`} className="footer-link">
               {contactLinks.email}
             </a>
@@ -111,9 +100,9 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/15 px-5 py-6 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} LMSA Plus at Georgia Tech.</p>
-          <Link href="/privacy" className="footer-link underline underline-offset-4">Member privacy</Link>
+          <Link href="/privacy" className="footer-link underline underline-offset-4">Privacy</Link>
           <p>
             Built by{" "}
             <a

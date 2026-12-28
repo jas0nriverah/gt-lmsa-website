@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ResourceDirectory } from "@/components/ResourceDirectory";
-import { PageHero } from "@/components/PageHero";
-import { Section } from "@/components/Section";
 import { SitePage } from "@/components/SitePage";
 import { resourceCategories } from "@/lib/sep-2026-refresh";
 
@@ -15,35 +13,20 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <SitePage>
-      <PageHero
-        eyebrow="Resources"
-        title="Resources for your next step."
-        description="Find advising, Summer 2027 programs, scholarships, service, volunteering, and support from Georgia Tech and the LMSA network."
-      />
-
-      <Section
-        eyebrow="Opportunities"
-        title="Explore scholarships and enrichment"
-        className="bg-gt-cream"
-      >
-        <div className="flex flex-col gap-5 rounded-xl border border-gt-gold/40 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <p className="max-w-2xl leading-7 text-slate-600">
-            Find scholarships, fee assistance, research funding, and summer programs on our Opportunities page.
+      <div className="mx-auto max-w-5xl bg-white px-5 py-10 sm:px-8 sm:py-14">
+        <header className="border-b border-gt-gold/50 pb-5">
+          <h1 className="text-4xl font-black text-gt-navy sm:text-5xl">Resources</h1>
+          <p className="mt-3 leading-7 text-slate-700">
+            Find pre-health advising, research, service, and funding resources.
           </p>
-          <Link href="/opportunities" className="button button-primary shrink-0">
-            Go to Opportunities <span aria-hidden="true">→</span>
+          <Link href="/opportunities" className="text-link mt-2 inline-block font-semibold">
+            View active applications <span aria-hidden="true">→</span>
           </Link>
+        </header>
+        <div className="mt-5">
+          <ResourceDirectory categories={resourceCategories} />
         </div>
-      </Section>
-
-      <Section
-        eyebrow="Official resource directory"
-        title="Start with sources you can trust."
-        description="Search and filter official Georgia Tech, LMSA, and health-professions resources. For time-sensitive items, check current details with the source."
-        className="bg-white"
-      >
-        <ResourceDirectory categories={resourceCategories} />
-      </Section>
+      </div>
     </SitePage>
   );
 }

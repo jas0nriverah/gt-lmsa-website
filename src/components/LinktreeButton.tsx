@@ -6,7 +6,7 @@ function Arrow() {
   return (
     <span
       aria-hidden="true"
-      className="ml-auto shrink-0 text-base font-black text-gt-gold transition group-hover:translate-x-0.5 group-hover:text-gt-navy"
+      className="ml-auto shrink-0 text-base font-black text-gt-gold transition group-hover:translate-x-0.5 "
     >
       →
     </span>
@@ -27,15 +27,15 @@ export function LinktreeButton({
   const isFeatured = variant === "featured";
 
   const shell = isFeatured
-    ? "group flex w-full items-start gap-4 rounded-2xl bg-gt-navy px-5 py-4 text-left text-white shadow-lg shadow-gt-navy/25 transition hover:-translate-y-0.5 hover:bg-gt-navy-deep"
-    : "group flex w-full items-start gap-4 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-gt-gold/50 hover:shadow-md";
+    ? "group flex w-full items-start gap-4 rounded-lg bg-gt-navy px-5 py-4 text-left text-white transition-colors hover:bg-gt-navy-deep"
+    : "group flex w-full items-start gap-4 rounded-lg border border-slate-200/90 bg-white px-4 py-3.5 text-left transition-colors hover:border-gt-gold";
 
   if (isComingSoon) {
     if (isFeatured) {
       return (
         <div
           aria-disabled="true"
-          className="flex w-full items-start gap-4 rounded-2xl border border-gt-gold/35 bg-gt-navy/95 px-5 py-4 text-left opacity-95 shadow-lg shadow-gt-navy/20"
+          className="flex w-full items-start gap-4 rounded-lg border border-gt-gold/35 bg-gt-navy/95 px-5 py-4 text-left opacity-95 shadow-lg shadow-gt-navy/20"
         >
           <span className="mt-1 h-8 w-1 shrink-0 rounded-full bg-gt-gold" aria-hidden="true" />
           <span className="min-w-0 flex-1">
@@ -56,7 +56,7 @@ export function LinktreeButton({
     return (
       <div
         aria-disabled="true"
-        className="flex w-full items-start gap-4 rounded-2xl border border-dashed border-slate-300 bg-white/60 px-4 py-3.5 text-left opacity-90"
+        className="flex w-full items-start gap-4 rounded-lg border border-dashed border-slate-300 bg-white/60 px-4 py-3.5 text-left opacity-90"
       >
         <span className="mt-1 h-8 w-1 shrink-0 rounded-full bg-gt-gold/50" aria-hidden="true" />
         <span className="min-w-0 flex-1">

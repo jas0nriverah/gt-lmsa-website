@@ -193,7 +193,7 @@ export function OfficerEvents() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h3 className="text-2xl font-bold text-gt-navy">Chapter events</h3>
-            <p className="mt-2 leading-6 text-slate-600">Create and edit the complete event record. All event date and time values are entered in Atlanta time.</p>
+            <p className="mt-2 leading-6 text-slate-600">Manage chapter listings and schedules. Enter dates and times in Atlanta time.</p>
           </div>
           <button type="button" className="button button-primary disabled:opacity-50" disabled={saving || reloadingLatest} onClick={() => { setActionError(null); setStaleEdit(false); setEditing("new"); }}>Create event</button>
         </div>
@@ -208,11 +208,9 @@ export function OfficerEvents() {
                   <div>
                     <h4 className="text-lg font-bold text-gt-navy">{event.title}</h4>
                     <p className="mt-1 text-sm text-slate-600">{formatEventTime(event)} · {event.location}</p>
-                    <p className="mt-2 text-sm text-slate-600">{event.registeredCount} registered{event.attendanceCount === undefined ? "" : ` · ${event.attendanceCount} checked in`}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <PlatformStatus status={event.publicationStatus} />
-                    <PlatformStatus status={event.registrationStatus} />
                     <button type="button" className="button button-secondary text-sm disabled:opacity-50" disabled={saving || reloadingLatest} onClick={() => { setActionError(null); setStaleEdit(false); setEditing(event); }}>Edit</button>
                   </div>
                 </div>

@@ -9,7 +9,7 @@ export type PublicEventsResult = {
   availability: "ready" | "unconfigured" | "unavailable";
 };
 
-export async function getPublicChapterEvents(): Promise<PublicEventsResult> {
+export async function getPublicChapterEvents(view?: "upcoming" | "past"): Promise<PublicEventsResult> {
   if (!process.env.DATABASE_URL) {
     return { events: [], availability: "unconfigured" };
   }
@@ -17,6 +17,7 @@ export async function getPublicChapterEvents(): Promise<PublicEventsResult> {
   try {
     const page = await createPlatform(getPool()).listEvents({
       page: 1,
+      view,
       pageSize: PUBLIC_CALENDAR_EVENT_LIMIT,
     });
     return { events: page.items, availability: "ready" };

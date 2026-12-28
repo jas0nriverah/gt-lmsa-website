@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { after, before, describe, it } from "node:test";
 import { Pool, type PoolClient } from "pg";
 import { validateTestDatabaseUrl } from "../scripts/test-database";
@@ -57,6 +57,28 @@ async function expectPlatformCode(action: Promise<unknown>, code: string): Promi
   });
 }
 
+async function seedHistoricalRegistration(
+  actor: Actor,
+  eventId: string,
+  { status = "registered", withTicket = false, expired = false }: {
+    status?: "registered" | "cancelled";
+    withTicket?: boolean;
+    expired?: boolean;
+  } = {},
+) {
+  const id = randomUUID();
+  const token = randomBytes(32).toString("base64url");
+  const hash = withTicket ? createHash("sha256").update(token).digest("hex") : null;
+  const expiresAt = withTicket ? new Date(Date.now() + (expired ? -1 : 60) * 60_000) : null;
+  const result = await platformPool!.query(
+    `INSERT INTO registrations (id, member_id, event_id, status, ticket_token_hash, ticket_expires_at)
+     SELECT $1, id, $2, $3, $4, $5 FROM members WHERE user_id = $6`,
+    [id, eventId, status, hash, expiresAt, actor.userId],
+  );
+  assert.equal(result.rowCount, 1);
+  return { id, token };
+}
+
 describe("platform PostgreSQL integration", { skip: skipped, concurrency: false }, () => {
   before(async () => {
     if (!testDatabaseUrl) throw new Error("A safe TEST_DATABASE_URL is required.");
@@ -90,13 +112,11 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
     await platformPool.query("INSERT INTO officers (user_id) VALUES ($1)", [officer.userId]);
     platform = createPlatform(platformPool);
     for (const actor of [memberA, memberB, memberC]) {
-      const member = await platform.saveMember(actor, {
-        name: `Test member ${actor.userId.slice(-1)}`,
-        academicYear: "",
-        major: "",
-        interests: ["Mentorship"],
-      });
-      await platform.setMemberStatus(officer, member.id, "active");
+      await platformPool.query(
+        `INSERT INTO members (id, user_id, name, email, status, interests)
+         VALUES ($1, $2, $3, $4, 'active', ARRAY['Mentorship'])`,
+        [randomUUID(), actor.userId, `Test member ${actor.userId.slice(-1)}`, actor.email],
+      );
     }
   });
 
@@ -134,60 +154,31 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
     assert.equal(generalBodyMeeting.registration_status, "closed");
   });
 
-  it("preflights member and officer eligibility before waiting on an event row lock", async () => {
+  it("preflights officer eligibility before waiting on an event row lock", async () => {
     const event = await platform.createEvent(officer, eventInput());
-    const memberRow = await platformPool!.query<{ id: string }>(
-      "SELECT id FROM members WHERE user_id = $1",
-      [memberA.userId],
-    );
-    assert.ok(memberRow.rows[0]);
-    const noProfile: Actor = {
-      userId: `platform-test-no-profile-${randomUUID()}`,
-      email: "no-profile@example.test",
-      emailVerified: true,
-    };
-    let preflightPool: Pool | undefined;
+    const preflightPool = new Pool({
+      connectionString: testDatabaseUrl!,
+      max: 3,
+      options: `-c search_path=${schemaName} -c statement_timeout=750`,
+    });
     let lockClient: PoolClient | undefined;
-    let transactionOpen = false;
-
     try {
-      await platform.setMemberStatus(officer, memberRow.rows[0].id, "suspended");
-      preflightPool = new Pool({
-        connectionString: testDatabaseUrl!,
-        max: 3,
-        options: `-c search_path=${schemaName} -c statement_timeout=750`,
-      });
       const preflightPlatform = createPlatform(preflightPool);
       lockClient = await platformPool!.connect();
       await lockClient.query("BEGIN");
-      transactionOpen = true;
       await lockClient.query("SELECT id FROM events WHERE id = $1 FOR UPDATE", [event.id]);
 
-      await expectPlatformCode(preflightPlatform.rsvp(memberA, event.id), "MEMBERSHIP_INACTIVE");
-      await expectPlatformCode(preflightPlatform.issueTicket(memberA, event.id), "MEMBERSHIP_INACTIVE");
-      await expectPlatformCode(preflightPlatform.cancelRsvp(noProfile, event.id), "MEMBERSHIP_REQUIRED");
       await expectPlatformCode(preflightPlatform.updateEvent(memberB, event.id, eventInput(), event.version), "FORBIDDEN");
       await expectPlatformCode(
         preflightPlatform.checkIn(memberB, event.id, { registrationId: randomUUID() }),
         "FORBIDDEN",
       );
-
-      await lockClient.query("ROLLBACK");
-      transactionOpen = false;
-      lockClient.release();
-      lockClient = undefined;
-      await preflightPool.end();
-      preflightPool = undefined;
-
-      const cancelled = await platform.cancelRsvp(memberA, event.id);
-      assert.equal(cancelled.status, "cancelled", "suspended members may still cancel registrations");
     } finally {
       if (lockClient) {
-        if (transactionOpen) await lockClient.query("ROLLBACK").catch(() => undefined);
+        await lockClient.query("ROLLBACK").catch(() => undefined);
         lockClient.release();
       }
-      await preflightPool?.end().catch(() => undefined);
-      await platform.setMemberStatus(officer, memberRow.rows[0].id, "active");
+      await preflightPool.end();
     }
   });
 
@@ -220,40 +211,6 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
     assert.equal(Number(auditCount.rows[0].count), 1);
   });
 
-  it("makes duplicate RSVPs idempotent and serializes independent last-seat races", async () => {
-    const duplicateEvent = await platform.createEvent(officer, eventInput({ capacity: 2 }));
-    const duplicate = await Promise.all([
-      platform.rsvp(memberA, duplicateEvent.id),
-      platform.rsvp(memberA, duplicateEvent.id),
-    ]);
-    assert.equal(duplicate[0].id, duplicate[1].id);
-    assert.equal((await platform.registrations(officer, duplicateEvent.id, pageQuery())).total, 1);
-
-    const lastSeatEvent = await platform.createEvent(officer, eventInput({ capacity: 1 }));
-    const race = await Promise.allSettled([
-      platform.rsvp(memberB, lastSeatEvent.id),
-      platform.rsvp(memberC, lastSeatEvent.id),
-    ]);
-    assert.equal(race.filter(result => result.status === "fulfilled").length, 1);
-    assert.equal(race.filter(result => result.status === "rejected").length, 1);
-    assert.equal((await platform.registrations(officer, lastSeatEvent.id, pageQuery("registered"))).total, 1);
-  });
-
-  it("supports repeat cancellation and re-registration on the same registration", async () => {
-    const event = await platform.createEvent(officer, eventInput({ capacity: 2 }));
-    const first = await platform.rsvp(memberA, event.id);
-    const cancelled = await platform.cancelRsvp(memberA, event.id);
-    assert.equal(cancelled.id, first.id);
-    assert.equal(cancelled.status, "cancelled");
-    const repeatedCancel = await platform.cancelRsvp(memberA, event.id);
-    assert.equal(repeatedCancel.id, first.id);
-    assert.equal(repeatedCancel.status, "cancelled");
-    const restored = await platform.rsvp(memberA, event.id);
-    assert.equal(restored.id, first.id);
-    assert.equal(restored.status, "registered");
-    assert.equal((await platform.registrations(officer, event.id, pageQuery("registered"))).total, 1);
-  });
-
   it("allows an independent registration close time without an opening time", async () => {
     const event = await platform.createEvent(officer, {
       ...eventInput({ dated: false }),
@@ -264,59 +221,39 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
     assert.equal(event.registrationStatus, "closed");
   });
 
-  it("rejects fresh RSVPs after an event starts but preserves an existing idempotent retry", async () => {
-    const event = await platform.createEvent(officer, eventInput({ startsInMinutes: 30 }));
-    const first = await platform.rsvp(memberA, event.id);
-    const input = eventInput({ startsInMinutes: 30 });
-    const changedToStarted = {
-      ...input,
-      title: event.title,
-      startsAt: new Date(Date.now() - 5 * 60_000).toISOString(),
-      endsAt: new Date(Date.now() + 55 * 60_000).toISOString(),
-    };
-    await platform.updateEvent(officer, event.id, changedToStarted, event.version);
-    const retry = await platform.rsvp(memberA, event.id);
-    assert.equal(retry.id, first.id);
-    assert.equal(retry.status, "registered");
-    await expectPlatformCode(platform.rsvp(memberB, event.id), "REGISTRATION_CLOSED");
-  });
+  it("preserves historical registrations when editing event capacity and timing", async () => {
+    const input = eventInput({ capacity: 3 });
+    const event = await platform.createEvent(officer, input);
+    const first = await seedHistoricalRegistration(memberA, event.id, { withTicket: true });
+    await seedHistoricalRegistration(memberB, event.id);
+    const cancelled = await seedHistoricalRegistration(memberC, event.id, { status: "cancelled" });
 
-  it("serializes capacity edits against reservations and cancellations against last-seat RSVPs", async () => {
-    const editRaceEvent = await platform.createEvent(officer, eventInput({ capacity: 2 }));
-    await platform.rsvp(memberA, editRaceEvent.id);
-    const narrowed = { ...eventInput({ capacity: 1 }), title: editRaceEvent.title };
-    const editRace = await Promise.allSettled([
-      platform.updateEvent(officer, editRaceEvent.id, narrowed, editRaceEvent.version),
-      platform.rsvp(memberB, editRaceEvent.id),
-    ]);
-    assert.equal(editRace.filter(result => result.status === "rejected").length, 1);
-    const editedEvent = await platform.getEvent(editRaceEvent.id);
-    assert.ok(editedEvent.capacity === null || editedEvent.capacity >= editedEvent.registeredCount);
+    await expectPlatformCode(
+      platform.updateEvent(officer, event.id, { ...input, capacity: 1 }, event.version),
+      "CAPACITY_BELOW_REGISTRATIONS",
+    );
+    const original = await platform.getEvent(event.id, officer);
+    assert.equal(original.capacity, 3);
+    assert.equal(original.version, event.version);
+    assert.equal(original.registeredCount, 2);
 
-    const cancelRaceEvent = await platform.createEvent(officer, eventInput({ capacity: 1 }));
-    await platform.rsvp(memberA, cancelRaceEvent.id);
-    const cancelRace = await Promise.allSettled([
-      platform.cancelRsvp(memberA, cancelRaceEvent.id),
-      platform.rsvp(memberB, cancelRaceEvent.id),
-    ]);
-    assert.equal(cancelRace[0].status, "fulfilled");
-    assert.ok(cancelRace[1].status === "fulfilled" || cancelRace[1].status === "rejected");
-    const remaining = await platform.registrations(officer, cancelRaceEvent.id, pageQuery("registered"));
-    assert.ok(remaining.total <= 1);
+    const updated = await platform.updateEvent(officer, event.id, {
+      ...input, capacity: 2, startsAt: new Date(Date.now() + 15 * 60_000).toISOString(),
+    }, event.version);
+    assert.equal(updated.version, event.version + 1);
+    assert.equal(updated.registeredCount, 2);
+    const registered = await platform.registrations(officer, event.id, pageQuery("registered"));
+    assert.equal(registered.total, 2);
+    assert.ok(registered.items.some(registration => registration.id === first.id));
+    const cancellations = await platform.registrations(officer, event.id, pageQuery("cancelled"));
+    assert.deepEqual(cancellations.items.map(registration => registration.id), [cancelled.id]);
+    await expectPlatformCode(platform.checkIn(officer, event.id, { token: first.token }), "INVALID_TICKET");
+    assert.ok((await platform.checkIn(officer, event.id, { registrationId: first.id })).checkedInAt);
   });
 
   it("serializes duplicate ticket scans and retains the original check-in record", async () => {
     const event = await platform.createEvent(officer, eventInput({ startsInMinutes: 30 }));
-    await platform.rsvp(memberA, event.id);
-    const ticket = await platform.issueTicket(memberA, event.id);
-    assert.match(ticket.token, /^[A-Za-z0-9_-]{43}$/);
-    const stored = await platformPool!.query<{ ticket_token_hash: string; ticket_expires_at: Date }>(
-      "SELECT ticket_token_hash, ticket_expires_at FROM registrations WHERE id = $1",
-      [ticket.registrationId],
-    );
-    assert.match(stored.rows[0].ticket_token_hash, /^[0-9a-f]{64}$/);
-    assert.notEqual(stored.rows[0].ticket_token_hash, ticket.token);
-    assert.equal(stored.rows[0].ticket_expires_at.toISOString(), ticket.expiresAt);
+    const ticket = await seedHistoricalRegistration(memberA, event.id, { withTicket: true });
 
     const scans = await Promise.all([
       platform.checkIn(officer, event.id, { token: ticket.token }),
@@ -327,60 +264,42 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
     const attendance = await platformPool!.query<{ count: string; officer_user_id: string }>(
       `SELECT count(*)::text AS count, min(a.officer_user_id) AS officer_user_id
          FROM attendance a WHERE a.registration_id = $1 GROUP BY a.registration_id`,
-      [ticket.registrationId],
+      [ticket.id],
     );
     assert.equal(Number(attendance.rows[0].count), 1);
     assert.equal(attendance.rows[0].officer_user_id, officer.userId);
     const audit = await platformPool!.query<{ count: string }>(
       "SELECT count(*)::text AS count FROM officer_audit WHERE action = 'attendance.recorded' AND target_id = $1",
-      [ticket.registrationId],
+      [ticket.id],
     );
     assert.equal(Number(audit.rows[0].count), 1, "parallel duplicate scans record only the first attendance audit");
   });
 
-  it("enforces private access, registration ownership, unknown times, and cancelled or unknown tickets", async () => {
-    await expectPlatformCode(platform.getMe(unverified), "UNVERIFIED");
+  it("enforces private attendance access and rejects invalid historical registration records", async () => {
+    await expectPlatformCode(platform.listMembers(unverified, pageQuery()), "UNVERIFIED");
     await expectPlatformCode(platform.listMembers(memberA, pageQuery()), "FORBIDDEN");
 
     const event = await platform.createEvent(officer, eventInput());
-    await platform.rsvp(memberA, event.id);
-    const ownA = await platform.ownRegistrations(memberA, pageQuery());
-    const ownB = await platform.ownRegistrations(memberB, pageQuery());
-    assert.ok(ownA.items.some(registration => registration.eventId === event.id));
-    assert.ok(!ownB.items.some(registration => registration.eventId === event.id));
+    const ticket = await seedHistoricalRegistration(memberA, event.id, { withTicket: true });
+    await expectPlatformCode(platform.registrations(memberA, event.id, pageQuery()), "FORBIDDEN");
+    await expectPlatformCode(platform.exportAttendance(memberA, event.id), "FORBIDDEN");
     await expectPlatformCode(platform.checkIn(officer, event.id, { token: "unknown-ticket-token" }), "INVALID_TICKET");
 
-    const ticket = await platform.issueTicket(memberA, event.id);
     const otherEvent = await platform.createEvent(officer, eventInput());
     await expectPlatformCode(platform.checkIn(officer, otherEvent.id, { token: ticket.token }), "INVALID_TICKET");
-    const originalEventCheckIn = await platform.checkIn(officer, event.id, { token: ticket.token });
-    assert.ok(originalEventCheckIn.checkedInAt);
+    await expectPlatformCode(platform.checkIn(officer, otherEvent.id, { registrationId: ticket.id }), "INVALID_TICKET");
+    assert.ok((await platform.checkIn(officer, event.id, { token: ticket.token })).checkedInAt);
 
-    const cancelledTicketEvent = await platform.createEvent(officer, eventInput());
-    await platform.rsvp(memberA, cancelledTicketEvent.id);
-    const cancelledTicket = await platform.issueTicket(memberA, cancelledTicketEvent.id);
-    await platform.cancelRsvp(memberA, cancelledTicketEvent.id);
-    await expectPlatformCode(
-      platform.checkIn(officer, cancelledTicketEvent.id, { token: cancelledTicket.token }),
-      "INVALID_TICKET",
-    );
+    const cancelled = await seedHistoricalRegistration(memberB, event.id, { status: "cancelled", withTicket: true });
+    await expectPlatformCode(platform.checkIn(officer, event.id, { token: cancelled.token }), "INVALID_TICKET");
+    await expectPlatformCode(platform.checkIn(officer, event.id, { registrationId: cancelled.id }), "INVALID_TICKET");
 
-    const expiresSoonEvent = await platform.createEvent(officer, eventInput());
-    await platform.rsvp(memberC, expiresSoonEvent.id);
-    const expiresSoon = await platform.issueTicket(memberC, expiresSoonEvent.id);
-    await platformPool!.query(
-      "UPDATE registrations SET ticket_expires_at = clock_timestamp() - interval '1 second' WHERE id = $1",
-      [expiresSoon.registrationId],
-    );
-    await expectPlatformCode(platform.checkIn(officer, expiresSoonEvent.id, { token: expiresSoon.token }), "INVALID_TICKET");
+    const expired = await seedHistoricalRegistration(memberC, event.id, { withTicket: true, expired: true });
+    await expectPlatformCode(platform.checkIn(officer, event.id, { token: expired.token }), "INVALID_TICKET");
 
     const farFutureEvent = await platform.createEvent(officer, eventInput({ startsInMinutes: 120 }));
-    await platform.rsvp(memberB, farFutureEvent.id);
-    const farFutureTicket = await platform.issueTicket(memberB, farFutureEvent.id);
-    await expectPlatformCode(
-      platform.checkIn(officer, farFutureEvent.id, { token: farFutureTicket.token }),
-      "CHECKIN_CLOSED",
-    );
+    const farFuture = await seedHistoricalRegistration(memberB, farFutureEvent.id, { withTicket: true });
+    await expectPlatformCode(platform.checkIn(officer, farFutureEvent.id, { token: farFuture.token }), "CHECKIN_CLOSED");
 
     const undated = await platform.createEvent(officer, eventInput({ dated: false }));
     await expectPlatformCode(
@@ -388,25 +307,22 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
       "EVENT_TIME_UNCONFIRMED",
     );
 
-    const closed = await platform.createEvent(officer, { ...eventInput(), registrationStatus: "closed" });
-    await expectPlatformCode(platform.rsvp(memberB, closed.id), "REGISTRATION_CLOSED");
-    const cancelled = await platform.createEvent(officer, {
+    const cancelledEvent = await platform.createEvent(officer, {
       ...eventInput(), publicationStatus: "cancelled", registrationStatus: "closed",
     });
-    await expectPlatformCode(platform.rsvp(memberB, cancelled.id), "EVENT_UNAVAILABLE");
-    const missingId = randomUUID();
-    await expectPlatformCode(platform.getEvent(missingId), "NOT_FOUND");
-    await expectPlatformCode(platform.rsvp(memberB, missingId), "NOT_FOUND");
+    await expectPlatformCode(
+      platform.checkIn(officer, cancelledEvent.id, { registrationId: randomUUID() }),
+      "EVENT_UNAVAILABLE",
+    );
+    await expectPlatformCode(platform.getEvent(randomUUID()), "NOT_FOUND");
   });
 
   it("reports zero attendance safely and excludes cancelled registrations from attendance rates", async () => {
     const zeroEvent = await platform.createEvent(officer, eventInput());
     const measuredEvent = await platform.createEvent(officer, eventInput({ capacity: 5 }));
-    await platform.rsvp(memberA, measuredEvent.id);
-    const attended = await platform.rsvp(memberB, measuredEvent.id);
-    await platform.rsvp(memberC, measuredEvent.id);
-    assert.equal((await platform.cancelRsvp(memberA, measuredEvent.id)).status, "cancelled");
-    assert.equal((await platform.cancelRsvp(memberC, measuredEvent.id)).status, "cancelled");
+    await seedHistoricalRegistration(memberA, measuredEvent.id, { status: "cancelled" });
+    const attended = await seedHistoricalRegistration(memberB, measuredEvent.id);
+    await seedHistoricalRegistration(memberC, measuredEvent.id, { status: "cancelled" });
     await platform.checkIn(officer, measuredEvent.id, { registrationId: attended.id });
 
     const analytics = await platform.analytics(officer);
@@ -515,13 +431,12 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
       description: privateDescription,
     };
     const event = await platform.createEvent(officer, input);
-    const registration = await platform.rsvp(memberC, event.id);
-    const ticket = await platform.issueTicket(memberC, event.id);
+    const registration = await seedHistoricalRegistration(memberC, event.id, { withTicket: true });
     await platformPool!.query(
       "UPDATE members SET name = $1, email = $2 WHERE user_id = $3",
       [privateName, privateEmail, memberC.userId],
     );
-    await platform.checkIn(officer, event.id, { token: ticket.token });
+    await platform.checkIn(officer, event.id, { token: registration.token });
     const csv = await platform.exportAttendance(officer, event.id);
     assert.ok(csv.includes(privateName));
     assert.ok(csv.includes(privateEmail));
@@ -532,7 +447,7 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
       [event.id, registration.id],
     );
     const serializedAudit = JSON.stringify(rows.rows);
-    for (const privateValue of [privateTitle, privateDescription, privateName, privateEmail, ticket.token]) {
+    for (const privateValue of [privateTitle, privateDescription, privateName, privateEmail, registration.token]) {
       assert.ok(!serializedAudit.includes(privateValue), `audit must not contain ${privateValue}`);
     }
     assert.deepEqual(new Set(rows.rows.map(row => row.action)), new Set([
@@ -579,7 +494,7 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
 
   it("exports quoted CSV and neutralizes formula-leading member data", async () => {
     const event = await platform.createEvent(officer, eventInput());
-    await platform.rsvp(memberC, event.id);
+    await seedHistoricalRegistration(memberC, event.id);
     await platformPool!.query(
       "UPDATE members SET name = $1 WHERE user_id = $2",
       [" \t=2+2, Test", memberC.userId],
@@ -590,7 +505,7 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
     assert.doesNotMatch(csv, /ticket_token_hash|ticket_expires_at|token/i);
   });
 
-  it("shows drafts only to officers and rolls back a failed RSVP transaction", async () => {
+  it("shows drafts only to officers", async () => {
     const draft = await platform.createEvent(officer, {
       ...eventInput(), publicationStatus: "draft", registrationStatus: "closed",
     });
@@ -604,26 +519,5 @@ describe("platform PostgreSQL integration", { skip: skipped, concurrency: false 
     assert.equal(officerDraft.attendanceCount, 0);
     await expectPlatformCode(platform.getEvent(draft.id, memberA), "FORBIDDEN");
     await expectPlatformCode(platform.getEvent(draft.id, unverified), "UNVERIFIED");
-
-    const rollbackEvent = await platform.createEvent(officer, eventInput());
-    await platformPool!.query(`
-      CREATE FUNCTION reject_test_registration() RETURNS trigger LANGUAGE plpgsql AS $$
-      BEGIN
-        IF NEW.status = 'registered' THEN
-          RAISE EXCEPTION 'synthetic registration failure' USING ERRCODE = 'P0001';
-        END IF;
-        RETURN NEW;
-      END $$;
-    `);
-    await platformPool!.query(`
-      CREATE TRIGGER reject_test_registration_trigger
-      BEFORE INSERT ON registrations FOR EACH ROW EXECUTE FUNCTION reject_test_registration()
-    `);
-    await assert.rejects(platform.rsvp(memberB, rollbackEvent.id));
-    const registrations = await platformPool!.query<{ count: string }>(
-      "SELECT count(*)::text AS count FROM registrations WHERE event_id = $1",
-      [rollbackEvent.id],
-    );
-    assert.equal(Number(registrations.rows[0].count), 0);
   });
 });

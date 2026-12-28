@@ -238,7 +238,7 @@ test("expired promotions disappear, while undated plans and contact links remain
   assert.equal(current.some((item) => item.label === "Fall Student Organizations Fair"), false);
   assert.ok(current.some((item) => item.label === "Medical Student Networking Night"));
   assert.equal(linktreeLinks.some((item) => item.label === "Medical Student Networking Night" && !hasEnded(item, "2026-11-05")), false);
-  assert.ok(current.some((item) => item.status === "active" && item.href === "/interest"));
+  assert.ok(current.some((item) => item.status === "active" && item.href === "https://gatech.campuslabs.com/engage/organization/lmsa"));
   assert.ok(announcements.filter((item) => !hasEnded(item, "2026-09-21"))
     .every((item) => item.id !== "nc2026-houston"));
   assert.equal(eventsAsOf(events, "2026-10-01").find((item) => item.id === "fall-2026-interest-meeting")?.status, "confirmed");

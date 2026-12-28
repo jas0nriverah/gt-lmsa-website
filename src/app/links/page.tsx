@@ -15,13 +15,13 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Links",
   description:
-    "Quick links for LMSA Plus at Georgia Tech — Instagram, interest form, events, and official pre-health resources.",
+    "Quick links for LMSA Plus at Georgia Tech — Engage, Instagram, events, and official pre-health resources.",
 };
 
 const sections: { id: string; title: string; match: (link: ActionLink) => boolean }[] = [
   {
-    id: "fall",
-    title: "This fall",
+    id: "chapter",
+    title: "Chapter",
     match: (link) =>
       link.category === "Events" || link.category === "Leadership",
   },
@@ -36,8 +36,7 @@ const sections: { id: string; title: string; match: (link: ActionLink) => boolea
     match: (link) =>
       link.category === "Social" ||
       link.category === "Contact" ||
-      link.category === "Community" ||
-      link.category === "Feedback",
+      link.category === "Community",
   },
   {
     id: "lmsa",
@@ -79,33 +78,10 @@ export default function LinksPage() {
   return (
     <main
       id="main-content"
-      className="relative min-h-screen overflow-hidden px-4 py-10 sm:px-6 sm:py-14"
+      className="relative min-h-screen bg-gt-cream overflow-hidden px-4 py-10 sm:px-6 sm:py-14"
     >
-      {/* Soft GT atmosphere — cream grid + navy glow, not a dark Linktree clone */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gt-cream"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-70"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0, 48, 87, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 48, 87, 0.04) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-0 -z-10 h-72 w-72 rounded-full bg-gt-navy/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 top-40 -z-10 h-64 w-64 rounded-full bg-gt-gold/25 blur-3xl"
-      />
-
       <section className="mx-auto max-w-md" aria-labelledby="links-title">
-        <header className="overflow-hidden rounded-[1.75rem] bg-gt-navy px-6 pb-7 pt-8 text-center text-white shadow-xl shadow-gt-navy/20">
+        <header className="overflow-hidden rounded-xl bg-gt-navy px-6 py-6 text-center text-white">
           <div className="mx-auto flex h-[7.25rem] w-[7.25rem] items-center justify-center rounded-[1.75rem] border border-gt-gold/45 bg-white/5 p-3">
             <Image
               src="/lmsa-logo.png"

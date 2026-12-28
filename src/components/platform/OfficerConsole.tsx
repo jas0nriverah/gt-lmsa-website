@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { MemberHome } from "@/lib/platform-contracts";
 import { contactLinks } from "@/lib/site-data";
 import { PlatformRequestError, errorMessage, platformRequest } from "./api";
 import { GoogleSignInAction, SignOutAction } from "./AuthActions";
@@ -25,13 +24,13 @@ const views: { id: View; label: string }[] = [
 
 export function OfficerConsole({ authEnabled }: { authEnabled: boolean }) {
   const [state, setState] = useState<AccessState>(authEnabled ? "loading" : "error");
-  const [home, setHome] = useState<MemberHome | null>(null);
+  const [membershipApprovalEnabled, setMembershipApprovalEnabled] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<View>("overview");
 
   useEffect(() => {
     const hideOfficerData = () => {
-      setHome(null);
+      setMembershipApprovalEnabled(false);
       setError(null);
       setView("overview");
       setState("signed-out");
@@ -42,17 +41,20 @@ export function OfficerConsole({ authEnabled }: { authEnabled: boolean }) {
 
   useEffect(() => {
     let ignore = false;
-    if (!authEnabled) return () => { ignore = true; };
-    platformRequest<MemberHome>("/api/platform/me")
+    if (!authEnabled) return;
+    platformRequest<{ membershipApprovalEnabled: boolean }>("/api/platform/officer/session")
       .then((result) => {
         if (ignore) return;
-        setHome(result);
-        setState(result.isOfficer ? "officer" : "denied");
+        setMembershipApprovalEnabled(result.membershipApprovalEnabled);
+        setState("officer");
       })
       .catch((cause: unknown) => {
         if (ignore) return;
-        if (cause instanceof PlatformRequestError && cause.status === 401) {
-          setState("signed-out");
+        if (cause instanceof PlatformRequestError && (cause.status === 401 || cause.status === 403)) {
+          if (new URLSearchParams(window.location.search).has("error")) {
+            setError("Google sign-in could not be completed. Use your authorized Google account or contact the chapter for help.");
+          }
+          setState(cause.status === 403 ? "denied" : "signed-out");
         } else {
           setError(errorMessage(cause));
           setState("error");
@@ -74,23 +76,18 @@ export function OfficerConsole({ authEnabled }: { authEnabled: boolean }) {
 
   if (state === "loading") return <LoadingState label="Checking officer access…" />;
 
-  if (state === "signed-out") {
+  if (state === "signed-out" || state === "denied") {
     return (
       <Panel>
         <div className="grid gap-4">
-          <InlineAlert tone="info">Sign in to check whether your account has officer access.</InlineAlert>
+          {error ? <InlineAlert>{error}</InlineAlert> : null}
+          <InlineAlert tone="info">
+            {state === "denied"
+              ? "Officer access is required for this dashboard. Sign in with your authorized Google account."
+              : "Sign in with your authorized Google account."}
+          </InlineAlert>
           <GoogleSignInAction />
-        </div>
-      </Panel>
-    );
-  }
-
-  if (state === "denied") {
-    return (
-      <Panel>
-        <div className="grid gap-4">
-          <InlineAlert tone="info">This signed-in account does not have officer dashboard access. Contact a chapter officer if you believe this is an error.</InlineAlert>
-          <SignOutAction />
+          {state === "denied" ? <SignOutAction /> : null}
         </div>
       </Panel>
     );
@@ -131,7 +128,7 @@ export function OfficerConsole({ authEnabled }: { authEnabled: boolean }) {
       </nav>
       <div>
         {view === "overview" ? <OfficerAnalytics /> : null}
-        {view === "members" ? <OfficerMembers membershipApprovalEnabled={home?.membershipApprovalEnabled ?? false} /> : null}
+        {view === "members" ? <OfficerMembers membershipApprovalEnabled={membershipApprovalEnabled} /> : null}
         {view === "events" ? <OfficerEvents /> : null}
         {view === "attendance" ? <OfficerAttendance /> : null}
         {view === "activity" ? <OfficerAudit /> : null}

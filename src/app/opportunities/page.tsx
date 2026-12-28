@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
-import { OpportunityCard, ResourceCard } from "@/components/Cards";
-import { PageHero } from "@/components/PageHero";
-import { Section } from "@/components/Section";
+import { OpportunityDirectory, type DirectorySection } from "@/components/OpportunityDirectory";
 import { SitePage } from "@/components/SitePage";
-import { scholarships } from "@/lib/stale-status-sep-14";
 import {
   nearTermOpportunityCategories,
   OPPORTUNITY_LINKS_REVIEWED,
 } from "@/lib/near-term-opportunities";
-import type { OpportunityStatus, ScholarshipOpportunity } from "@/lib/site-types";
-import { LAST_CONTENT_REVIEW } from "@/lib/source-registry";
-import { OpenOpportunityCard } from "@/components/OpenOpportunityCard";
 import {
   getOpenNowOpportunities,
   getNominationOpportunities,
   getUnavailableOpportunities,
   OPEN_OPPORTUNITIES_REVIEWED,
 } from "@/lib/open-opportunities";
+import type { OpportunityStatus } from "@/lib/site-types";
+import { scholarships } from "@/lib/stale-status-sep-14";
 
 export const metadata: Metadata = {
   title: "Opportunities",
@@ -34,149 +30,86 @@ const STATUS_SORT_ORDER: Record<OpportunityStatus, number> = {
   closed: 4,
 };
 
-function sortOpportunities(items: ScholarshipOpportunity[]) {
-  return [...items].sort(
-    (a, b) => STATUS_SORT_ORDER[a.status] - STATUS_SORT_ORDER[b.status],
-  );
-}
-
 export default function OpportunitiesPage() {
-  const openNow = getOpenNowOpportunities();
-  const unavailable = getUnavailableOpportunities();
-  const nominationChecks = getNominationOpportunities();
-  const preHealthOpportunities = sortOpportunities(
-    scholarships.filter((item) => item.preMedRelevant),
-  );
-  const futureOpportunities = sortOpportunities(
-    scholarships.filter((item) => !item.preMedRelevant),
-  );
+  const funding = [...scholarships]
+    .sort((a, b) => STATUS_SORT_ORDER[a.status] - STATUS_SORT_ORDER[b.status])
+    .map((item) => ({ kind: "scholarship" as const, item }));
+
+  const sections: DirectorySection[] = [
+    {
+      id: "open-now",
+      title: "Open now",
+      description: "Select a listing for requirements and application links.",
+      reviewed: `Reviewed ${OPEN_OPPORTUNITIES_REVIEWED}`,
+      emptyMessage: "There are no confirmed open listings right now. Browse the funding and recurring resources below.",
+      groups: [{
+        entries: getOpenNowOpportunities().map((item) => ({ kind: "current", item })),
+      }],
+    },
+    {
+      id: "application-outages",
+      title: "Applications temporarily unavailable",
+      description: "These programs report application outages. Check the official program for restored access.",
+      reviewed: `Checked ${OPEN_OPPORTUNITIES_REVIEWED}`,
+      groups: [{
+        entries: getUnavailableOpportunities().map((item) => ({ kind: "current", item })),
+      }],
+    },
+    {
+      id: "campus-nominations",
+      title: "Confirm Georgia Tech nomination availability",
+      description: "These scholarships require a campus nomination. Ask Prestigious Fellowships Advising about Georgia Tech’s deadline before you apply.",
+      reviewed: `Checked ${OPEN_OPPORTUNITIES_REVIEWED}`,
+      link: {
+        href: "https://www.success.gatech.edu/prestigious-fellowships/",
+        label: "Georgia Tech Prestigious Fellowships Advising",
+      },
+      groups: [{
+        entries: getNominationOpportunities().map((item) => ({ kind: "current", item })),
+      }],
+    },
+    {
+      id: "scholarships",
+      title: "Scholarships and enrichment",
+      description: "See each listing for its verification date. Confirm current eligibility and deadlines on the official program page before applying.",
+      groups: [
+        {
+          id: "undergraduate-funding",
+          title: "For undergraduate and pre-health students",
+          entries: funding.filter(({ item }) => item.preMedRelevant),
+        },
+        {
+          id: "professional-school-funding",
+          title: "After professional-school acceptance or enrollment",
+          entries: funding.filter(({ item }) => !item.preMedRelevant),
+        },
+      ],
+    },
+    {
+      id: "opportunity-resources",
+      title: "Directories and recurring resources",
+      description: "Find current positions and watch for upcoming application cycles. Check the official source for availability and requirements.",
+      reviewed: `Checked ${OPPORTUNITY_LINKS_REVIEWED}`,
+      groups: nearTermOpportunityCategories.map((group) => ({
+        id: opportunityGroupId(group.category),
+        title: group.category,
+        description: group.description,
+        entries: group.items.map((item) => ({ kind: "resource", item })),
+      })),
+    },
+  ];
 
   return (
     <SitePage>
-      <PageHero
-        eyebrow="Opportunities"
-        title="Support your pre-health journey."
-        description="Explore scholarships, Summer 2027 research and internships, leadership, community service, and hospital volunteering."
-      />
-
-      <Section
-        id="open-now"
-        eyebrow={`Reviewed ${OPEN_OPPORTUNITIES_REVIEWED}`}
-        title={`Open now · ${openNow.length} opportunities`}
-        description="Start with these currently accepting applications. Each listing includes the audience, requirements, materials to prepare, and deadline, with a link to the official program for full details."
-        className="bg-white"
-      >
-        {openNow.length ? (
-          <div className="grid gap-5 lg:grid-cols-2">
-            {openNow.map((opportunity) => (
-              <OpenOpportunityCard key={opportunity.id} opportunity={opportunity} />
-            ))}
-          </div>
-        ) : (
-          <p className="rounded-xl border border-gt-gold/45 bg-gt-cream p-6 leading-7 text-slate-600">
-            There are no dated opportunities currently listed as open. Browse the recurring resources and upcoming cycles below.
+      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+        <header className="border-b border-gt-gold/50 pb-5">
+          <h1 className="text-4xl font-black text-gt-navy sm:text-5xl">Opportunities</h1>
+          <p className="mt-3 leading-7 text-slate-700">
+            Find scholarships, internships, research, and volunteer positions.
           </p>
-        )}
-        <a href="#opportunity-group-summer-2027-internships-and-research" className="text-link mt-7 inline-flex rounded-sm font-bold">
-          Browse more internships, service, volunteering, and scholarship resources <span aria-hidden="true" className="ml-2">↓</span>
-        </a>
-      </Section>
-
-      {unavailable.length > 0 ? <Section
-        eyebrow={`Checked ${OPEN_OPPORTUNITIES_REVIEWED}`}
-        title="Applications temporarily unavailable"
-        description="These programs report application outages. They are excluded from OPEN listings until access is confirmed restored."
-        className="bg-white"
-      >
-        <div className="grid gap-5 lg:grid-cols-2">
-          {unavailable.map((opportunity) => (
-            <article key={opportunity.id} className="rounded-xl border border-gt-gold/45 p-6">
-              <h3 className="text-xl font-bold text-gt-navy">{opportunity.title}</h3>
-              <p className="mt-3 leading-7 text-slate-600">{opportunity.applicationUnavailableReason}</p>
-              <p className="mt-3 font-semibold">Published deadline: {opportunity.deadline}</p>
-              <a className="text-link mt-3 inline-flex font-bold" href={opportunity.sourceUrl} target="_blank" rel="noopener noreferrer">Check official program status ↗<span className="sr-only"> (opens in a new tab)</span></a>
-            </article>
-          ))}
-        </div>
-      </Section> : null}
-
-      {nominationChecks.length > 0 ? <Section
-        eyebrow={`Checked ${OPEN_OPPORTUNITIES_REVIEWED}`}
-        title="Confirm Georgia Tech nomination availability"
-        description="These national scholarship cycles are open, but they require institutional nomination. Georgia Tech’s current internal deadlines could not be verified, so these are excluded from the open count. Check with Prestigious Fellowships Advising before preparing an application."
-        className="bg-white"
-      >
-        <a className="text-link mb-6 inline-flex font-bold" href="https://www.success.gatech.edu/prestigious-fellowships/" target="_blank" rel="noopener noreferrer">
-          Georgia Tech Prestigious Fellowships Advising <span aria-hidden="true" className="ml-2">↗</span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        <div className="grid gap-5 lg:grid-cols-2">
-          {nominationChecks.map((opportunity) => (
-            <OpenOpportunityCard key={opportunity.id} opportunity={opportunity} />
-          ))}
-        </div>
-      </Section> : null}
-
-      <Section
-        eyebrow="Funding and enrichment"
-        title="Find opportunities that fit you"
-        description={`Most scholarship listings were last reviewed ${LAST_CONTENT_REVIEW}; AAMC Fee Assistance and PURA Travel were rechecked December 22, and PURA Salary October 19. Confirm current eligibility and deadlines on each official program page before applying.`}
-        className="bg-gt-cream"
-      >
-        <h3 className="text-2xl font-bold text-gt-navy">
-          For undergraduate and pre-health students
-        </h3>
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {preHealthOpportunities.map((opportunity) => (
-            <OpportunityCard key={opportunity.name} opportunity={opportunity} />
-          ))}
-        </div>
-
-        <h3 className="mt-12 text-2xl font-bold text-gt-navy">
-          After professional-school acceptance or enrollment
-        </h3>
-        <p className="mt-3 max-w-3xl leading-7 text-slate-600">
-          Keep these in mind for a later stage of your journey. They require
-          professional-school acceptance or enrollment and are not current
-          undergraduate funding options.
-        </p>
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {futureOpportunities.map((opportunity) => (
-            <OpportunityCard key={opportunity.name} opportunity={opportunity} />
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="Summer 2027 and beyond"
-        title="Find your next opportunity"
-        description={`These directories and recurring resources were checked ${OPPORTUNITY_LINKS_REVIEWED}. Some point to applications that open later, while others help you find current positions and programs. Check the official source for availability and requirements.`}
-        className="bg-white"
-      >
-        <div className="space-y-14">
-          {nearTermOpportunityCategories.map((group) => (
-            <section
-              key={group.category}
-              aria-labelledby={opportunityGroupId(group.category)}
-            >
-              <div className="mb-6 max-w-3xl">
-                <h3
-                  id={opportunityGroupId(group.category)}
-                  className="text-2xl font-bold text-gt-navy"
-                >
-                  {group.category}
-                </h3>
-                <p className="mt-2 leading-7 text-slate-600">{group.description}</p>
-              </div>
-              <div className="grid gap-5 lg:grid-cols-2">
-                {group.items.map((resource) => (
-                  <ResourceCard key={resource.href} resource={resource} />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-      </Section>
+        </header>
+        <OpportunityDirectory sections={sections} asOf={Date.now()} />
+      </div>
     </SitePage>
   );
 }

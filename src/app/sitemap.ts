@@ -8,10 +8,6 @@ const routes = [
   "/events",
   "/resources",
   "/opportunities",
-  "/get-involved",
-  "/interest",
-  "/join",
-  "/help",
   "/privacy",
   "/links",
 ];
