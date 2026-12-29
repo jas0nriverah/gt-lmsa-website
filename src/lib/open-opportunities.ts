@@ -21,7 +21,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 28, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 29, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -29,6 +29,26 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 28, 2026";
  * confirmation appear separately; dated listings expire automatically.
  */
 export const openOpportunities: OpenOpportunity[] = [
+  {
+    id: "piedmont-newton-college-volunteers",
+    title: "Piedmont Newton college volunteers",
+    organization: "Piedmont Newton Hospital · Covington, Georgia",
+    category: "Hospital volunteering and community service",
+    audience: "College students able to travel to Covington",
+    summary:
+      "Support hospital patients, visitors, and staff. College applications are accepted year-round; placement is subject to available assignments.",
+    eligibility: [
+      "Current college student; mandatory orientation is offered only on Monday mornings.",
+      "Complete a background check, the hospital’s two-step tuberculosis screenings, and a flu shot during flu season.",
+    ],
+    applicationChecklist: [
+      "Complete and sign the linked adult volunteer application, including availability, reasons for volunteering, and work/volunteer history. College applicants use this form.",
+      "Return the form to Volunteer Services as directed on the official page, either in person at the Knox Center information desk or by email. Complete required health screening, orientation, and service-area training before starting.",
+    ],
+    deadline: "Rolling · college students may apply year-round",
+    sourceUrl: "https://www.piedmont.org/get-involved/volunteer/volunteer-at-piedmont-newton",
+    secondarySourceUrl: "https://www.piedmont.org/-/media/files/get-involved/volunteer/newton/2023-02-pnt-adult-volunteer-application.pdf",
+  },
   {
     id: "emory-healthprep-2027",
     inAtlanta: true,
