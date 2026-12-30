@@ -21,7 +21,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 29, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "December 30, 2026";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
