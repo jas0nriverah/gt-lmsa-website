@@ -7,6 +7,7 @@ import type { NavLink } from "./site-types";
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
+  { label: "Our Impact", href: "/impact" },
   { label: "Executive Board", href: "/board" },
   { label: "Opportunities", href: "/opportunities" },
   { label: "Resources", href: "/resources" },
