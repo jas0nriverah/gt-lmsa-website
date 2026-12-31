@@ -81,17 +81,18 @@
 
 .recap {
   --accent: #ad4032;
+  --wash: #fff0e8;
   border: 1px solid #eadbc9;
   border-top: 0.35rem solid var(--accent);
   border-radius: 0.4rem 0.4rem 1.2rem 0.4rem;
-  background: #fffdf8;
+  background: var(--wash);
   padding: 1.5rem;
   box-shadow: 0 6px 22px #6d3d1607;
 }
 
-.recap:nth-child(2) { --accent: #11695f; }
-.recap:nth-child(3) { --accent: #8d641a; }
-.recap:nth-child(4) { --accent: #704270; }
+.recap:nth-child(2) { --accent: #11695f; --wash: #eaf6ef; }
+.recap:nth-child(3) { --accent: #8d641a; --wash: #fff5d8; }
+.recap:nth-child(4) { --accent: #704270; --wash: #f6edf5; }
 
 .months {
   list-style: none;
@@ -122,7 +123,7 @@
 .month:nth-child(4) { --accent: #815b10; --wash: #fff5d8; }
 .month:nth-child(5) { --accent: #28597d; --wash: #eaf4f8; }
 .monthCopy { position: relative; z-index: 1; flex: 1; min-width: 0; }
-.monthLabel { color: var(--accent); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
+.monthLabel { display: inline-block; background: var(--accent); color: white; border-radius: 0.3rem; padding: 0.4rem 0.65rem; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
 .monthTheme { max-width: 48rem; margin-top: 0.55rem; color: #003057; font-size: clamp(1.4rem, 3.3vw, 2rem); font-weight: 800; line-height: 1.3; }
 .monthTile { flex-shrink: 0; width: 4rem; height: 4rem; border: 0.8rem solid var(--accent); border-radius: 50% 0 50% 50%; opacity: 0.16; transform: rotate(45deg); }
 .month:nth-child(2n) .monthTile { border-radius: 50%; }
@@ -133,10 +134,13 @@
 .voiceCards > div:nth-child(3) { border-color: #a77920; }
 
 @media (min-width: 768px) {
-  .hero { padding: 4.5rem 2rem; }
+  .hero { padding: 3rem 2rem; }
   .heroInner { grid-template-columns: 1.5fr 0.7fr; }
   .mosaic { justify-self: end; }
-  .month { gap: 2rem; padding: 2rem; min-height: 11rem; }
+  .months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .month:last-child { grid-column: 1 / -1; }
+  .month { gap: 1rem; padding: 1.5rem; min-height: 10rem; }
+  .monthTheme { font-size: 1.6rem; }
   .monthTile { width: 6rem; height: 6rem; border-width: 1.1rem; }
 }
 

@@ -113,10 +113,6 @@ export default async function EventsPage() {
           </div>
         </Section>
       ) : null}
-      <Section id="event-archive" eyebrow="Fall 2026" title="Chapter event archive" description="Revisit the interest meeting, LMSA+ Mixer, NextGen campus visit, and collaborative finals study session." className="bg-white">
-        <ChapterRecaps />
-        <Link href="/impact" className="text-link mt-5 inline-block font-bold">Explore our community impact & member growth →</Link>
-      </Section>
       {pastNetwork.length > 0 && (
         <section className="mx-auto max-w-[76rem] px-5 pb-12 sm:px-8">
           <h2 className="mb-2 text-2xl font-bold text-gt-navy">Past campus & national listings</h2>
@@ -132,6 +128,10 @@ export default async function EventsPage() {
           </ul>
         </section>
       )}
+      <Section id="event-archive" eyebrow="Fall 2026" title="Chapter event archive" description="Revisit our completed events, from most recent to oldest." className="bg-white">
+        <ChapterRecaps />
+        <Link href="/impact" className="text-link mt-5 inline-block font-bold">Explore our community impact & member growth →</Link>
+      </Section>
     </SitePage>
   );
 }

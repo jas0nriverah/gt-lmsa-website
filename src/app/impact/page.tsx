@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChapterRecaps } from "@/components/ChapterRecaps";
-import { ImpactPreview } from "@/components/ImpactPreview";
 import { MonthlyImpactPlan } from "@/components/MonthlyImpactPlan";
 import { Section } from "@/components/Section";
 import { SitePage } from "@/components/SitePage";
@@ -26,11 +25,7 @@ export default function ImpactPage() {
         </div>
       </section>
       <div className={styles.ribbon} aria-hidden="true" />
-      <ImpactPreview showLink={false} />
-      <Section id="fall-2026" eyebrow="Our chapter in action" title="Fall 2026, together" description="A semester of meeting new people, sharing experiences, serving our community, and supporting each other.">
-        <ChapterRecaps />
-      </Section>
-      <Section id="monthly-themes" eyebrow="Looking ahead · Spring 2027" title="The themes we’re exploring" description="A different focus each month, connecting our interest in health with our commitment to community. These themes are preliminary; event details will be shared when decided." className="bg-[#fffdf8]">
+      <Section id="monthly-themes" eyebrow="Looking ahead" title="Spring 2027: the themes we’re exploring" description="A different focus each month, connecting our interest in health with our commitment to community. These themes are preliminary; event details will be shared when decided." className="bg-[#fffdf8]">
         <MonthlyImpactPlan />
         <Link href="/events" className="text-link mt-6 inline-block font-semibold">See announced events <span aria-hidden="true">→</span></Link>
       </Section>
@@ -41,6 +36,9 @@ export default function ImpactPage() {
           <div><h3 className="font-bold text-gt-navy">Photos & growth</h3><p className="mt-2 leading-7 text-slate-600">Event photos shared with permission, plus the learning and preparation that members bring into service.</p></div>
         </div>
         <p className="mt-7 border-t border-gt-gold/50 pt-5 text-sm leading-6 text-slate-500">Only aggregate results and approved photos or reflections are shared here. Individual attendance records and personal health information stay private.</p>
+      </Section>
+      <Section id="fall-2026" eyebrow="Looking back · completed events" title="Fall 2026, together" description="A semester of meeting new people, sharing experiences, serving our community, and supporting each other. Most recent events first.">
+        <ChapterRecaps />
       </Section>
     </SitePage>
   );
