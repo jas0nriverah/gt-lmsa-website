@@ -37,10 +37,13 @@ export const scholarships: ScholarshipOpportunity[] = baseScholarships.map(
     if (opportunity.name === "AAMC Fee Assistance Program") {
       return {
         ...opportunity,
+        status: "closed",
+        description:
+          "The 2026 AAMC Fee Assistance Program is closed, according to the official program status. Benefits help eligible applicants with MCAT and medical-school application costs. Check the official program page for a future cycle; a sign-in link does not confirm applications are open.",
         eligibility:
-          "U.S.-based home address; each reported household’s 2025 income at or below 400% of the 2025 national poverty level. Applicants must be preparing for medical school and not currently accepted or enrolled; medical-school graduates are ineligible. Previously accepted applicants who formally withdrew may qualify. Parental information applies to applicants under 26; review the 2026 Essentials and required financial documents.",
-        deadline: "Application available · closing date not stated on the reviewed program page",
-        lastVerified: "December 29, 2026",
+          "For the closed 2026 cycle: U.S.-based home address; each reported household’s 2025 income at or below 400% of the 2025 national poverty level. Applicants must be preparing for medical school and not currently accepted or enrolled; medical-school graduates are ineligible. Previously accepted applicants who formally withdrew may qualify. Parental information applies to applicants under 26; review the 2026 Essentials and required financial documents.",
+        deadline: "Closed as of December 18, 2026 · next cycle not confirmed",
+        lastVerified: "December 31, 2026",
       };
     }
     if (opportunity.name === "President's Undergraduate Research Award — Travel") {
@@ -49,7 +52,7 @@ export const scholarships: ScholarshipOpportunity[] = baseScholarships.map(
         eligibility:
           "Georgia Tech undergraduate in good standing (GPA above 2.0), accepted to present work associated with a GT or GTRI faculty mentor. Faculty confirmation, a pre-travel workshop, and a post-conference reflection are required; limit one award per academic year.",
         deadline: "Rolling · apply at least one month before your conference",
-        lastVerified: "December 29, 2026",
+        lastVerified: "December 31, 2026",
       };
     }
     if (opportunity.name === "LMSA National Fall Scholarship Cycle") {
