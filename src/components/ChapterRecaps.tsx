@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { fall2026Recaps, metricValue, type ChapterRecap } from "@/lib/chapter-impact";
+import { fall2026Recaps, type ChapterRecap } from "@/lib/chapter-impact";
 import styles from "./Impact.module.css";
 
 export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRecap[] }) {
@@ -14,15 +14,6 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
           </p>
           <h3 className="mt-3 text-2xl font-bold text-gt-navy">{recap.title}</h3>
           <p className="mt-3 leading-7 text-slate-600">{recap.summary}</p>
-          <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
-            {recap.metrics.map(metric => (
-              <div key={metric.label} className="flex flex-col-reverse gap-1">
-                <dt className="text-sm text-slate-600">{metric.label}</dt>
-                <dd className="text-3xl font-bold tabular-nums text-gt-navy">{metricValue(metric)}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-sm leading-6 text-slate-500">{recap.dataNote}</p>
           {recap.collaborators?.length ? (
             <p className="mt-4 text-sm leading-6 text-slate-600">
               <span className="font-semibold text-gt-navy">With </span>
@@ -35,9 +26,7 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
             </a>
           ) : null}
           {recap.photos.length > 0 ? (
-            <div className="mt-5 rounded-lg bg-gt-cream p-4">
-              <p className="font-semibold text-gt-navy">Event photos & materials</p>
-              <div className="mt-4 grid gap-4">
+            <div className="mt-5 grid gap-4">
                 {recap.photos.map(photo => (
                   <figure key={photo.src}>
                     <a href={photo.src}>
@@ -46,7 +35,6 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
                     <figcaption className="mt-2 text-sm leading-6 text-slate-600">{photo.caption}</figcaption>
                   </figure>
                 ))}
-              </div>
             </div>
           ) : null}
           {recap.feedback.filter(feedback => feedback.permissionToPublish).map(feedback => (

@@ -18,7 +18,7 @@ export default function ImpactPage() {
       <section className={styles.hero} aria-labelledby="impact-title">
         <div className={styles.heroInner}>
           <div>
-            <p className={styles.kicker}>Comunidad · Servicio · Futuro</p>
+            <p className={styles.kicker}>Comunidad · Cultura · Medicina</p>
             <h1 id="impact-title">Our impact<span className="text-[#ad4032]">.</span></h1>
             <p className={styles.heroDescription}>We grow together, and we give back together. A look at the people, connections, and community behind LMSA+ at Georgia Tech.</p>
           </div>
@@ -27,7 +27,7 @@ export default function ImpactPage() {
       </section>
       <div className={styles.ribbon} aria-hidden="true" />
       <ImpactPreview showLink={false} />
-      <Section id="fall-2026" eyebrow="Our chapter in action" title="Fall 2026, together" description="Four gatherings to meet, connect, serve, and support each other. Counts below distinguish recorded attendance, chapter reports, estimates, and RSVPs.">
+      <Section id="fall-2026" eyebrow="Our chapter in action" title="Fall 2026, together" description="A semester of meeting new people, sharing experiences, serving our community, and supporting each other.">
         <ChapterRecaps />
       </Section>
       <Section id="monthly-themes" eyebrow="Looking ahead · Spring 2027" title="The themes we’re exploring" description="A different focus each month, connecting our interest in health with our commitment to community. These themes are preliminary; event details will be shared when decided." className="bg-[#fffdf8]">

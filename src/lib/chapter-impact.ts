@@ -2,12 +2,6 @@ import type { ChapterEvent } from "./site-types";
 import { FIRST_CHAPTER_EVENT } from "./first-chapter-event";
 import { finalsStudySessionCollaborators, finalsStudySessionEvent } from "./finals-study-session";
 
-export type ImpactMetric = {
-  value: number;
-  label: string;
-  basis: "recorded" | "reported" | "estimated" | "rsvp";
-};
-
 export type RecapPhoto = {
   src: string;
   alt: string;
@@ -28,18 +22,15 @@ export type ChapterRecap = {
   displayDate: string;
   category: string;
   summary: string;
-  metrics: ImpactMetric[];
-  dataNote: string;
   collaborators?: string[];
   source?: { label: string; href: string };
   photos: RecapPhoto[];
   feedback: CommunityFeedback[];
 };
 
-/** Aggregate counts approved by the president December 30, 2026.
- * Interest meeting: 22 Attended independently read in Engage management.
- * Study session: 13 RSVPs from the chapter attendance summary, not attendance.
- * Never sum these metrics into a unique-member or total-community-reach claim.
+/** Completed activities confirmed by the president, published event records,
+ * and the official chapter/collaborator Instagram recaps. Public recaps are
+ * narrative only; the president requested no attendance statistics or poster.
  */
 export const fall2026Recaps: ChapterRecap[] = [
   {
@@ -50,9 +41,7 @@ export const fall2026Recaps: ChapterRecap[] = [
     displayDate: "October 15, 2026",
     category: "Chapter connection",
     summary: "Our first gathering brought students together to meet the executive board, learn about LMSA+, and share ideas for service, mentorship, and professional development.",
-    metrics: [{ value: 22, label: "recorded attendees", basis: "recorded" }],
-    dataNote: "Attendance recorded in Georgia Tech Engage.",
-    source: { label: "View the Engage event", href: FIRST_CHAPTER_EVENT.engageUrl },
+    source: { label: "Read the Instagram recap", href: "https://www.instagram.com/lmsaplusgatech/p/Det49GCjors/" },
     photos: [],
     feedback: [],
   },
@@ -64,12 +53,7 @@ export const fall2026Recaps: ChapterRecap[] = [
     displayDate: "November 4, 2026",
     category: "Mentorship & networking",
     summary: "An evening with Emory and Georgia Tech connecting undergraduate pre-health students with medical students for conversation, shared experiences, and a Q&A about the path to medicine.",
-    metrics: [
-      { value: 11, label: "medical students", basis: "reported" },
-      { value: 30, label: "undergraduate attendees", basis: "estimated" },
-    ],
-    dataNote: "Medical-student count reported by the chapter; undergraduate turnout is approximate.",
-    source: { label: "View the event details", href: "/events/363cf802-17ba-4563-9be6-69674c835473" },
+    source: { label: "Read the Instagram recap", href: "https://www.instagram.com/lmsaplus.emory/p/Dfaqa5yo4m2/" },
     photos: [],
     feedback: [],
   },
@@ -80,16 +64,15 @@ export const fall2026Recaps: ChapterRecap[] = [
     date: "2026-11-10",
     displayDate: "November 10, 2026",
     category: "Community service",
-    summary: "LMSA+ volunteers welcomed students from Next Generation Men & Women to Georgia Tech, sharing campus life and pathways into college, STEM, and healthcare.",
-    metrics: [
-      { value: 4, label: "LMSA+ volunteers", basis: "reported" },
-      { value: 8, label: "NextGen students supported", basis: "reported" },
-    ],
-    dataNote: "Volunteer and student counts reported by the chapter.",
+    summary: "LMSA+ volunteers welcomed students from Next Generation Men & Women to Georgia Tech, sharing campus life and pathways into college, STEM, and healthcare. Teachers highlighted how peer-led guidance helped students see college opportunities as attainable.",
     collaborators: ["Next Generation Men & Women"],
-    source: { label: "About NextGen Atlanta", href: "https://nextgenatl.org/" },
+    source: { label: "Read the NextGen recap & feedback", href: "https://www.instagram.com/lmsaplusgatech/p/Df3AA81oN6q/" },
     photos: [],
-    feedback: [],
+    feedback: [{
+      quote: "Getting to see the new, clean rooms on campus stood out to me because it was a new experience for me.",
+      attribution: "Visiting student · shared in the chapter’s NextGen recap",
+      permissionToPublish: true,
+    }],
   },
   {
     id: finalsStudySessionEvent.id,
@@ -98,10 +81,9 @@ export const fall2026Recaps: ChapterRecap[] = [
     displayDate: "December 9, 2026",
     category: "Academic support & community",
     summary: "A shared study space to prepare for finals, connect across student organizations, and recharge with food, activities, and encouragement.",
-    metrics: [{ value: 13, label: "RSVPs", basis: "rsvp" }],
-    dataNote: "RSVP count from the chapter attendance summary. Actual attendance has not been verified.",
     collaborators: finalsStudySessionCollaborators.map(({ name }) => name),
-    photos: [{ ...finalsStudySessionEvent.image!, caption: "The original event poster, shared by the collaborating organizations." }],
+    source: { label: "View the collaboration on Instagram", href: "https://www.instagram.com/firstgen_gt/p/DgaL6XTxI69/" },
+    photos: [],
     feedback: [],
   },
 ];
@@ -124,10 +106,6 @@ export const spring2027Focus: MonthlyFocus[] = [
   { id: "april-2027", month: "April", theme: "Health equity & access to care", recaps: [] },
   { id: "may-2027", month: "May", theme: "Mental health awareness", recaps: [] },
 ];
-
-export function metricValue(metric: ImpactMetric): string {
-  return `${metric.basis === "estimated" ? "≈" : ""}${metric.value}`;
-}
 
 /** Preserve live event details while making all approved recaps calendar-visible. */
 export function withRecapCalendarEvents(events: ChapterEvent[]): ChapterEvent[] {

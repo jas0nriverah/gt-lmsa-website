@@ -113,7 +113,7 @@ export default async function EventsPage() {
           </div>
         </Section>
       ) : null}
-      <Section id="event-archive" eyebrow="Fall 2026" title="Chapter event archive" description="Our four fall events: the interest meeting, LMSA+ Mixer, NextGen campus visit, and collaborative finals study session." className="bg-white">
+      <Section id="event-archive" eyebrow="Fall 2026" title="Chapter event archive" description="Revisit the interest meeting, LMSA+ Mixer, NextGen campus visit, and collaborative finals study session." className="bg-white">
         <ChapterRecaps />
         <Link href="/impact" className="text-link mt-5 inline-block font-bold">Explore our community impact & member growth →</Link>
       </Section>

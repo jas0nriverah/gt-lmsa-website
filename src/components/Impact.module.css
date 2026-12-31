@@ -74,9 +74,10 @@
   background: linear-gradient(#cb513e 0 33%, #eeb53b 33% 66%, #17786d 66%);
 }
 
-.previewStats > div:nth-child(1) dd { color: #ad4032; }
-.previewStats > div:nth-child(2) dd { color: #11695f; }
-.previewStats > div:nth-child(3) dd { color: #704270; }
+.previewValues { display: grid; gap: 1rem; list-style: none; padding: 0; }
+.previewValues li { border-left: 0.25rem solid #cb513e; padding: 0.5rem 1rem; color: #003057; font-size: 1.1rem; font-weight: 700; }
+.previewValues li:nth-child(2) { border-color: #17786d; }
+.previewValues li:nth-child(3) { border-color: #a77920; }
 
 .recap {
   --accent: #ad4032;
@@ -91,7 +92,6 @@
 .recap:nth-child(2) { --accent: #11695f; }
 .recap:nth-child(3) { --accent: #8d641a; }
 .recap:nth-child(4) { --accent: #704270; }
-.recap dd { color: var(--accent); }
 
 .months {
   list-style: none;
@@ -121,7 +121,6 @@
 .month:nth-child(3) { --accent: #704270; --wash: #f6edf5; }
 .month:nth-child(4) { --accent: #815b10; --wash: #fff5d8; }
 .month:nth-child(5) { --accent: #28597d; --wash: #eaf4f8; }
-.monthNumber { color: var(--accent); font-size: 2rem; font-weight: 900; letter-spacing: -0.07em; opacity: 0.7; }
 .monthCopy { position: relative; z-index: 1; flex: 1; min-width: 0; }
 .monthLabel { color: var(--accent); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
 .monthTheme { max-width: 48rem; margin-top: 0.55rem; color: #003057; font-size: clamp(1.4rem, 3.3vw, 2rem); font-weight: 800; line-height: 1.3; }
@@ -138,7 +137,6 @@
   .heroInner { grid-template-columns: 1.5fr 0.7fr; }
   .mosaic { justify-self: end; }
   .month { gap: 2rem; padding: 2rem; min-height: 11rem; }
-  .monthNumber { font-size: 3rem; }
   .monthTile { width: 6rem; height: 6rem; border-width: 1.1rem; }
 }
 

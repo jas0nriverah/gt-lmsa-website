@@ -5,9 +5,8 @@ import styles from "./Impact.module.css";
 export function MonthlyImpactPlan() {
   return (
     <ol aria-label="Spring 2027 monthly themes" className={styles.months}>
-      {spring2027Focus.map((month, index) => (
+      {spring2027Focus.map(month => (
         <li key={month.id} id={month.id} className={styles.month}>
-          <div aria-hidden="true" className={styles.monthNumber}>{String(index + 1).padStart(2, "0")}</div>
           <div className={styles.monthCopy}>
             <p className={styles.monthLabel}>{month.month} 2027</p>
             <h3 className={styles.monthTheme}>{month.theme}</h3>
