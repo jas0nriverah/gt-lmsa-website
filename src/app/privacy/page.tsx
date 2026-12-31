@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         </p>
         <h2 className="pt-3 text-xl font-bold text-gt-navy">Weekly emails</h2>
         <p>
-          Our chapter collects email addresses through Google Forms for weekly updates.
+          We save your email in our chapter’s private Google Forms responses and add it to our Monday mailing list.
           Only enter your own address. Other subscribers can’t see your response.
           To leave the list, reply “unsubscribe” to a chapter email or contact{" "}
           <a className="text-link break-all" href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a>.
