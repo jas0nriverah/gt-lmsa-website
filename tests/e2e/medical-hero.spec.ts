@@ -97,6 +97,7 @@ test("welcome hero fits mobile, shows the full board, and keeps its canvas stati
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "¡Bienvenidos a nuestra familia!", exact: true })).toBeVisible();
+  await expect(page.getByText("Officially founded in October 2026", { exact: true })).toBeVisible();
   const photo = page.getByTestId("medical-hero").getByRole("img", { name: /LMSA\+ mixer/ });
   await expect(photo).toBeVisible();
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

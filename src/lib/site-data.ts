@@ -34,7 +34,7 @@ export const chapterInfo: ChapterInfo = {
   fullName: "Latino Medical Student Association Plus Chapter at Georgia Tech",
   campusName: "Georgia Tech",
   foundingYear: "2026",
-  launchLabel: "Founded 2026",
+  launchLabel: "Officially founded in October 2026",
   recognitionStatus: "Recognized by Georgia Tech and LMSA PLUS",
   description:
     "A student-led community for Georgia Tech students exploring medicine, health professions, mentorship, service, and Latino/Hispanic health.",

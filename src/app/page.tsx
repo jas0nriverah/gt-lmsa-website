@@ -5,6 +5,7 @@ import { BiomedicalBackground } from "@/components/BiomedicalBackground";
 import { SitePage } from "@/components/SitePage";
 import { ImpactPreview } from "@/components/ImpactPreview";
 import { ENGAGE_URL } from "@/lib/engage";
+import { chapterInfo } from "@/lib/site-data";
 import { formatEventTime } from "@/lib/platform-dates";
 import { getHomeOpenOpportunities } from "@/lib/open-opportunities";
 import { getPublicChapterEvents } from "@/server/public-events";
@@ -55,7 +56,12 @@ export default async function HomePage() {
                 ))}
                 <circle cx="20" cy="20" r="4.5" fill="currentColor" />
               </svg>
-              GT-LMSA+
+              <span>
+                GT-LMSA+
+                <span className="block text-sm font-medium tracking-normal text-[#825039]">
+                  {chapterInfo.launchLabel}
+                </span>
+              </span>
             </p>
             <h1 id="welcome-heading" lang="es" className="hero-heading text-[clamp(2rem,9vw,4.75rem)] font-black leading-[1.08] tracking-tight text-gt-navy md:text-[clamp(2rem,5.45vw,4.5rem)]">
               ¡Bienvenidos{" "}
