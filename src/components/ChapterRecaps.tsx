@@ -21,10 +21,10 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
             </p>
           ) : null}
           {recap.photos.length > 0 ? (
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {recap.photos.map((photo, index) => (
-                <figure key={photo.src} className={index === 0 && recap.photos.length % 2 === 1 ? "sm:col-span-2" : undefined}>
-                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={index === 0 && recap.photos.length % 2 === 1 ? "(max-width: 1280px) 90vw, 1120px" : "(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 552px"} className="h-auto w-full rounded-lg" />
+            <div className="mt-5 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {recap.photos.map(photo => (
+                <figure key={photo.src}>
+                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 280px" className="h-auto w-full rounded-lg" />
                 </figure>
               ))}
             </div>
