@@ -97,7 +97,10 @@ test("welcome hero fits mobile, shows the full board, and keeps its canvas stati
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Welcome to GT-LMSA+", exact: true })).toBeVisible();
-  await expect(page.getByTestId("medical-hero").getByRole("img", { name: "Latino Medical Student Association PLUS logo" })).toBeVisible();
+  const photo = page.getByTestId("medical-hero").getByRole("img", { name: /LMSA\+ mixer/ });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator("#executive-board")).toContainText("Stacy Lomeli and the first executive board founded LMSA+ at Georgia Tech in 2026.");
   await expect(page.getByRole("button", { name: /(?:pause|play).*motion|hero animation/i })).toHaveCount(0);
 
   const background = page.getByTestId("biomedical-background");

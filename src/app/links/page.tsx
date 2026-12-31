@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Links",
   description:
-    "Quick links for LMSA Plus at Georgia Tech — Engage, Instagram, events, and official pre-health resources.",
+    "Find LMSA Plus at Georgia Tech on Engage and Instagram, see our events, and get help planning for medical school.",
 };
 
 const sections: { id: string; title: string; match: (link: ActionLink) => boolean }[] = [

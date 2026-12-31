@@ -39,8 +39,8 @@ export const fall2026Recaps: ChapterRecap[] = [
     title: "LMSA+ Interest Meeting",
     date: "2026-10-15",
     displayDate: "October 15, 2026",
-    category: "Chapter connection",
-    summary: "Our first gathering brought students together to meet the executive board, learn about LMSA+, and share ideas for service, mentorship, and professional development.",
+    category: "Getting to know each other",
+    summary: "We met over pizza in the Instructional Center. We met the board and talked about what we wanted out of LMSA+, from finding a mentor to volunteering in Atlanta.",
     photos: [
       {
         src: "/events/fall-2026/interest-meeting-presentation.jpg",
@@ -69,8 +69,8 @@ export const fall2026Recaps: ChapterRecap[] = [
     title: "LMSA+ Mixer",
     date: "2026-11-04",
     displayDate: "November 4, 2026",
-    category: "Mentorship & networking",
-    summary: "An evening with Emory and Georgia Tech connecting undergraduate pre-health students with medical students for conversation, shared experiences, and a Q&A about the path to medicine.",
+    category: "Mentorship",
+    summary: "We joined students from Emory for a meal and a round of MCAT Jeopardy. Medical students shared their own stories and answered our questions about getting into medical school.",
     photos: [
       {
         src: "/events/fall-2026/mixer-group.jpg",
@@ -112,7 +112,7 @@ export const fall2026Recaps: ChapterRecap[] = [
     date: "2026-11-10",
     displayDate: "November 10, 2026",
     category: "Community service",
-    summary: "LMSA+ volunteers welcomed students from Next Generation Men & Women to Georgia Tech, sharing campus life and pathways into college, STEM, and healthcare. Teachers highlighted how peer-led guidance helped students see college opportunities as attainable.",
+    summary: "We showed students from Next Generation Men & Women around Georgia Tech and talked about what college is like, especially for those of us interested in science and health care. Their teachers told us that hearing from students made college feel more within reach.",
     collaborators: ["Next Generation Men & Women"],
     photos: [
       {
@@ -130,7 +130,7 @@ export const fall2026Recaps: ChapterRecap[] = [
     ],
     feedback: [{
       quote: "Getting to see the new, clean rooms on campus stood out to me because it was a new experience for me.",
-      attribution: "Visiting student · shared in the chapter’s NextGen recap",
+      attribution: "A student visiting with NextGen Atlanta",
       permissionToPublish: true,
     }],
   },
@@ -139,8 +139,8 @@ export const fall2026Recaps: ChapterRecap[] = [
     title: "Collaborative finals study session",
     date: finalsStudySessionEvent.startDate!,
     displayDate: "December 9, 2026",
-    category: "Academic support & community",
-    summary: "A shared study space to prepare for finals, connect across student organizations, and recharge with food, activities, and encouragement.",
+    category: "Finals week",
+    summary: "We spent part of finals week in IC 105 with friends from other student groups. We brought our notes, shared snacks and took study breaks together.",
     collaborators: finalsStudySessionCollaborators.map(({ name }) => name),
     photos: [],
     feedback: [],

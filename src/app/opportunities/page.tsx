@@ -39,7 +39,7 @@ export default function OpportunitiesPage() {
     {
       id: "open-now",
       title: "Open now",
-      description: "Select a listing for requirements and application links.",
+      description: "Open a listing to see who can apply, what you’ll need and where to send it.",
       reviewed: `Reviewed ${OPEN_OPPORTUNITIES_REVIEWED}`,
       emptyMessage: "There are no confirmed open listings right now. Browse the funding and recurring resources below.",
       groups: [{
@@ -105,7 +105,7 @@ export default function OpportunitiesPage() {
         <header className="border-b border-gt-gold/50 pb-5">
           <h1 className="text-4xl font-black text-gt-navy sm:text-5xl">Opportunities</h1>
           <p className="mt-3 leading-7 text-slate-700">
-            Find scholarships, internships, research, and volunteer positions.
+            Looking for a summer internship or a place to volunteer in Atlanta? We’ve gathered those opportunities here, along with research programs and scholarships.
           </p>
         </header>
         <OpportunityDirectory sections={sections} asOf={Date.now()} />

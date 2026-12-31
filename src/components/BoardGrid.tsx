@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { boardMembers } from "@/lib/site-data";
+import { boardMembers, chapterInfo } from "@/lib/site-data";
 
 export function BoardGrid({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? "h1" : "h2";
@@ -7,7 +7,10 @@ export function BoardGrid({ standalone = false }: { standalone?: boolean }) {
   return (
     <section id="executive-board" aria-labelledby="board-heading" className="bg-gt-cream px-5 py-10 sm:px-8 lg:py-14">
       <div className="mx-auto max-w-6xl">
-        <Heading id="board-heading" className={`mb-7 text-gt-navy ${standalone ? "text-4xl font-black sm:text-5xl" : "text-2xl font-bold sm:text-3xl"}`}>Executive board</Heading>
+        <Heading id="board-heading" className={`mb-2 text-gt-navy ${standalone ? "text-4xl font-black sm:text-5xl" : "text-2xl font-bold sm:text-3xl"}`}>Executive board</Heading>
+        <p className="mb-7 text-pretty leading-relaxed text-slate-700">
+          Stacy Lomeli and the first executive board founded LMSA+ at Georgia Tech in {chapterInfo.foundingYear}.
+        </p>
         <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 md:grid-cols-4 lg:gap-x-8">
           {boardMembers.map((member) => (
             <article key={`${member.role}-${member.name}`} className="board-person min-w-0">

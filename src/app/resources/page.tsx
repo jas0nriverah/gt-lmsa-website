@@ -17,7 +17,7 @@ export default function ResourcesPage() {
         <header className="border-b border-gt-gold/50 pb-5">
           <h1 className="text-4xl font-black text-gt-navy sm:text-5xl">Resources</h1>
           <p className="mt-3 leading-7 text-slate-700">
-            Find pre-health advising, research, service, and funding resources.
+            Wondering who to ask about classes or how to find a research lab? We’ve gathered advising contacts, volunteer programs and ways to pay for school here.
           </p>
           <Link href="/opportunities" className="text-link mt-2 inline-block font-semibold">
             View active applications <span aria-hidden="true">→</span>
