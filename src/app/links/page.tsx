@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Links",
   description:
-    "Quick links for LMSA Plus at Georgia Tech — Engage, Instagram, events, and official pre-health resources.",
+    "Find LMSA Plus at Georgia Tech on Engage and Instagram, see our events, and get help planning for medical school.",
 };
 
 const sections: { id: string; title: string; match: (link: ActionLink) => boolean }[] = [
@@ -78,7 +78,7 @@ export default function LinksPage() {
   return (
     <main
       id="main-content"
-      className="relative min-h-screen bg-gt-cream overflow-hidden px-4 py-10 sm:px-6 sm:py-14"
+      className="relative min-h-screen chapter-wash overflow-hidden px-4 py-10 sm:px-6 sm:py-14"
     >
       <section className="mx-auto max-w-md" aria-labelledby="links-title">
         <header className="overflow-hidden rounded-xl bg-gt-navy px-6 py-6 text-center text-white">
@@ -92,9 +92,7 @@ export default function LinksPage() {
               priority
             />
           </div>
-          <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-gt-gold">
-            {chapterInfo.campusName} · LMSA Plus
-          </p>
+          <p lang="es" className="mt-5 font-serif text-2xl italic text-[#ffdc9a]">¡Qué gusto verte!</p>
           <h1
             id="links-title"
             className="mt-2 font-display text-2xl font-black tracking-tight sm:text-[1.7rem]"

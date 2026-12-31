@@ -34,7 +34,7 @@ export const chapterInfo: ChapterInfo = {
   fullName: "Latino Medical Student Association Plus Chapter at Georgia Tech",
   campusName: "Georgia Tech",
   foundingYear: "2026",
-  launchLabel: "Founded 2026",
+  launchLabel: "Officially founded in October 2026",
   recognitionStatus: "Recognized by Georgia Tech and LMSA PLUS",
   description:
     "A student-led community for Georgia Tech students exploring medicine, health professions, mentorship, service, and Latino/Hispanic health.",
@@ -50,7 +50,6 @@ export const contactLinks = {
     status: "coming-soon" as "coming-soon" | "active",
     href: "mailto:lmsaplusgatech@gmail.com?subject=Leadership%20interest%20at%20LMSA%20Plus%20at%20Georgia%20Tech" as string | undefined,
   },
-  newsletterForm: { status: "coming-soon" as const },
 };
 
 export const announcements: Announcement[] = [
@@ -1156,6 +1155,14 @@ export const linktreeLinks: ActionLink[] = [
     href: ENGAGE_URL,
     status: "active",
     category: "Membership",
+    featured: true,
+  },
+  {
+    label: "Sign up for weekly emails",
+    description: "Get chapter news, events and opportunities on Mondays.",
+    href: "/#updates",
+    status: "active",
+    category: "Community",
     featured: true,
   },
   {

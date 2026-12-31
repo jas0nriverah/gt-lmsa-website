@@ -6,13 +6,20 @@ export const metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
-    <SitePage>
+    <SitePage warm>
       <article className="mx-auto max-w-3xl space-y-5 px-5 py-12 leading-7 text-slate-700 sm:px-8">
         <h1 className="text-4xl font-bold text-gt-navy">Privacy</h1>
         <p>
           You can browse this site without an account. Chapter membership is managed through{" "}
           <a href={ENGAGE_URL} className="text-link">Georgia Tech Engage</a>.
           Engage and any external registration forms handle the information you submit to them.
+        </p>
+        <h2 className="pt-3 text-xl font-bold text-gt-navy">Weekly emails</h2>
+        <p>
+          We save your email in our chapter’s private Google Forms responses and add it to our Monday mailing list.
+          Only enter your own address. Other subscribers can’t see your response.
+          To leave the list, reply “unsubscribe” to a chapter email or contact{" "}
+          <a className="text-link break-all" href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a>.
         </p>
         <h2 className="pt-3 text-xl font-bold text-gt-navy">Past registrations and accounts</h2>
         <p>

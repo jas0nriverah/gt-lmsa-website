@@ -25,7 +25,7 @@ export function formatEventTime(event: Pick<PlatformEvent, "startsAt" | "endsAt"
   const timeOnly = new Intl.DateTimeFormat("en-US", { timeZone: CHAPTER_TIME_ZONE, hour: "numeric", minute: "2-digit" });
   const zoneName = (date: Date) => new Intl.DateTimeFormat("en-US", { timeZone: CHAPTER_TIME_ZONE, timeZoneName: "short" }).formatToParts(date).find(part => part.type === "timeZoneName")?.value;
   if (dateOnly.format(start) === dateOnly.format(end) && zoneName(start) === zoneName(end)) {
-    return `${dateOnly.format(start)} · ${timeOnly.format(start)}–${timeOnly.format(end)} ${zoneName(start)}`;
+    return `${dateOnly.format(start)} · ${timeOnly.format(start)} to ${timeOnly.format(end)} ${zoneName(start)}`;
   }
-  return `${fullDateTime.format(start)} – ${fullDateTime.format(end)}`;
+  return `${fullDateTime.format(start)} to ${fullDateTime.format(end)}`;
 }

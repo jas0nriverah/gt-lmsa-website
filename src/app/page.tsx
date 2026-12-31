@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { ChapterFlower } from "@/components/ChapterGreeting";
+import { ChapterUpdates } from "@/components/ChapterUpdates";
 import { BoardGrid } from "@/components/BoardGrid";
 import { MedicalHero } from "@/components/MedicalHero";
 import { BiomedicalBackground } from "@/components/BiomedicalBackground";
 import { SitePage } from "@/components/SitePage";
+import { ImpactPreview } from "@/components/ImpactPreview";
 import { ENGAGE_URL } from "@/lib/engage";
+import { chapterInfo } from "@/lib/site-data";
 import { formatEventTime } from "@/lib/platform-dates";
 import { getHomeOpenOpportunities } from "@/lib/open-opportunities";
 import { getPublicChapterEvents } from "@/server/public-events";
@@ -42,19 +46,32 @@ export default async function HomePage() {
     <SitePage>
       <section className="relative isolate overflow-hidden border-b border-gt-gold/40 px-5 py-10 sm:px-8 sm:py-14 lg:py-16" aria-labelledby="welcome-heading">
         <BiomedicalBackground />
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-7 md:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 lg:gap-14">
           <div>
-            <h1 id="welcome-heading" className="hero-heading text-[clamp(2.5rem,6vw,4.75rem)] font-black leading-[1.05] tracking-tight text-gt-navy">
-              Welcome to<br />GT-LMSA<span className="text-gt-dark-gold">+</span>
+            <p className="mb-4 flex items-center gap-2.5 font-bold tracking-wide text-gt-navy">
+              <ChapterFlower />
+              <span>
+                GT-LMSA+
+                <span className="block text-sm font-medium tracking-normal text-[#825039]">
+                  {chapterInfo.launchLabel}
+                </span>
+              </span>
+            </p>
+            <h1 id="welcome-heading" lang="es" className="hero-heading text-[clamp(2rem,9vw,4.75rem)] font-black leading-[1.08] tracking-tight text-gt-navy md:text-[clamp(2rem,5.45vw,4.5rem)]">
+              ¡Bienvenidos{" "}
+              <span className="block font-serif text-[0.96em] font-normal italic text-[#a03c2c]">a nuestra familia!</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
               We’re Georgia Tech’s chapter of the Latino Medical Student Association Plus.
-              Meet medical students, find a mentor, and volunteer with us in Atlanta.
-              All majors and backgrounds are welcome.
+              Curious about a career in health care? Come sit with us.
+              Whatever your major or the language you speak at home, there’s a place for you here.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-5">
+            <div className="mt-6 flex flex-wrap items-center gap-5">
               <a href={ENGAGE_URL} className="button button-primary">
                 Join on Engage <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#updates" className="text-link py-3 font-bold">
+                Get updates <span aria-hidden="true">↓</span>
               </a>
               <Link href="/events" className="text-link py-3 font-bold">
                 Events <span aria-hidden="true">→</span>
@@ -80,6 +97,10 @@ export default async function HomePage() {
           ))}
         </Highlights>
       )}
+
+      <ImpactPreview />
+
+      <ChapterUpdates />
 
       <BoardGrid />
 

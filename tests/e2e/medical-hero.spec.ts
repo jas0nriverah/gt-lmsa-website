@@ -96,8 +96,12 @@ test("welcome hero fits mobile, shows the full board, and keeps its canvas stati
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Welcome to GT-LMSA+", exact: true })).toBeVisible();
-  await expect(page.getByTestId("medical-hero").getByRole("img", { name: "Latino Medical Student Association PLUS logo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¡Bienvenidos a nuestra familia!", exact: true })).toBeVisible();
+  await expect(page.getByText("Officially founded in October 2026", { exact: true })).toBeVisible();
+  const photo = page.getByTestId("medical-hero").getByRole("img", { name: /LMSA\+ mixer/ });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator("#executive-board")).not.toContainText("first executive board founded");
   await expect(page.getByRole("button", { name: /(?:pause|play).*motion|hero animation/i })).toHaveCount(0);
 
   const background = page.getByTestId("biomedical-background");
@@ -120,6 +124,7 @@ test("board and quick links lead students to Engage", async ({ page }) => {
   await page.goto("/board");
   await expect(page.getByRole("heading", { name: "Executive board" })).toBeVisible();
   await expect(page.locator(".board-person")).toHaveCount(8);
+  await expect(page.locator("#executive-board")).not.toContainText("first executive board founded");
 
   await page.goto("/links");
   await expect(page.getByRole("link", { name: /Join on Engage/ })).toHaveAttribute("href", "https://gatech.campuslabs.com/engage/organization/lmsa");
@@ -143,7 +148,7 @@ test("reduced motion keeps the desktop canvas static without hiding chapter iden
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Welcome to GT-LMSA+", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¡Bienvenidos a nuestra familia!", exact: true })).toBeVisible();
   await expect(page.getByTestId("medical-hero").getByRole("img")).toBeVisible();
   const background = page.getByTestId("biomedical-background");
   await expect(background).toHaveAttribute("aria-hidden", "true");
@@ -227,7 +232,7 @@ test("desktop lens reveals and magnifies tissue beneath the pointer, then settle
   await expectCanvasIdle(background);
   expect(await canvasFrame(background)).toBe(idleFrame);
 
-  const hero = page.getByRole("region", { name: "Welcome to GT-LMSA+", exact: true });
+  const hero = page.getByRole("region", { name: "¡Bienvenidos a nuestra familia!", exact: true });
   await expect(hero.getByRole("link", { name: "Join on Engage", exact: true })).toHaveAttribute("href", "https://gatech.campuslabs.com/engage/organization/lmsa");
   await hero.getByRole("link", { name: "Events", exact: true }).click();
   await expect(page).toHaveURL(/\/events$/);

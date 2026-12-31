@@ -5,7 +5,7 @@
   --color-gt-navy-deep: #00233f;
   --color-gt-gold: #b3a369;
   --color-gt-dark-gold: #6f622f;
-  --color-gt-cream: #f8f7f2;
+  --color-gt-cream: #fff6e8;
   --color-gt-cream-deep: #efe9d9;
   --color-ink: #102033;
   --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
@@ -13,6 +13,7 @@
 }
 
 :root {
+  --chapter-sunrise: linear-gradient(115deg, #fffaf0 10%, #ffedcf 70%, #ffdfc7);
   color: #102033;
   background: #ffffff;
 }
@@ -125,6 +126,14 @@ input {
   color: #ffffff;
 }
 
+.site-header .button-primary,
+[aria-labelledby="welcome-heading"] .button-primary {
+  background: #a43d2b;
+  border-radius: 0.8rem;
+}
+
+.site-header .button-primary:hover,
+[aria-labelledby="welcome-heading"] .button-primary:hover,
 .button-primary:hover {
   background: #00233f;
 }
@@ -137,7 +146,7 @@ input {
 
 .button-secondary:hover {
   border-color: #b3a369;
-  background: #f8f7f2;
+  background: #fff6e8;
 }
 
 .button-on-navy {
@@ -215,6 +224,12 @@ input {
 
 .board-person:hover .board-portrait img {
   transform: scale(1.025);
+}
+
+.chapter-wash {
+  background: linear-gradient(to bottom, transparent, white), var(--chapter-sunrise);
+  background-size: 100% 21rem;
+  background-repeat: no-repeat;
 }
 
 .hero-heading {
