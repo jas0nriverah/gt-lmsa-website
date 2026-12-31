@@ -52,7 +52,7 @@ export function Footer() {
 
         <div>
           <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-gt-gold">
-            Connect
+            Say hello
           </h2>
           <div className="mt-4 grid gap-3">
             <a href={ENGAGE_URL} className="footer-link">Join on Engage ↗</a>

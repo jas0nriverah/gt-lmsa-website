@@ -57,7 +57,7 @@ export const nc2026Resource: Resource = {
 export const georgiaMedChaptersResource: Resource = {
   title: "Georgia LMSA medical-school chapters",
   description:
-    "LMSA Southeast lists nearby medical-student chapters—including Emory, Morehouse, Medical College of Georgia, Mercer (Columbus, Macon, Savannah), and PCOM Georgia / South Georgia—for students seeking regional networking and peer connections.",
+    "Want to meet medical students nearby? Find LMSA chapters at Emory, Morehouse, Medical College of Georgia, Mercer (Columbus, Macon and Savannah), PCOM Georgia and PCOM South Georgia.",
   organization: "LMSA Southeast",
   href: "https://southeast.lmsa.net/already-a-chapter/",
   category: "Regional network",
@@ -66,7 +66,7 @@ export const georgiaMedChaptersResource: Resource = {
 
 export const nc2026LinktreeLink: ActionLink = {
   label: "LMSA NC2026 (Houston)",
-  description: "Sep 17–20 · Cultura Cura — concluded · national conference archive",
+  description: "Cultura Cura in Houston, September 2026. See the conference archive.",
   href: "https://national.lmsa.net/programming/nc2026/",
   status: "active",
   category: "Events",

@@ -43,17 +43,18 @@ export default async function HomePage() {
     <SitePage>
       <section className="relative isolate overflow-hidden border-b border-gt-gold/40 px-5 py-10 sm:px-8 sm:py-14 lg:py-16" aria-labelledby="welcome-heading">
         <BiomedicalBackground />
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-7 md:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 lg:gap-14">
           <div>
             <h1 id="welcome-heading" className="hero-heading text-[clamp(2.5rem,6vw,4.75rem)] font-black leading-[1.05] tracking-tight text-gt-navy">
-              Welcome to<br />GT-LMSA<span className="text-gt-dark-gold">+</span>
+              <span className="block font-serif text-[0.8em] font-normal italic text-[#a03c2c]">Welcome to</span>{" "}
+              GT-LMSA<span className="text-[#a03c2c]">+</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
               We’re Georgia Tech’s chapter of the Latino Medical Student Association Plus.
-              Meet medical students, find a mentor, and volunteer with us in Atlanta.
-              All majors and backgrounds are welcome.
+              If you’re curious about a career in health care, come sit with us.
+              All majors are welcome. It’s okay if you don’t know anyone yet.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-5">
+            <div className="mt-6 flex flex-wrap items-center gap-5">
               <a href={ENGAGE_URL} className="button button-primary">
                 Join on Engage <span aria-hidden="true">↗</span>
               </a>

@@ -34,7 +34,7 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-50 border-b border-gt-gold/30 bg-[#fffcf6]/95 backdrop-blur">
       <nav
         className="mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-4 py-2.5 sm:px-6"
         aria-label="Main navigation"
@@ -67,7 +67,7 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={`rounded-md px-2 py-2 text-sm font-semibold transition-colors xl:px-3 ${
                   active
-                    ? "text-gt-navy underline decoration-gt-gold decoration-2 underline-offset-[0.65rem]"
+                    ? "text-gt-navy underline decoration-[#b84731] decoration-2 underline-offset-[0.65rem]"
                     : "text-slate-600 hover:text-gt-navy"
                 }`}
               >

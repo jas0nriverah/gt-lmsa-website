@@ -1,21 +1,22 @@
 import Link from "next/link";
 import styles from "./Impact.module.css";
 
-export function ImpactPreview({ showLink = true }: { showLink?: boolean }) {
+export function ImpactPreview() {
   return (
-    <section aria-labelledby="chapter-impact-heading" className={`${styles.preview} px-5 py-10 sm:px-8 lg:py-14`}>
-      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+    <section aria-labelledby="chapter-impact-heading" className={styles.preview}>
+      <div className={styles.ribbon} aria-hidden="true" />
+      <div className="mx-auto grid max-w-[76rem] items-center gap-6 px-5 py-10 sm:px-8 md:grid-cols-2 md:gap-14 lg:py-14">
         <div>
-          <p className={styles.kicker}>Comunidad · Cultura · Medicina</p>
-          <h2 id="chapter-impact-heading" className="mt-3 text-2xl font-bold text-gt-navy sm:text-3xl">Learning together. Giving back.</h2>
-          <p className="mt-3 max-w-lg leading-7 text-slate-600">Explore our Spring 2027 themes, then look back at the moments of service, mentorship, and connection that brought our chapter together.</p>
-          {showLink ? <Link href="/impact" className="text-link mt-5 inline-block font-bold">See Spring 2027 & our impact <span aria-hidden="true">→</span></Link> : null}
+          <p lang="es" className="font-serif text-2xl italic text-[#a03c2c]">Nuestra comunidad</p>
+          <h2 id="chapter-impact-heading" className="mt-2 text-3xl font-bold text-gt-navy sm:text-4xl">Spring 2027</h2>
         </div>
-        <ul className={styles.previewValues} aria-label="Our chapter’s focus">
-          <li>Mentorship & connection</li>
-          <li>Community service</li>
-          <li>A place to belong</li>
-        </ul>
+        <div>
+          <p className="max-w-lg leading-7 text-slate-700">
+            What makes it hard to get care in Atlanta? As we choose our spring
+            themes, we’d love to hear what matters to you and your family.
+          </p>
+          <Link href="/impact" className="text-link mt-4 inline-block font-semibold">See our spring themes and fall photos <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
     </section>
   );

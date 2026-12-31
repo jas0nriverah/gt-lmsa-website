@@ -61,11 +61,11 @@ export default async function EventsPage() {
       <PageHero
         eyebrow="LMSA+ at Georgia Tech"
         title="Events"
-        description="All event times are in Atlanta time unless otherwise noted."
+        description="Coming on your own? Say hi to a board member when you arrive. We’ll help you meet people. Times are local to Atlanta unless we say otherwise."
       >
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
           <a href="#event-archive" className="text-link">Fall event recaps ↓</a>
-          <Link href="/impact#monthly-themes" className="text-link">Monthly themes & community service →</Link>
+          <Link href="/impact#monthly-themes" className="text-link">See our spring themes</Link>
         </div>
       </PageHero>
       {showFinalsStudySession ? (
@@ -116,7 +116,7 @@ export default async function EventsPage() {
       {pastNetwork.length > 0 && (
         <section className="mx-auto max-w-[76rem] px-5 pb-12 sm:px-8">
           <h2 className="mb-2 text-2xl font-bold text-gt-navy">Past campus & national listings</h2>
-          <p className="mb-4 text-sm leading-6 text-slate-500">Calendar resources from other organizers. Listing an event does not indicate chapter attendance or participation.</p>
+          <p className="mb-4 text-sm leading-6 text-slate-500">Other groups hosted these events. We shared them for anyone interested, whether or not our chapter attended.</p>
           <ul className="divide-y divide-slate-200 border-y border-gt-gold/50">
             {pastNetwork.map(event => (
               <li key={event.id} id={event.id} className="flex scroll-mt-28 flex-wrap justify-between gap-2 py-4">
@@ -128,9 +128,9 @@ export default async function EventsPage() {
           </ul>
         </section>
       )}
-      <Section id="event-archive" eyebrow="Fall 2026" title="Chapter event archive" description="Revisit our completed events, from most recent to oldest." className="bg-white">
+      <Section id="event-archive" eyebrow="Fall 2026" title="Our first semester" className="bg-white">
         <ChapterRecaps />
-        <Link href="/impact" className="text-link mt-5 inline-block font-bold">Explore our community impact & member growth →</Link>
+        <Link href="/impact" className="text-link mt-5 inline-block font-bold">See what we’re thinking about for spring</Link>
       </Section>
     </SitePage>
   );

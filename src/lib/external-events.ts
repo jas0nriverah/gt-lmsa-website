@@ -36,7 +36,7 @@ export const externalEvents: ExternalEvent[] = [
     time: "6:00 PM – 7:00 PM ET",
     location: "Location TBA (check the GT Campus Calendar listing)",
     description:
-      "Student-sponsored game of would-you-rather based on pre-health topics; the GT Campus Calendar listing says all Georgia Tech students are welcome. Updates are shared via Instagram @maps.gt. Recommendation only — not LMSA Plus chapter programming or a partnership.",
+      "Student-sponsored game of would-you-rather based on pre-health topics; the GT Campus Calendar listing says all Georgia Tech students are welcome. Updates are shared via Instagram @maps.gt. We shared this event as a recommendation. LMSA Plus was not a host or partner.",
     sourceUrl:
       "https://calendar.gatech.edu/event/2026/10/20/would-you-rather-pre-health-edition",
     category: "Community",
@@ -54,7 +54,7 @@ export const externalEvents: ExternalEvent[] = [
     time: "1:00 PM – 5:00 PM ET",
     location: "Atrium, Klaus Advanced Computing Building",
     description:
-      "Annual student-organized pre-health fair. The GT Campus Calendar listing says several pre-health schools will attend, offering a chance to speak with admissions representatives, and that all students are welcome; more details will be shared via Instagram @maps.gt. Recommendation only — not LMSA Plus chapter programming or a partnership.",
+      "Annual student-organized pre-health fair. The GT Campus Calendar listing says several pre-health schools will attend, offering a chance to speak with admissions representatives, and that all students are welcome; more details will be shared via Instagram @maps.gt. We shared this event as a recommendation. LMSA Plus was not a host or partner.",
     sourceUrl: "https://calendar.gatech.edu/event/2026/10/27/maps-pre-health-fair",
     category: "Pre-health fair",
     verificationLevel: "official-calendar",
@@ -71,7 +71,7 @@ export const externalEvents: ExternalEvent[] = [
     time: "2:00 PM – 3:00 PM ET",
     location: "Kendeda Building Auditorium (Room 152)",
     description:
-      "Ethics Week session hosted by Dr. Jason Lesandrini (PUBP 4630: Law, Medicine, and Ethics) on ethical considerations in healthcare, including decisions that balance patient needs, professional responsibilities, and institutional policies. The GT Campus Calendar lists undergraduates as invited; RSVP via the listing. Recommendation only — not LMSA Plus chapter programming or a partnership.",
+      "Ethics Week session hosted by Dr. Jason Lesandrini (PUBP 4630: Law, Medicine, and Ethics) on ethical considerations in healthcare, including decisions that balance patient needs, professional responsibilities, and institutional policies. The GT Campus Calendar lists undergraduates as invited; RSVP via the listing. We shared this event as a recommendation. LMSA Plus was not a host or partner.",
     sourceUrl: "https://calendar.gatech.edu/event/2026/11/06/ethics-and-healthcare",
     category: "Talk",
     verificationLevel: "official-calendar",
@@ -83,10 +83,10 @@ export const externalEvents: ExternalEvent[] = [
     id: "ext-lmsa-se-regional-conference-2027-03-12",
     title: "LMSA Southeast 18th Annual Regional Conference",
     organization: "LMSA Southeast Region (hosted by Morehouse School of Medicine)",
-    displayDate: "Friday, March 12 – Sunday, March 14, 2027",
+    displayDate: "Friday, March 12 to Sunday, March 14, 2027",
     startDate: "2027-03-12",
     endDate: "2027-03-14",
-    time: "Fri 4:00 PM ET – Sun 10:00 AM ET",
+    time: "Fri 4:00 PM ET to Sun 10:00 AM ET",
     location: "Morehouse School of Medicine, 720 Westview Dr SW, Atlanta, GA 30310",
     description:
       "Join pre-medical students, medical students, and physicians in Atlanta for the Southeast regional conference. Check the organizer’s page for the schedule and current ticket prices.",

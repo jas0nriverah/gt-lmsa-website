@@ -75,7 +75,7 @@ export function ChapterEventBrowser({ configured }: { configured: boolean }) {
     // Date-only check so the static fallback renders the same on server and client.
     if (firstChapterEventHasEnded()) {
       if (chapterToday() > NETWORKING_NIGHT.endDate) {
-        return <p className="card p-7">New chapter dates will appear here when announced.</p>;
+        return <p className="card p-7">We’ll post our next get-together here as soon as we have a date.</p>;
       }
       return (
         <div className="card p-8">
@@ -195,7 +195,7 @@ export function ChapterEventBrowser({ configured }: { configured: boolean }) {
                 ? "No events match your search. Try another title or description."
                 : view === "past"
                   ? "No past chapter events are listed."
-                  : "New chapter dates will appear here when announced."}
+                  : "We’ll post our next get-together here as soon as we have a date."}
             </p>
           )}
 

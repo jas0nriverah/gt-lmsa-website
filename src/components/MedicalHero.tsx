@@ -2,14 +2,14 @@ import Image from "next/image";
 
 export function MedicalHero() {
   return (
-    <div data-testid="medical-hero" className="relative mx-auto flex w-full max-w-sm justify-center md:py-6">
+    <div data-testid="medical-hero" className="relative mx-auto w-full max-w-xl rotate-1 rounded-2xl bg-white p-2 shadow-[0_12px_32px_#73300e22,6px_7px_0_#e9ae39] sm:rotate-2 sm:p-2.5">
       <Image
-        src="/lmsa-logo.png"
-        alt="Latino Medical Student Association PLUS logo"
-        width={360}
-        height={360}
-        sizes="(max-width: 767px) 160px, (max-width: 1023px) 288px, 360px"
-        className="h-40 w-40 rounded-full bg-white object-contain shadow-[0_16px_60px_rgba(0,48,87,0.08)] md:h-72 md:w-72 lg:h-[360px] lg:w-[360px]"
+        src="/events/fall-2026/mixer-group.jpg"
+        alt="Georgia Tech and Emory students together at the LMSA+ mixer"
+        width={3648}
+        height={2432}
+        sizes="(max-width: 767px) 92vw, (max-width: 1280px) 48vw, 576px"
+        className="h-auto w-full rounded-lg"
         priority
       />
     </div>
