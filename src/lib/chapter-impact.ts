@@ -5,7 +5,6 @@ import { finalsStudySessionCollaborators, finalsStudySessionEvent } from "./fina
 export type RecapPhoto = {
   src: string;
   alt: string;
-  caption: string;
   width: number;
   height: number;
 };
@@ -55,18 +54,34 @@ export const fall2026Recaps: ChapterRecap[] = [
     summary: "An evening with Emory and Georgia Tech connecting undergraduate pre-health students with medical students for conversation, shared experiences, and a Q&A about the path to medicine.",
     photos: [
       {
-        src: "/events/fall-2026/mixer-medical-students.jpg",
-        alt: "Medical students gathered at the LMSA+ Mixer, seated and standing together in a classroom.",
-        caption: "Medical students shared their experiences and connected with our pre-health community.",
-        width: 852,
-        height: 572,
+        src: "/events/fall-2026/mixer-group.jpg",
+        alt: "LMSA+ Mixer attendees gathered for a group photo in front of the event presentation.",
+        width: 3648,
+        height: 2432,
       },
       {
-        src: "/events/fall-2026/mixer-community.jpg",
-        alt: "Executive board members from participating LMSA+ chapters gathered in front of the mixer presentation.",
-        caption: "Building connections across chapters with Emory and Georgia Tech.",
-        width: 1087,
-        height: 730,
+        src: "/events/fall-2026/mixer-medical-students-raw.jpg",
+        alt: "Medical students gathered together for a group photo at the LMSA+ Mixer.",
+        width: 3648,
+        height: 2432,
+      },
+      {
+        src: "/events/fall-2026/mixer-conversation.jpg",
+        alt: "Mixer attendees chatting and sharing food between activities.",
+        width: 3648,
+        height: 2432,
+      },
+      {
+        src: "/events/fall-2026/mixer-panel.jpg",
+        alt: "Attendees listening to medical student panelists during the LMSA+ Mixer.",
+        width: 3648,
+        height: 2432,
+      },
+      {
+        src: "/events/fall-2026/mixer-connections.jpg",
+        alt: "Three students posing together at the LMSA+ Mixer.",
+        width: 3648,
+        height: 2432,
       },
     ],
     feedback: [],

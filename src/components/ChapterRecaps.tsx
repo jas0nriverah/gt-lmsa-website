@@ -4,7 +4,7 @@ import styles from "./Impact.module.css";
 
 export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRecap[] }) {
   return (
-    <div className="grid items-start gap-6 md:grid-cols-2">
+    <div className="grid gap-6">
       {recaps.map(recap => (
         <article key={recap.id} id={recap.id} className={`${styles.recap} scroll-mt-28`}>
           <p className="text-sm font-semibold text-slate-500">
@@ -13,7 +13,7 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
             {recap.category}
           </p>
           <h3 className="mt-3 text-2xl font-bold text-gt-navy">{recap.title}</h3>
-          <p className="mt-3 leading-7 text-slate-600">{recap.summary}</p>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-600">{recap.summary}</p>
           {recap.collaborators?.length ? (
             <p className="mt-4 text-sm leading-6 text-slate-600">
               <span className="font-semibold text-gt-navy">With </span>
@@ -21,13 +21,12 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
             </p>
           ) : null}
           {recap.photos.length > 0 ? (
-            <div className="mt-5 grid gap-4">
-                {recap.photos.map(photo => (
-                  <figure key={photo.src}>
-                    <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 768px) calc(100vw - 5rem), 520px" className="h-auto w-full rounded-lg" />
-                    <figcaption className="mt-2 text-sm leading-6 text-slate-600">{photo.caption}</figcaption>
-                  </figure>
-                ))}
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {recap.photos.map((photo, index) => (
+                <figure key={photo.src} className={index === 0 ? "sm:col-span-2" : undefined}>
+                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={index === 0 ? "(max-width: 1280px) 90vw, 1120px" : "(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 552px"} className="h-auto w-full rounded-lg" />
+                </figure>
+              ))}
             </div>
           ) : null}
           {recap.feedback.filter(feedback => feedback.permissionToPublish).map(feedback => (
