@@ -5,6 +5,7 @@ import { BiomedicalBackground } from "@/components/BiomedicalBackground";
 import { SitePage } from "@/components/SitePage";
 import { ImpactPreview } from "@/components/ImpactPreview";
 import { ENGAGE_URL } from "@/lib/engage";
+import { chapterInfo } from "@/lib/site-data";
 import { formatEventTime } from "@/lib/platform-dates";
 import { getHomeOpenOpportunities } from "@/lib/open-opportunities";
 import { getPublicChapterEvents } from "@/server/public-events";
@@ -45,14 +46,31 @@ export default async function HomePage() {
         <BiomedicalBackground />
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 lg:gap-14">
           <div>
-            <h1 id="welcome-heading" className="hero-heading text-[clamp(2.5rem,6vw,4.75rem)] font-black leading-[1.05] tracking-tight text-gt-navy">
-              <span className="block font-serif text-[0.8em] font-normal italic text-[#a03c2c]">Welcome to</span>{" "}
-              GT-LMSA<span className="text-[#a03c2c]">+</span>
+            <p className="mb-4 flex items-center gap-2.5 font-bold tracking-wide text-gt-navy">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                {["#b64533", "#17786d", "#e9a62b", "#79446a"].map((color, index) => (
+                  <g key={color} fill={color} transform={`rotate(${index * 45} 20 20)`}>
+                    <ellipse cx="20" cy="7.5" rx="3.5" ry="6.5" />
+                    <ellipse cx="20" cy="32.5" rx="3.5" ry="6.5" />
+                  </g>
+                ))}
+                <circle cx="20" cy="20" r="4.5" fill="currentColor" />
+              </svg>
+              <span>
+                GT-LMSA+
+                <span className="block text-sm font-medium tracking-normal text-[#825039]">
+                  {chapterInfo.launchLabel}
+                </span>
+              </span>
+            </p>
+            <h1 id="welcome-heading" lang="es" className="hero-heading text-[clamp(2rem,9vw,4.75rem)] font-black leading-[1.08] tracking-tight text-gt-navy md:text-[clamp(2rem,5.45vw,4.5rem)]">
+              ¡Bienvenidos{" "}
+              <span className="block font-serif text-[0.96em] font-normal italic text-[#a03c2c]">a nuestra familia!</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
               We’re Georgia Tech’s chapter of the Latino Medical Student Association Plus.
-              If you’re curious about a career in health care, come sit with us.
-              All majors are welcome. It’s okay if you don’t know anyone yet.
+              Curious about a career in health care? Come sit with us.
+              Whatever your major or the language you speak at home, there’s a place for you here.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <a href={ENGAGE_URL} className="button button-primary">
