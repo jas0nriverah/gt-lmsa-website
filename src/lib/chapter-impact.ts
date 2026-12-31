@@ -41,7 +41,26 @@ export const fall2026Recaps: ChapterRecap[] = [
     displayDate: "October 15, 2026",
     category: "Chapter connection",
     summary: "Our first gathering brought students together to meet the executive board, learn about LMSA+, and share ideas for service, mentorship, and professional development.",
-    photos: [],
+    photos: [
+      {
+        src: "/events/fall-2026/interest-meeting-presentation.jpg",
+        alt: "Executive board members presenting the agenda at the LMSA+ interest meeting.",
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: "/events/fall-2026/interest-meeting-food.jpg",
+        alt: "Interest-meeting attendees sharing pizza and refreshments in the classroom.",
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: "/events/fall-2026/interest-meeting-community.jpg",
+        alt: "Students connecting and posing together during the LMSA+ interest meeting.",
+        width: 1280,
+        height: 720,
+      },
+    ],
     feedback: [],
   },
   {
