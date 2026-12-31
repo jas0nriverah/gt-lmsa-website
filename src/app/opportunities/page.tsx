@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OpportunityDirectory, type DirectorySection } from "@/components/OpportunityDirectory";
+import { ChapterGreeting } from "@/components/ChapterGreeting";
 import { SitePage } from "@/components/SitePage";
 import {
   nearTermOpportunityCategories,
@@ -100,9 +101,10 @@ export default function OpportunitiesPage() {
   ];
 
   return (
-    <SitePage>
+    <SitePage warm>
       <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
         <header className="border-b border-gt-gold/50 pb-5">
+          <ChapterGreeting>¡Adelante!</ChapterGreeting>
           <h1 className="text-4xl font-black text-gt-navy sm:text-5xl">Opportunities</h1>
           <p className="mt-3 leading-7 text-slate-700">
             Looking for a summer internship or a place to volunteer in Atlanta? We’ve gathered those opportunities here, along with research programs and scholarships.

@@ -6,6 +6,7 @@ import { ExternalEventCard } from "@/components/ExternalEventCard";
 import { EventCalendar } from "@/components/EventCalendar";
 import { ChapterEventBrowser } from "@/components/ChapterEventBrowser";
 import { FinalsStudySessionCard } from "@/components/FinalsStudySessionCard";
+import { ChapterGreeting } from "@/components/ChapterGreeting";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SitePage } from "@/components/SitePage";
@@ -59,7 +60,7 @@ export default async function EventsPage() {
   return (
     <SitePage>
       <PageHero
-        eyebrow="LMSA+ at Georgia Tech"
+        eyebrow={<ChapterGreeting>¡Nos vemos en el campus!</ChapterGreeting>}
         title="Events"
         description="Coming on your own? Say hi to a board member when you arrive. We’ll help you meet people. Times are local to Atlanta unless we say otherwise."
       >

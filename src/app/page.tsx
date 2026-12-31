@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChapterFlower } from "@/components/ChapterGreeting";
 import { BoardGrid } from "@/components/BoardGrid";
 import { MedicalHero } from "@/components/MedicalHero";
 import { BiomedicalBackground } from "@/components/BiomedicalBackground";
@@ -47,15 +48,7 @@ export default async function HomePage() {
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 lg:gap-14">
           <div>
             <p className="mb-4 flex items-center gap-2.5 font-bold tracking-wide text-gt-navy">
-              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-                {["#b64533", "#17786d", "#e9a62b", "#79446a"].map((color, index) => (
-                  <g key={color} fill={color} transform={`rotate(${index * 45} 20 20)`}>
-                    <ellipse cx="20" cy="7.5" rx="3.5" ry="6.5" />
-                    <ellipse cx="20" cy="32.5" rx="3.5" ry="6.5" />
-                  </g>
-                ))}
-                <circle cx="20" cy="20" r="4.5" fill="currentColor" />
-              </svg>
+              <ChapterFlower />
               <span>
                 GT-LMSA+
                 <span className="block text-sm font-medium tracking-normal text-[#825039]">

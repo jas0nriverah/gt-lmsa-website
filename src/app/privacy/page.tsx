@@ -6,7 +6,7 @@ export const metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
-    <SitePage>
+    <SitePage warm>
       <article className="mx-auto max-w-3xl space-y-5 px-5 py-12 leading-7 text-slate-700 sm:px-8">
         <h1 className="text-4xl font-bold text-gt-navy">Privacy</h1>
         <p>

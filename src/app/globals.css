@@ -13,6 +13,7 @@
 }
 
 :root {
+  --chapter-sunrise: linear-gradient(115deg, #fffaf0 10%, #ffedcf 70%, #ffdfc7);
   color: #102033;
   background: #ffffff;
 }
@@ -223,6 +224,12 @@ input {
 
 .board-person:hover .board-portrait img {
   transform: scale(1.025);
+}
+
+.chapter-wash {
+  background: linear-gradient(to bottom, transparent, white), var(--chapter-sunrise);
+  background-size: 100% 21rem;
+  background-repeat: no-repeat;
 }
 
 .hero-heading {
