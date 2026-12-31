@@ -3,6 +3,7 @@ import { BoardGrid } from "@/components/BoardGrid";
 import { MedicalHero } from "@/components/MedicalHero";
 import { BiomedicalBackground } from "@/components/BiomedicalBackground";
 import { SitePage } from "@/components/SitePage";
+import { ImpactPreview } from "@/components/ImpactPreview";
 import { ENGAGE_URL } from "@/lib/engage";
 import { formatEventTime } from "@/lib/platform-dates";
 import { getHomeOpenOpportunities } from "@/lib/open-opportunities";
@@ -80,6 +81,8 @@ export default async function HomePage() {
           ))}
         </Highlights>
       )}
+
+      <ImpactPreview />
 
       <BoardGrid />
 

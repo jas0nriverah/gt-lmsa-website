@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ChapterRecaps } from "@/components/ChapterRecaps";
 import { EventCard } from "@/components/Cards";
 import { ExternalEventCard } from "@/components/ExternalEventCard";
 import { EventCalendar } from "@/components/EventCalendar";
@@ -15,6 +17,7 @@ import { getPublicChapterEvents } from "@/server/public-events";
 import type { ChapterEvent } from "@/lib/site-types";
 import { eventHasEnded, formatEventTime } from "@/lib/platform-dates";
 import { finalsStudySessionEvent } from "@/lib/finals-study-session";
+import { withRecapCalendarEvents } from "@/lib/chapter-impact";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -59,7 +62,12 @@ export default async function EventsPage() {
         eyebrow="LMSA+ at Georgia Tech"
         title="Events"
         description="All event times are in Atlanta time unless otherwise noted."
-      />
+      >
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
+          <a href="#event-archive" className="text-link">Fall event recaps ↓</a>
+          <Link href="/impact#monthly-themes" className="text-link">Monthly themes & community service →</Link>
+        </div>
+      </PageHero>
       {showFinalsStudySession ? (
         <Section
           eyebrow="Finals week"
@@ -87,7 +95,7 @@ export default async function EventsPage() {
         ) : null}
         <EventCalendar
           events={[
-            ...chapterCalendar,
+            ...withRecapCalendarEvents(chapterCalendar),
             ...(showFinalsStudySession ? [finalsStudySessionEvent] : []),
             ...confirmedNetwork,
             ...pastNetwork,
@@ -105,26 +113,14 @@ export default async function EventsPage() {
           </div>
         </Section>
       ) : null}
-      <Section id="event-archive" title="Chapter event archive" className="bg-white">
-        <article className="border-t border-gt-gold/50 pt-4">
-          <h3 className="text-xl font-bold text-gt-navy">First general body meeting</h3>
-          <p className="mt-2 leading-7 text-slate-600">
-            Thanks to everyone who came out, met the board, and helped kick off LMSA+ at Georgia Tech.
-          </p>
-          <a
-            href="https://www.instagram.com/p/Det49GCjors/?img_index=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-link mt-2 inline-block font-semibold"
-          >
-            View the first general body meeting recap on Instagram <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </article>
+      <Section id="event-archive" eyebrow="Fall 2026" title="Chapter event archive" description="Our four fall events: the interest meeting, LMSA+ Mixer, NextGen campus visit, and collaborative finals study session." className="bg-white">
+        <ChapterRecaps />
+        <Link href="/impact" className="text-link mt-5 inline-block font-bold">Explore our community impact & member growth →</Link>
       </Section>
       {pastNetwork.length > 0 && (
         <section className="mx-auto max-w-[76rem] px-5 pb-12 sm:px-8">
-          <h2 className="mb-4 text-2xl font-bold text-gt-navy">Past campus & national events</h2>
+          <h2 className="mb-2 text-2xl font-bold text-gt-navy">Past campus & national listings</h2>
+          <p className="mb-4 text-sm leading-6 text-slate-500">Calendar resources from other organizers. Listing an event does not indicate chapter attendance or participation.</p>
           <ul className="divide-y divide-slate-200 border-y border-gt-gold/50">
             {pastNetwork.map(event => (
               <li key={event.id} id={event.id} className="flex scroll-mt-28 flex-wrap justify-between gap-2 py-4">
