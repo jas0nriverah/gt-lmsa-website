@@ -4,7 +4,7 @@ import styles from "./Impact.module.css";
 
 export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRecap[] }) {
   return (
-    <div className="grid items-start gap-6 md:grid-cols-2">
+    <div className="grid gap-6">
       {[...recaps].sort((a, b) => b.date.localeCompare(a.date)).map(recap => (
         <article key={recap.id} id={recap.id} className={`${styles.recap} scroll-mt-28`}>
           <p className="text-sm font-semibold text-slate-500">
@@ -24,7 +24,7 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
             <div className={`${styles.photoGallery} mt-5`}>
               {recap.photos.map(photo => (
                 <figure key={photo.src}>
-                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 768px) 45vw, 260px" className="h-auto w-full rounded-lg" />
+                  <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 768px) 90vw, (max-width: 1280px) 45vw, 560px" className="h-auto w-full rounded-lg" />
                 </figure>
               ))}
             </div>
