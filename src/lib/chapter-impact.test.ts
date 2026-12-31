@@ -9,6 +9,7 @@ test("recap calendar merges database and static records without duplicating a pa
     id: recap.platformId!, title: "Database title", category: "Chapter", status: "past",
     displayDate: recap.displayDate, description: "Original database record", startDate: recap.date,
     registrationStatus: "not-required",
+    detailsUrl: `/events/${recap.platformId}`,
   };
   const staticCopy: ChapterEvent = { ...databaseEvent, id: recap.id };
   const upcoming: ChapterEvent = {
@@ -21,7 +22,7 @@ test("recap calendar merges database and static records without duplicating a pa
   assert.equal(result.filter(item => item.id === recap.id).length, 1);
   assert.equal(result.some(item => item.id === recap.platformId), false);
   assert.equal(result.find(item => item.id === upcoming.id), upcoming);
-  assert.equal(result.find(item => item.id === recap.id)?.detailsUrl, `/impact#${recap.id}`);
+  assert.equal(result.find(item => item.id === recap.id)?.detailsUrl, databaseEvent.detailsUrl);
   assert.equal(input.length, 3);
   assert.equal(databaseEvent.title, "Database title");
 });

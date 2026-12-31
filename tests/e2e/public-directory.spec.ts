@@ -81,5 +81,8 @@ test("past calendar dates go straight to event details without a member prompt",
   await expect(page.getByText("Past event", { exact: true })).toBeVisible();
   await expect(page.locator("main")).not.toContainText(/Sign in|Reserve my place|RSVP on/);
   await page.getByRole("link", { name: "All events" }).click();
-  await expect(page.getByRole("link", { name: /recap on Instagram/ })).toBeVisible();
+  const archive = page.locator("#event-archive");
+  await expect(archive.getByRole("heading", { name: "LMSA+ Interest Meeting", exact: true })).toBeVisible();
+  await expect(archive.getByRole("img").first()).toBeVisible();
+  await expect(archive.locator('a[href*="instagram.com"]')).toHaveCount(0);
 });

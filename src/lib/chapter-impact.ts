@@ -6,6 +6,8 @@ export type RecapPhoto = {
   src: string;
   alt: string;
   caption: string;
+  width: number;
+  height: number;
 };
 
 export type CommunityFeedback = {
@@ -23,7 +25,6 @@ export type ChapterRecap = {
   category: string;
   summary: string;
   collaborators?: string[];
-  source?: { label: string; href: string };
   photos: RecapPhoto[];
   feedback: CommunityFeedback[];
 };
@@ -41,8 +42,13 @@ export const fall2026Recaps: ChapterRecap[] = [
     displayDate: "October 15, 2026",
     category: "Chapter connection",
     summary: "Our first gathering brought students together to meet the executive board, learn about LMSA+, and share ideas for service, mentorship, and professional development.",
-    source: { label: "Read the Instagram recap", href: "https://www.instagram.com/lmsaplusgatech/p/Det49GCjors/" },
-    photos: [],
+    photos: [{
+      src: "/events/fall-2026/interest-meeting-collage.jpg",
+      alt: "Scenes from the first LMSA+ general body meeting, including the group gathering, presentations, and students connecting.",
+      caption: "Meeting our chapter, sharing our mission, and connecting with fellow pre-health students.",
+      width: 1080,
+      height: 1350,
+    }],
     feedback: [],
   },
   {
@@ -53,8 +59,22 @@ export const fall2026Recaps: ChapterRecap[] = [
     displayDate: "November 4, 2026",
     category: "Mentorship & networking",
     summary: "An evening with Emory and Georgia Tech connecting undergraduate pre-health students with medical students for conversation, shared experiences, and a Q&A about the path to medicine.",
-    source: { label: "Read the Instagram recap", href: "https://www.instagram.com/lmsaplus.emory/p/Dfaqa5yo4m2/" },
-    photos: [],
+    photos: [
+      {
+        src: "/events/fall-2026/mixer-medical-students.jpg",
+        alt: "Medical students gathered at the LMSA+ Mixer, seated and standing together in a classroom.",
+        caption: "Medical students shared their experiences and connected with our pre-health community.",
+        width: 852,
+        height: 572,
+      },
+      {
+        src: "/events/fall-2026/mixer-community.jpg",
+        alt: "Executive board members from participating LMSA+ chapters gathered in front of the mixer presentation.",
+        caption: "Building connections across chapters with Emory and Georgia Tech.",
+        width: 1087,
+        height: 730,
+      },
+    ],
     feedback: [],
   },
   {
@@ -66,8 +86,13 @@ export const fall2026Recaps: ChapterRecap[] = [
     category: "Community service",
     summary: "LMSA+ volunteers welcomed students from Next Generation Men & Women to Georgia Tech, sharing campus life and pathways into college, STEM, and healthcare. Teachers highlighted how peer-led guidance helped students see college opportunities as attainable.",
     collaborators: ["Next Generation Men & Women"],
-    source: { label: "Read the NextGen recap & feedback", href: "https://www.instagram.com/lmsaplusgatech/p/Df3AA81oN6q/" },
-    photos: [],
+    photos: [{
+      src: "/events/fall-2026/nextgen-campus-visit.jpg",
+      alt: "Photo collage of NextGen students and LMSA+ volunteers exploring Georgia Tech and gathering for the campus visit.",
+      caption: "A campus visit introducing students to Georgia Tech’s opportunities, community, and culture.",
+      width: 1080,
+      height: 1350,
+    }],
     feedback: [{
       quote: "Getting to see the new, clean rooms on campus stood out to me because it was a new experience for me.",
       attribution: "Visiting student · shared in the chapter’s NextGen recap",
@@ -82,7 +107,6 @@ export const fall2026Recaps: ChapterRecap[] = [
     category: "Academic support & community",
     summary: "A shared study space to prepare for finals, connect across student organizations, and recharge with food, activities, and encouragement.",
     collaborators: finalsStudySessionCollaborators.map(({ name }) => name),
-    source: { label: "View the collaboration on Instagram", href: "https://www.instagram.com/firstgen_gt/p/DgaL6XTxI69/" },
     photos: [],
     feedback: [],
   },
@@ -123,7 +147,7 @@ export function withRecapCalendarEvents(events: ChapterEvent[]): ChapterEvent[] 
       displayDate: recap.displayDate,
       startDate: recap.date,
       endDate: recap.date,
-      detailsUrl: `/impact#${recap.id}`,
+      detailsUrl: events.find(event => event.id === recap.platformId || event.id === recap.id)?.detailsUrl ?? `/impact#${recap.id}`,
       registrationStatus: "not-required",
     })),
   ];
