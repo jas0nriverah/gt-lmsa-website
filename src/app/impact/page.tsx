@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contactLinks } from "@/lib/site-data";
+import { BoardContact } from "@/components/BoardContact";
 import { ChapterGreeting } from "@/components/ChapterGreeting";
 import { ChapterRecaps } from "@/components/ChapterRecaps";
 import { MonthlyImpactPlan } from "@/components/MonthlyImpactPlan";
@@ -38,10 +39,10 @@ export default function ImpactPage() {
       </Section>
       <Section id="community-voices" title="What stayed with you?" className={styles.voices}>
         <p className="max-w-2xl leading-7 text-slate-700">
-          If you joined us for a visit or volunteered with us, we’d love to hear
-          what helped and what we could do differently next time.{" "}
-          <a className="text-link font-semibold" href={`mailto:${contactLinks.email}`}>Write to our board</a>.
+          Whether you came to an event or volunteered with us, we’d love to hear from you.
+          What should we keep doing? What could we do better next time?
         </p>
+        <BoardContact email={contactLinks.email} />
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
           We only share photos and comments with permission. Please leave personal health details out of your message.
         </p>
