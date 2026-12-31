@@ -110,71 +110,19 @@ export type MonthlyFocus = {
   id: string;
   month: string;
   theme: string;
-  introduction: string;
-  memberMeetings: string[];
-  service: string;
-  connections: string[];
-  optional?: boolean;
-  /** Add completed recaps only after the activity and its counts are reviewed. */
+  /** Add reviewed results only after an activity actually takes place. */
   recaps: ChapterRecap[];
 };
 
-/** Discussion themes from the president's Spring 2027 plan.
- * These are ideas, not scheduled events. No tentative dates, private email links,
- * contact details, or unconfirmed host commitments are published.
+/** Exploratory themes only. No events, dates, providers, or prospective partners
+ * have been approved for publication. The president requested theme-only copy.
  */
 export const spring2027Focus: MonthlyFocus[] = [
-  {
-    id: "january-2027",
-    month: "January",
-    theme: "Healthcare literacy & navigation",
-    introduction: "Build confidence finding care, asking questions, and connecting families with resources.",
-    memberMeetings: ["Healthcare navigation workshop", "Bilingual communication practice & member connection"],
-    service: "A bilingual community activity about navigating healthcare and finding a next step toward care.",
-    connections: ["Hispanic Health Coalition of Georgia: conversation requested", "LaAmistad: potential host; approval pending"],
-    recaps: [],
-  },
-  {
-    id: "february-2027",
-    month: "February",
-    theme: "Cardiovascular health",
-    introduction: "Connect practical learning with heart-health education in the community.",
-    memberMeetings: ["A skills-training session", "Heart-health trivia & case discussion"],
-    service: "Heart-health education and support for a partner-led blood pressure screening and referral activity.",
-    connections: ["Cobb & Douglas Public Health: outreach planning; site and date pending"],
-    recaps: [],
-  },
-  {
-    id: "march-2027",
-    month: "March",
-    theme: "Women’s health",
-    introduction: "Learn from health professionals and prepare to share useful preventive-care information.",
-    memberMeetings: ["Women’s health speaker conversation", "Prevention myth-busting & service preparation"],
-    service: "Bilingual preventive-health education shaped around a community partner’s needs.",
-    connections: ["Hispanic Health Coalition of Georgia: exploring collaboration; details pending"],
-    recaps: [],
-  },
-  {
-    id: "april-2027",
-    month: "April",
-    theme: "Health equity & access to care",
-    introduction: "Explore barriers to care and how students can support community-led solutions.",
-    memberMeetings: ["Public-health careers panel", "Healthcare access case challenge"],
-    service: "A partner-led community resource activity focused on access barriers and local support.",
-    connections: ["Cobb & Douglas Public Health: exploring outreach; site and date pending"],
-    recaps: [],
-  },
-  {
-    id: "may-2027",
-    month: "May",
-    theme: "Mental health awareness",
-    introduction: "An optional extension after finals, focused on emotional well-being and supportive resources.",
-    memberMeetings: ["Optional youth mental-health preparation after finals"],
-    service: "A bilingual mental-health workshop for youth and families, with topics and logistics developed alongside community partners.",
-    connections: ["Ser Familia: interested in collaborating; event details pending", "St. Thomas the Apostle: planning conversation pending; hosting not confirmed"],
-    optional: true,
-    recaps: [],
-  },
+  { id: "january-2027", month: "January", theme: "Healthcare literacy & navigation", recaps: [] },
+  { id: "february-2027", month: "February", theme: "Cardiovascular health", recaps: [] },
+  { id: "march-2027", month: "March", theme: "Women’s health", recaps: [] },
+  { id: "april-2027", month: "April", theme: "Health equity & access to care", recaps: [] },
+  { id: "may-2027", month: "May", theme: "Mental health awareness", recaps: [] },
 ];
 
 export function metricValue(metric: ImpactMetric): string {

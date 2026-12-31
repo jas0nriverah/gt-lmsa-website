@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { fall2026Recaps, metricValue, type ChapterRecap } from "@/lib/chapter-impact";
+import styles from "./Impact.module.css";
 
 export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRecap[] }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {recaps.map(recap => (
-        <article key={recap.id} id={recap.id} className="scroll-mt-28 border-t-2 border-gt-gold py-5">
+        <article key={recap.id} id={recap.id} className={`${styles.recap} scroll-mt-28`}>
           <p className="text-sm font-semibold text-slate-500">
             <time dateTime={recap.date}>{recap.displayDate}</time>
             <span aria-hidden="true" className="mx-2">·</span>
@@ -34,19 +35,19 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
             </a>
           ) : null}
           {recap.photos.length > 0 ? (
-            <details className="mt-5 rounded-lg bg-gt-cream p-4">
-              <summary className="cursor-pointer font-semibold text-gt-navy">Event photos & materials</summary>
+            <div className="mt-5 rounded-lg bg-gt-cream p-4">
+              <p className="font-semibold text-gt-navy">Event photos & materials</p>
               <div className="mt-4 grid gap-4">
                 {recap.photos.map(photo => (
                   <figure key={photo.src}>
                     <a href={photo.src}>
-                      <Image src={photo.src} alt={photo.alt} width={1268} height={1540} className="mx-auto max-h-96 w-auto max-w-full rounded-lg object-contain" />
+                      <Image src={photo.src} alt={photo.alt} width={1268} height={1540} className="mx-auto h-auto w-full max-w-[18rem] rounded-lg" />
                     </a>
                     <figcaption className="mt-2 text-sm leading-6 text-slate-600">{photo.caption}</figcaption>
                   </figure>
                 ))}
               </div>
-            </details>
+            </div>
           ) : null}
           {recap.feedback.filter(feedback => feedback.permissionToPublish).map(feedback => (
             <figure key={`${feedback.attribution}-${feedback.quote}`} className="mt-5 border-l-2 border-gt-gold pl-4">
