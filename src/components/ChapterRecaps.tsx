@@ -21,7 +21,7 @@ export function ChapterRecaps({ recaps = fall2026Recaps }: { recaps?: ChapterRec
             </p>
           ) : null}
           {recap.photos.length > 0 ? (
-            <div className="mt-5 grid grid-cols-2 items-start gap-3">
+            <div className={`${styles.photoGallery} mt-5`}>
               {recap.photos.map(photo => (
                 <figure key={photo.src}>
                   <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 768px) 45vw, 260px" className="h-auto w-full rounded-lg" />
