@@ -114,7 +114,20 @@ export const fall2026Recaps: ChapterRecap[] = [
     category: "Community service",
     summary: "LMSA+ volunteers welcomed students from Next Generation Men & Women to Georgia Tech, sharing campus life and pathways into college, STEM, and healthcare. Teachers highlighted how peer-led guidance helped students see college opportunities as attainable.",
     collaborators: ["Next Generation Men & Women"],
-    photos: [],
+    photos: [
+      {
+        src: "/events/fall-2026/nextgen-group.jpg",
+        alt: "NextGen students and LMSA+ volunteers gathered together during the Georgia Tech campus visit.",
+        width: 2048,
+        height: 1536,
+      },
+      {
+        src: "/events/fall-2026/nextgen-welcome.jpg",
+        alt: "NextGen students and LMSA+ volunteers in front of the Georgia Tech welcome presentation.",
+        width: 4032,
+        height: 3024,
+      },
+    ],
     feedback: [{
       quote: "Getting to see the new, clean rooms on campus stood out to me because it was a new experience for me.",
       attribution: "Visiting student · shared in the chapter’s NextGen recap",
