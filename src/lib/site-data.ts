@@ -50,7 +50,6 @@ export const contactLinks = {
     status: "coming-soon" as "coming-soon" | "active",
     href: "mailto:lmsaplusgatech@gmail.com?subject=Leadership%20interest%20at%20LMSA%20Plus%20at%20Georgia%20Tech" as string | undefined,
   },
-  newsletterForm: "https://docs.google.com/forms/d/e/1FAIpQLSfPH-OT28zYuuejQTu4w52sWFoFzryC6r1sXvkKEQTWExNugA/viewform",
 };
 
 export const announcements: Announcement[] = [
