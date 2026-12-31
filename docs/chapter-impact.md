@@ -2,6 +2,8 @@
 
 `src/lib/chapter-impact.ts` holds approved public event recaps and the monthly planning themes. `/events` and `/impact` share the same recap component, and the homepage uses a short impact preview. Navigation and the sitemap include `/impact`.
 
+The homepage's “Our beginning” paragraph credits Stacy Lomeli's idea and the founding executive board's shared work, as requested by the president. It uses the existing `chapterInfo.foundingYear` (2026), without claiming an exact founding day or an unprovided personal experience. The story sits above the executive board and after the forward-looking Spring preview.
+
 ## Current content
 
 The Fall 2026 events were confirmed by the chapter president on December 30, 2026. Event dates and context were checked against Engage, the site's published event records, and the official chapter/collaborator Instagram posts. The president requested narrative recaps with **no attendance statistics, RSVP figures, large numerical highlights, or study-session poster/materials**. Do not insert an uncertain attendance estimate. Existing poster assets remain in the repository for historical links but are not displayed in the recap.

@@ -8,6 +8,7 @@ import { ENGAGE_URL } from "@/lib/engage";
 import { formatEventTime } from "@/lib/platform-dates";
 import { getHomeOpenOpportunities } from "@/lib/open-opportunities";
 import { getPublicChapterEvents } from "@/server/public-events";
+import { chapterInfo } from "@/lib/site-data";
 
 export const dynamic = "force-dynamic";
 
@@ -83,6 +84,20 @@ export default async function HomePage() {
       )}
 
       <ImpactPreview />
+
+      <section id="our-beginning" aria-labelledby="our-beginning-heading" className="border-y border-[#17786d]/20 bg-[#edf6f1] px-5 py-10 sm:px-8 lg:py-14">
+        <div className="mx-auto max-w-6xl border-l-4 border-[#17786d] pl-5 sm:pl-7">
+          <p className="eyebrow">Our story · Built together</p>
+          <h2 id="our-beginning-heading" className="mt-3 text-2xl font-bold text-gt-navy sm:text-3xl">Our beginning</h2>
+          <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700 sm:text-lg">
+            LMSA+ at Georgia Tech began in {chapterInfo.foundingYear} with an idea from Stacy Lomeli
+            and the shared work of our founding executive board. We wanted to create a place
+            where Latino and Hispanic pre-health students and allies could feel at home,
+            encourage one another, and grow toward a future in healthcare—while giving back
+            to the communities that inspire us.
+          </p>
+        </div>
+      </section>
 
       <BoardGrid />
 
