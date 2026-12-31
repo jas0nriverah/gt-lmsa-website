@@ -14,6 +14,13 @@ export default function PrivacyPage() {
           <a href={ENGAGE_URL} className="text-link">Georgia Tech Engage</a>.
           Engage and any external registration forms handle the information you submit to them.
         </p>
+        <h2 className="pt-3 text-xl font-bold text-gt-navy">Weekly emails</h2>
+        <p>
+          Our chapter collects email addresses through Google Forms for weekly updates.
+          Only enter your own address. Other subscribers can’t see your response.
+          To leave the list, reply “unsubscribe” to a chapter email or contact{" "}
+          <a className="text-link break-all" href={`mailto:${contactLinks.email}`}>{contactLinks.email}</a>.
+        </p>
         <h2 className="pt-3 text-xl font-bold text-gt-navy">Past registrations and accounts</h2>
         <p>
           If you previously used our member portal, we may still have your name, verified email,

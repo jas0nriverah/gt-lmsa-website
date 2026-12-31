@@ -50,6 +50,7 @@ export default function AboutPage() {
 
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-gt-gold/50 pt-5">
           <a href={ENGAGE_URL} className="button button-primary">Join on Engage</a>
+          <Link href="/#updates" className="text-link font-semibold">Get WhatsApp and email updates</Link>
           <p>
             Want to introduce yourself? Email{" "}
             <a href={`mailto:${contactLinks.email}`} className="text-link break-all font-semibold">
