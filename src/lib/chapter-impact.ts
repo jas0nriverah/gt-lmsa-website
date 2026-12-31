@@ -42,13 +42,7 @@ export const fall2026Recaps: ChapterRecap[] = [
     displayDate: "October 15, 2026",
     category: "Chapter connection",
     summary: "Our first gathering brought students together to meet the executive board, learn about LMSA+, and share ideas for service, mentorship, and professional development.",
-    photos: [{
-      src: "/events/fall-2026/interest-meeting-collage.jpg",
-      alt: "Scenes from the first LMSA+ general body meeting, including the group gathering, presentations, and students connecting.",
-      caption: "Meeting our chapter, sharing our mission, and connecting with fellow pre-health students.",
-      width: 1080,
-      height: 1350,
-    }],
+    photos: [],
     feedback: [],
   },
   {
@@ -86,13 +80,7 @@ export const fall2026Recaps: ChapterRecap[] = [
     category: "Community service",
     summary: "LMSA+ volunteers welcomed students from Next Generation Men & Women to Georgia Tech, sharing campus life and pathways into college, STEM, and healthcare. Teachers highlighted how peer-led guidance helped students see college opportunities as attainable.",
     collaborators: ["Next Generation Men & Women"],
-    photos: [{
-      src: "/events/fall-2026/nextgen-campus-visit.jpg",
-      alt: "Photo collage of NextGen students and LMSA+ volunteers exploring Georgia Tech and gathering for the campus visit.",
-      caption: "A campus visit introducing students to Georgia Tech’s opportunities, community, and culture.",
-      width: 1080,
-      height: 1350,
-    }],
+    photos: [],
     feedback: [{
       quote: "Getting to see the new, clean rooms on campus stood out to me because it was a new experience for me.",
       attribution: "Visiting student · shared in the chapter’s NextGen recap",
