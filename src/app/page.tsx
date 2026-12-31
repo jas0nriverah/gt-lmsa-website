@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChapterFlower } from "@/components/ChapterGreeting";
+import { ChapterUpdates } from "@/components/ChapterUpdates";
 import { BoardGrid } from "@/components/BoardGrid";
 import { MedicalHero } from "@/components/MedicalHero";
 import { BiomedicalBackground } from "@/components/BiomedicalBackground";
@@ -69,6 +70,9 @@ export default async function HomePage() {
               <a href={ENGAGE_URL} className="button button-primary">
                 Join on Engage <span aria-hidden="true">↗</span>
               </a>
+              <a href="#updates" className="text-link py-3 font-bold">
+                Get updates <span aria-hidden="true">↓</span>
+              </a>
               <Link href="/events" className="text-link py-3 font-bold">
                 Events <span aria-hidden="true">→</span>
               </Link>
@@ -95,6 +99,8 @@ export default async function HomePage() {
       )}
 
       <ImpactPreview />
+
+      <ChapterUpdates />
 
       <BoardGrid />
 
