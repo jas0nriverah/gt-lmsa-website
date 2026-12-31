@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contactLinks } from "@/lib/site-data";
+import { ChapterGreeting } from "@/components/ChapterGreeting";
 import { ChapterRecaps } from "@/components/ChapterRecaps";
 import { MonthlyImpactPlan } from "@/components/MonthlyImpactPlan";
 import { Section } from "@/components/Section";
@@ -18,7 +19,7 @@ export default function ImpactPage() {
       <section className={styles.hero} aria-labelledby="impact-title">
         <div className={styles.heroInner}>
           <div>
-            <p lang="es" className={styles.kicker}>Nuestra comunidad</p>
+            <ChapterGreeting>Nuestra comunidad</ChapterGreeting>
             <h1 id="impact-title">Our impact</h1>
             <p className={styles.heroDescription}>At our mixer, we got to ask medical students what it took to get there. A few days later, it was our turn to show visiting students what life at Tech is like.</p>
           </div>

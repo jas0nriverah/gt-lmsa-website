@@ -40,8 +40,8 @@ export default async function EventDetail({
   const ended = eventHasEnded(event, now);
 
   return (
-    <SitePage>
-      <section className="section-shell bg-white">
+    <SitePage warm>
+      <section className="section-shell">
         <div className="mx-auto max-w-6xl">
           <Link href="/events" className="text-link font-bold">← All events</Link>
           <p className="eyebrow mt-8">{event.category} · Chapter event</p>

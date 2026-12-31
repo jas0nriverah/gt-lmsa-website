@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: #fff4e4;
+  background: var(--chapter-sunrise);
   border-bottom: 1px solid #e4d5bf;
   padding: 4rem 1.25rem 3.5rem;
 }
@@ -13,14 +13,6 @@
   margin: 0 auto;
   align-items: center;
   gap: 2.5rem;
-}
-
-.kicker {
-  color: #a53d31;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .hero h1 {

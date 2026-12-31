@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChapterGreeting } from "@/components/ChapterGreeting";
 import { SitePage } from "@/components/SitePage";
 import { ENGAGE_URL } from "@/lib/engage";
 import { contactLinks } from "@/lib/site-data";
@@ -12,8 +13,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <SitePage>
+    <SitePage warm>
       <article className="mx-auto max-w-3xl px-5 py-10 leading-7 text-slate-700 sm:px-8 sm:py-14">
+        <ChapterGreeting>Aquí estás en casa</ChapterGreeting>
         <h1 className="text-4xl font-black text-gt-navy sm:text-5xl">About LMSA+ at Georgia Tech</h1>
         <p className="mt-4">
           We’re Georgia Tech students who care about the health of Latino and Hispanic

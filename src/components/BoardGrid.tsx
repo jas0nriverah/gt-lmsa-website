@@ -1,3 +1,4 @@
+import { ChapterGreeting } from "@/components/ChapterGreeting";
 import Image from "next/image";
 import { boardMembers } from "@/lib/site-data";
 
@@ -5,8 +6,9 @@ export function BoardGrid({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? "h1" : "h2";
   const Name = standalone ? "h2" : "h3";
   return (
-    <section id="executive-board" aria-labelledby="board-heading" className="bg-gt-cream px-5 py-10 sm:px-8 lg:py-14">
+    <section id="executive-board" aria-labelledby="board-heading" className={`${standalone ? "chapter-wash" : "bg-gt-cream"} px-5 py-10 sm:px-8 lg:py-14`}>
       <div className="mx-auto max-w-6xl">
+        {standalone && <ChapterGreeting>Mucho gusto</ChapterGreeting>}
         <Heading id="board-heading" className={`mb-7 text-gt-navy ${standalone ? "text-4xl font-black sm:text-5xl" : "text-2xl font-bold sm:text-3xl"}`}>Executive board</Heading>
         <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 md:grid-cols-4 lg:gap-x-8">
           {boardMembers.map((member) => (
