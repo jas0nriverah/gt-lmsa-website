@@ -21,7 +21,7 @@ export interface OpenOpportunity {
   requiresCampusConfirmation?: true;
 }
 
-export const OPEN_OPPORTUNITIES_REVIEWED = "December 31, 2026";
+export const OPEN_OPPORTUNITIES_REVIEWED = "January 2, 2027";
 
 /**
  * Reviewed opportunities. Only confirmed open applications appear on the home
@@ -29,6 +29,29 @@ export const OPEN_OPPORTUNITIES_REVIEWED = "December 31, 2026";
  * confirmation appear separately; dated listings expire automatically.
  */
 export const openOpportunities: OpenOpportunity[] = [
+  {
+    id: "open-hand-backup-driver-2027-01-09",
+    title: "Open Hand Saturday Back-Up Delivery Driver · January 9",
+    organization: "Open Hand Atlanta",
+    category: "Community service · meal delivery",
+    audience: "Volunteers age 21+ with a vehicle, license, and liability insurance",
+    summary:
+      "The January 9, 2027 registration slot runs 10 a.m.–noon in Atlanta. The live form showed five spaces on January 2; availability can change. Deliver medically tailored meals using your own vehicle and gas; routes may take 1.5–3 hours.",
+    eligibility: [
+      "Age 21 or older, with a valid driver's license and vehicle liability insurance. Provide Open Hand an up-to-date automobile insurance card.",
+      "Have room in a cleared trunk and backseat for 6–12 large meal boxes; bring a charged phone and pen.",
+    ],
+    applicationChecklist: [
+      "Open the official registration form and select Saturday January 9, 2027. Only the driver should register; ask staff to record a passenger's service hours if needed. Complete the contact, date-of-birth, and address fields and follow the volunteer-profile prompts.",
+      "Watch the Delivery Protocol Review and Delivery App Instructions videos linked in the form. Download WorkWave Route Manager; staff provide delivery login details on arrival.",
+      "Follow the form's loading-bay pickup instructions at the Rockdale Road entrance. Registration is subject to remaining capacity; confirm the shift with Open Hand before traveling.",
+    ],
+    deadline: "Until filled · January 9, 2027 shift at 10 a.m. ET; no separate signup cutoff published",
+    deadlineAt: "2027-01-09T10:00:00-05:00",
+    sourceUrl: "https://donate.openhandatlanta.org/volunteer_shifts/856416/join",
+    secondarySourceUrl: "https://www.openhandatlanta.org/faqs/",
+    inAtlanta: true,
+  },
   {
     id: "piedmont-newton-college-volunteers",
     title: "Piedmont Newton college volunteers",
