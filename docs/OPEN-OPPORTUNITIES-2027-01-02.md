@@ -65,4 +65,4 @@ Evidence: automation `evidence-2027-01-02/` contains manifests with timestamps, 
 
 ## Release
 
-Validation and release results pending.
+Local lint, typecheck, 84 tests, production build, diff check and rendered HTTP 200 page assertions passed. Counts, homepage preservation and service expiry assertions passed. Both codex and codex-automation labels are unavailable. [PR 97](https://github.com/jas0nriverah/gt-lmsa-website/pull/97) opened; hosted CI and release pending.
